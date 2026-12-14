@@ -33,9 +33,9 @@
 | v1.12（先做） | 修拼音数据 + 加声调；拼读去掉拉丁字母；TTS 选中文高质量本地音色、加语速/音调、引擎偏好与试听 | 0（APK 仍 19.2 MB） | 2~3 人日 |
 | v1.13（主力） | 预置 950 字标准普通话音频（+声母/韵母 47 个音），单字与听音选字优先走音频，TTS 兜底 | +3~4 MB（APK ≈ 23 MB） | 3~4 人日 |
 | v1.14（按需） | 再补 2840 组词、22 篇短文音频 | +9~17 MB | +2 人日 |
-| 暂不做 | 内置离线神经 TTS（sherpa-onnx + VITS 等） | +40~70 MB（APK 60~90 MB） | 6~10 人日 |
+| 不默认做 | 内置离线神经 TTS（sherpa-onnx + VITS 等）；先 PoC 按门槛决定 | APK 80~220 MB | 9~13 人日（含 PoC） |
 
-优先做「950 字音频」而不是「内置神经 TTS」：单字朗读是当前最刺耳、也最影响教学正确性的场景，950 个字的音频只要 3~4 MB 就能 100% 锁定读音与音质；内置神经引擎包体翻 3 倍，且在老年机上首字延迟、内存、稳定性风险都高。
+优先做「950 字音频」而不是「内置神经 TTS」：单字朗读是当前最刺耳、也最影响教学正确性的场景，950 个字的音频只要 3~4 MB 就能 100% 锁定读音与音质；内置神经引擎包体会到 80~220 MB，且在老年机上首字延迟、内存、稳定性风险都高。神经 TTS 更适合放在构建期生成音频，而不是塞进 App。
 
 ---
 
@@ -144,28 +144,384 @@
 | **A. 参数与选型**（必做） | 引擎按已知优质顺序排序（默认引擎优先，失败再按排序轮询），绑定后用 `setLanguage` 校验中文；`getVoices()` 里选 zh-CN、本地（`isNetworkConnectionRequired=false`）、高质量音色；`setSpeechRate(0.9)`、`setPitch(1.0)`；设置页可选引擎/语速 + 试听 | 0 | 无 | 1.5~2 人日 | 中：同一台手机上明显更自然；差引擎依旧差 | 设置项增加适老化负担；引擎能力参差 | **v1.12 做**，是基线不是终点 |
 | **B. 预置 950 字音频**（主力） | 构建期用标准普通话合成/录制 950 个单字（可加 23 声母 + 24 韵母音），运行时优先播放，缺失/失败回退 TTS | **+3~4 MB**（APK ≈ 23 MB） | 见 3.1 | 3~4 人日 | 高：单字音质与读音 100% 可控，听音选字也受益 | 与词组/例句的 TTS 音色不一致；950 个文件需抽检 | **v1.13 推荐** |
 | **B2. 再补组词 + 短文** | 2840 个组词 + 22 篇短文（994 字）预置 | 组词 +8~17 MB；短文 +1 MB | 同上 | +2 人日 | 高：全链路统一音色 | APK 约 31~40 MB；安装包接近翻倍 | 视 B 的反馈再上 |
-| **C. 内置离线神经 TTS** | sherpa-onnx（Apache-2.0）AAR + 中文 VITS/Matcha 模型（int8） | **+40~70 MB**（APK 60~90 MB） | 工具链 Apache-2.0；模型许可逐个确认 | 6~10 人日 | 很高：任意文本统一音色、可调语速 | 老年机 CPU 弱，首字延迟 0.5~2 s；内存 100~200 MB；ABI/模型打包/崩溃兜底复杂 | **暂不做**，除非要求"所有文本统一音色" |
+| **C. 内置离线神经 TTS** | sherpa-onnx（Apache-2.0）AAR + 中文 VITS/Matcha 模型（int8） | **APK 80~220 MB** | 工具链 Apache-2.0；模型许可逐个确认（多数不明） | 9~13 人日（含 PoC） | 音质好、可统一音色 | 老年机 CPU 弱，单字 1~3 s；内存 180~400 MB；ABI/16 KB page/崩溃兜底复杂 | **先 PoC，默认不进包**（见 3.3） |
 | **D. 引导安装第三方引擎** | 检测并引导用户装讯飞/Google 语音服务，或跳到系统 TTS 设置 | 0 | 用户自行安装 | 0.5 人日 | 不确定：取决于用户能否装、是否下离线语音包 | 长辈操作门槛高；很多设备装不了；不属于"App 自身可交付质量" | 只作为兜底提示保留 |
 
 **推荐组合：A + B。** A 解决"引擎选错/参数不对"，B 解决"单字音质与多音字读法不可控"。C 的成本与老年机体验不匹配；D 不可控。
 
-### 3.1 音频音源与授权
+### 3.1 音频授权落地：三条路线
 
-| 音源 | 质量 | 授权要点 | 一次性成本 | 建议 |
-| --- | --- | --- | --- | --- |
-| 真人录音（普通话一级甲等） | 最好，最亲切，适合长辈 | 签录音授权，版权最清晰 | 950 字 + 47 音，1~2 小时棚录 + 剪辑，数千元 | 预算允许时**首选** |
-| 云 TTS 一次性合成（Azure / Google Cloud） | 很好，统一 | 合成音频嵌入 App 一般被服务条款允许，但禁止做声纹/竞品用途；**发布前核对最新条款并留存记录** | 约 1000 次请求，< ¥10 | 性价比最高 |
-| 开源神经 TTS 本地合成（VITS/Piper/Matcha） | 好 | 工具链 Apache-2.0，模型许可（CC-BY-4.0 / Apache-2.0 等）逐个确认 | 构建机算力 | 不想依赖云服务时选 |
-| 非官方在线朗读接口 | 好 | 条款与稳定性风险，**不建议商用分发** | — | 不用 |
+**授权要闭合的四件事**（缺一项都会在分发/维权时留瑕疵）：
 
-关键做法：合成单字音频时用 **SSML 音素标签强制读音**（Azure `alphabet="sapi"`、Google `alphabet="cmn-pinyin"`），例如 `ph="wu2"`、`ph="nü3"`，确保音频与修正后的拼音一致，避免云 TTS 自己又选错多音字。生成脚本从 `words.json` 的 `py` 直接取音素，天然和展示一致。
+1. **复制、发行、信息网络传播**：音频要能嵌进 APK、随安装包分发、在应用商店/网盘传播；
+2. **修改**：剪辑、降噪、变速、补静音、转码（教学音频几乎一定要做后期）；
+3. **商业使用**：App 即使免费，也属于商业性提供，不能只拿"个人学习/研究"授权；
+4. **期限与地域**：永久、全球、不可撤销、可转授权（后续换主体/上架海外）。
+
+建议在仓库外建一个归档目录，三条路线共用：
+
+```
+legal/voice/
+  01-contract/            合同、授权书、签署页
+  02-license-terms/       云服务 Product Terms / Service Terms 版本快照（含生效日期）
+  03-invoices/            发票、账单、付款凭证
+  04-generation/          合成清单 CSV + 生成脚本 + SSML + 音频 SHA-256
+  05-source-audio/        真人干音、工程文件、录音清单
+  06-acceptance/          试听记录、问题字复读记录、验收签字
+```
+
+#### 3.1.1 真人录音（权利链最干净，预算允许时首选）
+
+**适用**：想要"慢一点、亲切一点、像家里人在教"的语气；对音色统一和长期可控要求高。
+
+**必须拿到的文件**
+
+1. 《录音制作委托合同》＋《表演者授权书》（播音员签署）；
+2. 录音制作者权归属条款（归 App 方，录音棚/制作人不主张邻接权）；
+3. 权利保证与赔偿条款（保证无第三方权利、不违反播音员与电台/机构的独家协议）；
+4. 交付与验收单（字数、文件清单、错读重录、噪声标准）；
+5. 付款凭证、发票；
+6. 如用于宣传：单独的肖像/姓名使用许可；
+7. 如播音员未成年：监护人签署。
+
+**合同必须写清的 8 条**
+
+- 授权范围：复制、发行、信息网络传播、改编/剪辑/降噪/变速/转码；
+- 使用场景：可嵌入 App、可随安装包分发、可用于应用商店截图/宣传视频；
+- 期限/地域：永久、全球、不可撤销、可转授权；
+- 署名：明确"无需署名"或约定署名方式（建议写"无需署名"，避免每处标注）；
+- 权利归属：录音制品（邻接权）归委托方，播音员仅保留不得歪曲的表演者人身权；
+- 保证：无背景音乐/采样/环境音侵权，无独家协议冲突；
+- 验收：错读/噪声/口水音的重录义务与时限；
+- 违约：下架、索赔、律师费的承担。
+
+**留存材料**：合同与授权书原件（或可靠电子签）、付款凭证、干音（48 kHz/24 bit WAV）、工程文件、录音清单（字、文件名、时长、SHA-256）、验收记录、版本变更记录。
+
+**随 App 分发要求**：合同里必须出现"可随软件产品复制、发行、信息网络传播"字样；只在合同里写"用于教学"不够。建议同时在 App「关于」页写"发音：XXX（经授权）"。
+
+**常见坑**
+
+- 只签"使用许可"，没写修改/剪辑/降噪 → 后期处理超范围；
+- 没约定录音制作者权归属 → 录音棚/制作人仍可主张；
+- 播音员与电台/机构有独家协议 → 声音不能商用；
+- 背景音乐、环境音、采样没清权；
+- 只买"一次性使用/单项目使用" → 不能长期随 App 分发；
+- 没约定重录 → 音质不达标无法退换；
+- 合同主体是个人但收款走工作室 → 权利链条断裂；
+- 用了 AI 变声/修音但合同没写 → 可能侵犯表演者人身权。
+
+**预算与工期**
+
+| 项目 | 估算 |
+| --- | --- |
+| 播音员（普通话一级甲等） | 500~1500 元/小时 |
+| 录音棚 | 200~600 元/小时 |
+| 录音时长 | 950 字 + 47 音，1~2 小时（含重录） |
+| 后期剪辑/降噪/切分 | 1~2 人日 |
+| 法务审合同/授权书 | 0.5~1 人日 |
+| 现金合计 | **约 3000~8000 元** |
+| 工程接入（同一套 CharAudio 管线） | 1 人日 |
+
+#### 3.1.2 商用云 TTS 一次性合成（默认推荐，性价比最高）
+
+**适用**：想快速拿到统一、标准的普通话；**只在构建期联网合成，运行时完全离线**。
+
+**Azure AI Speech（推荐）**
+
+- 关键条款（以最新 Product Terms 为准）：
+  - **只有付费层（S0）** 的预置神经语音（prebuilt neural voices）输出，才明确授予"可用于商业用途"的输出使用权；**F0 免费层不授予同等的商业再分发权**。
+  - 输出内容按 Customer Data 处理，Microsoft 不主张所有权；但语音技术/模型仍归 Microsoft。
+  - 不得用于训练竞争性 TTS、不得做声音克隆/冒充；Custom Neural Voice 属于受限功能，需单独审批与本人同意。
+- 需要留存：
+  - Azure 订阅协议 + Product Terms 的版本快照（PDF/截图，含生效日期）；
+  - S0 资源的账单/发票（证明是付费层生成）；
+  - 合成清单：字、拼音、voice name、SSML、时间、输出文件 SHA-256；
+  - 生成脚本与配置（可复现）。
+- 随 App 分发：付费层预置语音的输出可嵌入 App、可商业分发，无额外版税；通常不需要署名，建议在「关于」页写"语音由 Azure AI Speech 合成"。
+- 常见坑：
+  - 用 F0 免费额度生成后直接商用；
+  - 用 HD/Professional/Custom 等受限 voice，却没走审批；
+  - 把合成音频当"独立语音包"单独售卖/授权（是否属于允许的输出使用，需书面确认）；
+  - 条款更新后没留旧版本，无法证明生成时的授权状态；
+  - 用个人账号/试用订阅生成，主体与 App 发行主体不一致。
+
+**Google Cloud Text-to-Speech**
+
+- 关键条款：合成音频可用于应用和媒体内容，**无署名要求**；不得用于训练竞争性 TTS；需遵守 GCP Terms 与 Service Specific Terms。
+- 建议启用计费项目生成（免费试用/额度的商用边界不如付费清晰），留存账单与条款版本。
+- 常见坑：免费试用输出商用；Chirp/Studio 等 voice 的额外条款；把音频当独立音库分发；数据驻留/地区选择。
+
+**国内云（讯飞/百度/阿里）**
+
+- 通常需要企业实名 + 商用授权合同；"离线 SDK"多数按设备/年收费；输出音频再分发条款要商务书面确认；免费套餐通常只限测试。
+- 留存：商用合同、授权书、发票、设备/调用量清单。
+
+**成本与工期**
+
+| 项目 | 估算 |
+| --- | --- |
+| 合成量 | 950 字 + 47 音 +（可选）2840 词，约 3~5 万字符 |
+| 云费用 | 神经语音约 US$16/百万字符，**< US$5** |
+| 脚本（SSML 音素、重试、清单、哈希） | 0.5~1 人日 |
+| 试听/问题字重合成 | 1 人日 |
+| 法务核对条款/留存 | 0.5 人日 |
+
+**关键做法**：合成单字时用 **SSML 音素标签强制读音**（Azure `alphabet="sapi"`、Google `alphabet="cmn-pinyin"`），例如 `ph="wu2"`、`ph="nü3"`，确保音频与修正后的拼音一致，避免云 TTS 自己又选错多音字；生成脚本从 `words.json` 的 `py` 直接取音素。
+
+#### 3.1.3 开源语料 / 开源模型（零许可费，但法务成本最高）
+
+**三条子路径**
+
+1. **开源模型构建期合成**（推荐）：如 MeloTTS（MIT）、Kokoro（Apache-2.0），在构建机生成 950 字音频；
+2. **开源语料自己训练/微调**：如 AISHELL-3（Apache-2.0），需要 GPU 与训练经验；
+3. **直接剪开源录音语料**：切字/对齐/降噪成本高，不推荐。
+
+**许可证核查清单（语料、模型、前端都要看）**
+
+| 对象 | 可用示例 | 不可用/高风险示例 | 要求 |
+| --- | --- | --- | --- |
+| 语料 | AISHELL-3（Apache-2.0）、Common Voice（CC0） | DataBaker/baker 系列（非商用）、MagicData 多数（研究）、Huayan 数据集（license unknown） | 必须允许商业使用与衍生 |
+| 模型权重 | MeloTTS-Chinese（MIT）、Kokoro-82M（Apache-2.0） | fanchen/eula/theresa/zh-ll 等无 model card 或 dataset N/A（视为未授权）；matcha-icefall-zh-baker（数据集非商用） | 模型卡 license 必须明确允许商用 |
+| 前端/依赖 | sherpa-onnx（Apache-2.0） | espeak-ng（GPL-3.0）、部分 piper-phonemize 组合 | 闭源 App 不要静态链接 GPL |
+| 署名 | Apache-2.0 保留 LICENSE/NOTICE；CC-BY 在「关于」页署名并给链接 | CC-BY-NC、CC-BY-ND | 按许可证原文执行 |
+
+**结论（按当前公开信息）**
+
+- **可用**：MeloTTS-Chinese（MIT，明确允许商用；但 163 MB、44.1 kHz，适合构建期离线合成，不适合塞进老年机）。
+- **可用但音质受限**：AISHELL-3 训练的 VITS（语料 Apache-2.0，模型权重许可需再核；模型多为 8 kHz，声音发闷，不适合教学主音色）。
+- **不要用**：`vits-zh-hf-fanchen-C/wnj`、`vits-zh-hf-eula/theresa`、`vits-zh-ll`（无 model card / dataset N/A，商用授权无法举证）；`matcha-icefall-zh-baker`（数据集明确非商用）；Piper `zh_CN-huayan-medium`（仓库 MIT，但 MODEL_CARD 写数据集 license unknown）。
+
+**留存材料**：模型/语料的 LICENSE、NOTICE、model card 快照、下载地址与版本、训练/合成脚本、输出音频清单与哈希、法务意见。
+
+**常见坑**
+
+- "开源"≠"可商用"（baker 数据集、Huayan 数据集）；
+- 模型卡 license 为空/`other`，却被默认当成 MIT；
+- 用动漫/明星/主播音色微调的社区模型（侵权风险极高）；
+- 前端依赖 GPL（espeak-ng）静态链接进闭源 App；
+- CC-BY 忘记署名；CC-BY-ND 不允许剪辑；
+- 用未授权语料微调出的"二创模型"；
+- 输出音频的邻接权仍有争议，商用前让法务出书面意见。
+
+**成本**：算力/时间低；法务审 1~2 人日；自己训练另加 3~10 人日 + GPU。
+
+#### 3.1.4 推荐默认路线（可直接决策）
+
+| 路线 | 需拿到的授权文件 | 留存重点 | 现金成本 | 工作量 | 风险 | 结论 |
+| --- | --- | --- | --- | --- | --- | --- |
+| **Azure S0 一次性合成** | 订阅协议 + Product Terms（S0 输出使用条款） | 账单、条款版本、合成清单/哈希 | < US$5 | 2~3 人日（含试听） | 条款变更、voice 限制 | **默认推荐** |
+| Google Cloud TTS | GCP Terms + Service Specific Terms | 账单、条款版本、清单/哈希 | < US$5 | 2~3 人日 | 免费额度边界、voice 条款 | 备选 |
+| 真人录音 | 委托合同 + 表演者授权 + 权利归属 | 合同、干音、验收、付款 | 3000~8000 元 | 5~8 人日（含后期） | 合同漏洞、重录 | 预算允许时首选（品牌升级） |
+| MeloTTS（MIT）构建期合成 | MIT LICENSE + NOTICE | 模型卡、脚本、清单/哈希 | 0 | 2~3 人日 | 音质需试听、模型体积只在构建机 | 零许可费备选 |
+| 国内云商用授权 | 商用合同/离线 SDK 授权 | 合同、发票、设备清单 | 数千~数万元 | 3~5 人日 + 商务周期 | 价格、再分发条款 | 有现成商务关系时再考虑 |
+| 来源不明社区模型/非官方接口 | 无 | 无 | 0 | — | 侵权/下架 | **禁用** |
+
+**一句话结论**：默认走 **Azure S0（或 Google）构建期一次性合成 + 音频随包**；预算允许升级真人录音；需要零许可费就用 **MeloTTS（MIT）在构建机合成**。三条路都产出同一套 `audio/chars/*.m4a`，App 代码完全一样。
+
+**授权参考链接**
+
+- Azure Product Terms（Text to Speech 输出使用条款，S0）：https://www.microsoft.com/licensing/terms/
+- Azure 输出使用权问答（F0 vs S0）：https://learn.microsoft.com/en-us/answers/questions/6084229/usage-rights-for-azure-ai-speech-neural-tts-audio
+- Google Cloud Service Specific Terms：https://cloud.google.com/terms/service-terms
+- AISHELL-3（Apache-2.0）：https://www.openslr.org/93/
+- MeloTTS-Chinese（MIT）：https://huggingface.co/myshell-ai/MeloTTS-Chinese
+- Piper voices（逐 voice 看 MODEL_CARD）：https://huggingface.co/rhasspy/piper-voices
+
+#### 3.1.5 三个高频问题（直接给结论）
+
+1. **合成音能不能作为"独立音频"分发？**
+   - 嵌在 App 里、作为 App 功能的一部分播放：Azure 付费层/Google 的条款都允许，这是常规用法。
+   - 单独打包成"语音包/音库"售卖、授权给第三方、或做成独立音频产品：超出"应用内使用"的常规解释，**必须书面确认**；默认不要做。
+   - 云 TTS 没有单独的"授权书"文件，授权凭证 = **付费订阅协议 + Product Terms 版本 + 账单**；用 F0 免费层生成再商用是典型违规点。
+2. **开源语料的许可证是否允许商用？**
+   - 看**语料 LICENSE**，不要看模型仓库的 license；AISHELL-3 是 Apache-2.0（可商用），DataBaker/baker 系列明确非商用，Huayan 数据集 license unknown，MagicData 多数限研究。
+   - 模型卡 license 为空/`other`/`dataset N/A` 的，一律按"未授权"处理，除非拿到作者书面许可。
+   - 前端依赖也要看：espeak-ng 是 GPL-3.0，闭源 App 不要静态链接。
+3. **署名要求怎么做？**
+   - 云 TTS：Azure/Google 通常不要求署名；建议在「关于」页写"语音由 Azure AI Speech 合成"即可。
+   - Apache-2.0：保留 LICENSE/NOTICE，并在「关于」页列出组件与许可证链接。
+   - CC-BY：必须在「关于」页署名 + 许可证链接；CC-BY-NC/ND 直接排除。
+   - 真人录音：合同里写"无需署名"最省事；如约定署名，就在「关于」页统一写"发音：XXX"。
 
 ### 3.2 为什么优先"950 字音频"而不是"内置神经引擎"
 
 - 单字朗读是当前最刺耳、也最影响教学正确性的场景（听音选字整场考试都靠它）。
-- 950 字音频 3~4 MB 就能 100% 覆盖核心场景；神经引擎要 40~70 MB，且老年机 CPU 合成延迟明显。
+- 950 字音频 3~4 MB 就能 100% 覆盖核心场景；内置神经引擎按 3.3 的公开数据，包体会到 80~220 MB，且老年机 CPU 合成延迟明显。
 - 音频天然离线、稳定、不依赖引擎安装；神经引擎还要处理 ABI、模型解压、内存、崩溃兜底。
 - 词组和例句是 2~3 字以上的上下文，系统 TTS 的韵律问题小得多，参数优化后通常可接受；真正不行再按 B2 补。
+- 如果只是想要"神经 TTS 的音质"，用它在**构建期**生成 950 字音频即可，不必把引擎塞进 App（见 3.3 结论）。
+
+### 3.3 内置神经 TTS：选型、集成与 go/no-go
+
+#### 3.3.1 结论先行
+
+技术上可行，但按公开数据**目前没有中文模型同时满足"音质可教学 + 许可证清晰 + 老年机可接受延迟"**：
+
+- 许可证清晰的 MeloTTS（MIT）音质好，但在 Raspberry Pi 4 上 RTF 2.5~6.7（4~1 线程），老年机上单字可能等 1~5 秒；
+- 延迟可接受的 AISHELL-3 VITS（RTF 0.16~0.37）只有 8 kHz，声音发闷，教学音质不如好的系统 TTS；
+- 其余 116~117 MB 的中文 VITS 多数没有 model card（商用授权无法举证），且 RTF 1.6~6.0；
+- Kokoro 多语种（Apache-2.0）311 MB、RTF 3.2~7.6，更重。
+
+**建议**：不把神经 TTS 打进 App；用 MeloTTS/AISHELL-3 在构建期生成 950 字音频（与 3.1 打通）。若产品坚持要"任意文本统一音色"，先做 1 周 PoC，按 3.3.5 的门槛测试，不达标就停。
+
+#### 3.3.2 引擎与模型选型
+
+**引擎：sherpa-onnx v2.0.4**（Apache-2.0，2026-12 发布）
+
+- 官方 GitHub Release 提供 `sherpa-onnx-2.0.4.aar`，大小 **58,117,176 B（约 55.4 MiB）**，含全部 ABI（arm64-v8a / armeabi-v7a / x86 / x86_64）；只保留 arm64-v8a + armeabi-v7a 可裁掉约 15~25 MB。
+- 运行时（不含模型）约 7 MB/ABI（官方文档数据）；minSdk 21，Java/Kotlin 均可调用。
+- Java API 核心对象：`OfflineTts`、`OfflineTtsConfig`、`OfflineTtsModelConfig`、`OfflineTtsVitsModelConfig`、`GeneratedAudio`。
+- Piper 系列模型的前端需要 `piper-phonemize`（JitPack 依赖）；其底层 espeak-ng 是 **GPL-3.0**，闭源 App 要特别审。
+- 另一条零集成路线：引导用户安装 sherpa-onnx 官方 **TTS engine APK**（系统级 TTS 服务），App 继续用标准 `TextToSpeech` API。省掉 AAR/模型集成，但需要用户手动安装（未知来源）、引擎 APK 只带一个模型/一个 ABI，只能作为高级选项，不能做默认。
+
+**中文模型候选（公开数据，2026-12）**
+
+| 模型 | 说话人/采样率 | 体积 | 许可证（公开信息） | RTF（RPi4，1/2/3/4 线程） | 判断 |
+| --- | --- | --- | --- | --- | --- |
+| `vits-melo-tts-zh_en` | 1 / 44.1 kHz | 163 MB | **MIT**（模型卡明确可商用） | 6.73 / 3.88 / 2.91 / 2.52 | 音质好、许可清晰；**太慢**，只适合构建期 |
+| `aishell3` VITS | 174 / 8 kHz | 30~116 MB | 语料 **Apache-2.0**；模型卡需再核 | 0.37 / 0.22 / 0.17 / 0.16 | 延迟最好；**8 kHz 音质差** |
+| `vits-zh-hf-fanchen-C` | 187 / 16 kHz | 116 MB | 无 model card（未知） | 4.31 / 2.45 / 1.85 / 1.60 | 授权无法举证；慢 |
+| `vits-zh-hf-fanchen-wnj` | 1 男 / 16 kHz | 116 MB | 无 model card（未知） | 4.28 / 2.51 / 1.83 / 1.61 | 同上 |
+| `vits-zh-hf-theresa` | 804 / 22.05 kHz | 117 MB | 无 model card（未知） | 6.03 / 3.45 / 2.57 / 2.21 | 同上 |
+| `vits-zh-hf-eula` | 804 / 22.05 kHz | 117 MB | 无 model card（未知） | 6.01 / 3.47 / 2.54 / 2.23 | 同上 |
+| `sherpa-onnx-vits-zh-ll` | 5 / 16 kHz | 116 MB | dataset N/A（未知） | 4.28 / 2.49 / 1.84 / 1.59 | 同上 |
+| `matcha-icefall-zh-baker` | 1 女 / 22.05 kHz | 73 MB | **数据集非商用** | 0.89 / 0.54 / 0.43 / 0.39 | **禁止商用** |
+| `kokoro-multi-lang-v1_0` | 53 / 24 kHz | 311 MB | Apache-2.0（Kokoro-82M） | 7.64 / 4.47 / 3.43 / 3.19 | 太重 |
+| `vits-piper-zh_CN-huayan-medium` | 1 女 / 22.05 kHz | 63.2 MB | 仓库 MIT，但 MODEL_CARD 写数据集 **license unknown** | 未单列（同类 medium 约 0.8 / 0.5 / 0.4 / 0.35） | 授权风险，不建议商用 |
+
+> RTF 来自 sherpa-onnx 官方 RTF 表（Raspberry Pi 4B，Cortex-A72）。手机通常比 RPi4 快 1.5~4 倍（中高端）或接近/更慢（低端 A53），**必须用目标机型实测**；不能直接把 RPi4 数字当手机结论。
+> 体积/RTF 表中 aishell3 同时出现 30 MB 与 116 MB，推测为 int8 与 fp32 两个版本，落地前以实际下载包为准。
+
+**选型结论**
+
+- 只做"构建期生成 950 字音频"：**MeloTTS（MIT）** 优先，音质与授权都最稳；AISHELL-3 作为低成本备选（8 kHz 需试听）。
+- 要做"App 内任意文本朗读"：许可证清晰的只有 MeloTTS/Kokoro/AISHELL-3，但前两个太重、AISHELL-3 音质差，**没有推荐项**。
+
+#### 3.3.3 集成步骤（可执行）
+
+**Step 0：PoC 门槛（先做，不写产品代码）**
+
+- 目标机型：最低端一台（4 核 A53、2 GB RAM、Android 8~10，如红米 9A / OPPO A5 一档）+ 一台中端。
+- 指标：冷启动模型初始化 ≤ 2 s；单字首响 ≤ 800 ms；RTF ≤ 0.3（4 线程）；峰值内存 ≤ 250 MB；连续 50 次合成无 ANR/崩溃。
+- 不达标 → 停止，走"构建期音频"路线，不进入 Step 1。
+
+**Step 1：引入 AAR**
+
+1. 下载 `sherpa-onnx-2.0.4.aar` 放到 `app/libs/`；
+2. `app/build.gradle` 加 `implementation files('libs/sherpa-onnx-2.0.4.aar')`；
+3. `defaultConfig.ndk { abiFilters 'arm64-v8a', 'armeabi-v7a' }`；
+4. `packaging { jniLibs { pickFirsts += ['**/libonnxruntime.so', '**/libsherpa-onnx-jni.so'] } }`；
+5. 保留 sherpa-onnx 的 LICENSE/NOTICE 到「关于」页。
+
+**Step 2：模型资产**
+
+1. 从 `https://github.com/k2-fsa/sherpa-onnx/releases/tag/tts-models` 下载所选模型 tar.bz2；
+2. 解压到 `app/src/main/assets/tts/<model>/`；
+3. 典型文件：`model.onnx`、`tokens.txt`、`lexicon.txt`、`dict/`、`phone.fst`/`date.fst`/`number.fst`（中文 VITS）；Piper 模型则是 `*.onnx` + `*.onnx.json` + `espeak-ng-data/`；
+4. `androidResources { noCompress += ['onnx'] }`，避免安装时反复解压；或首次启动复制到 `filesDir`（需占双份空间）；
+5. 模型目录名、版本、SHA-256 写进 `assets/tts/MANIFEST.json`，便于回退。
+
+**Step 3：Java 调用骨架**
+
+```java
+// 只示意调用顺序，非本轮提交
+OfflineTtsVitsModelConfig vits = OfflineTtsVitsModelConfig.builder()
+        .setModel("tts/melo/model.onnx")
+        .setLexicon("tts/melo/lexicon.txt")
+        .setTokens("tts/melo/tokens.txt")
+        .setDictDir("tts/melo/dict")
+        .build();
+OfflineTtsModelConfig model = OfflineTtsModelConfig.builder()
+        .setVits(vits)
+        .setNumThreads(4)
+        .setProvider("cpu")
+        .build();
+OfflineTtsConfig config = OfflineTtsConfig.builder().setModel(model).build();
+OfflineTts tts = new OfflineTts(getAssets(), config);   // 构造在后台线程
+GeneratedAudio audio = tts.generate(text, 0, 0.9f);    // 后台线程；返回 float 采样
+// AudioTrack（USAGE_MEDIA / CONTENT_TYPE_SPEECH）播放，或写成 WAV 缓存
+```
+
+**Step 4：线程、生命周期与缓存**
+
+- 初始化、`generate` 全部放单线程 `Executor`，主线程只收结果；
+- 用 token/序号取消过期请求（快速翻页、连续点字）；
+- 合成结果按"字 + 模型版本 + 语速"缓存到 `filesDir/tts-cache/`，第二次直接播；
+- `onTrimMemory`/`onLowMemory` 时清缓存并释放 `OfflineTts`；
+- 进程退后台/退出页面时停止播放并释放 AudioTrack。
+
+**Step 5：回退系统 TTS**
+
+- 初始化失败、OOM、生成超时（建议 1500 ms）、模型缺失/校验失败 → `TTSManager.speak(text)`；
+- 在 `TTSManager` 之上抽一层 `SpeechEngine` 接口（`speak/stop/release`），系统 TTS 与神经 TTS 各自实现，页面只依赖接口；否则以后换引擎要改 6 个调用点；
+- 神经 TTS 只用于单字/考试读题时，词组/例句仍是系统 TTS，会出现音色割裂；要统一音色就得全量走神经 TTS，成本和延迟都要重算；
+- `ActivityManager.isLowRamDevice()` 为 true 时默认不初始化神经 TTS；
+- 设置页提供"使用内置语音（实验）"开关，默认关闭；打开前先跑一次 5 秒自检，失败自动关回；
+- 崩溃兜底：`try/catch(Throwable)`，记录本地日志（无网络上报），下次启动降级。
+
+**Step 6：打包与 QA**
+
+- 校验 APK 体积、安装时间、首次启动时间、`dumpsys meminfo`；
+- 覆盖 32 位/64 位、2 GB/4 GB 内存、Android 8/12/15；
+- 验证 Android 15 的 16 KB page size 兼容性（native so 对齐），不通过则不能上 Android 15 设备；
+- 验证音频焦点、蓝牙、外放、耳机、息屏、来电打断。
+
+#### 3.3.4 包体与内存占用（估算，需实测）
+
+| 组成 | 估算 |
+| --- | --- |
+| sherpa-onnx AAR（全 ABI） | 55.4 MiB |
+| 裁剪到 arm64-v8a + armeabi-v7a | 约 30~40 MB |
+| 模型（aishell3 int8 / MeloTTS / 其他 VITS） | 30 / 163 / 116~117 MB |
+| **APK 合计** | **约 80~220 MB**（当前 19.2 MB） |
+| 运行内存（模型加载后） | 约为模型体积的 1.2~1.5 倍：aishell3 约 60~100 MB；116 MB VITS 约 180~280 MB；MeloTTS 约 250~400 MB |
+| 初始化时间（中端机） | 0.5~1.5 s（int8 更快）；低端机 1~3 s |
+| 额外磁盘 | 若模型复制到 filesDir，再占一份模型体积 |
+
+> 内存是比包体更硬的门槛：2 GB 内存的老年机，加载 116 MB 模型 + 系统 TTS + 应用本体，很容易被 LMK 杀掉。
+
+#### 3.3.5 延迟预估（单字 0.5 s 音频）
+
+| 模型 | RPi4 RTF（4 线程） | RPi4 合成 0.5 s 音频 | 低端 A53 估算（×1.5~2.5） | 结论 |
+| --- | --- | --- | --- | --- |
+| aishell3 | 0.16 | ≈ 0.08 s | ≈ 0.12~0.2 s | 延迟达标，音质 8 kHz 差 |
+| Piper medium（参照） | 0.35~0.4 | ≈ 0.2 s | ≈ 0.3~0.5 s | 延迟可接受，授权存疑 |
+| fanchen-C/wnj/ll | 1.6 | ≈ 0.8 s | ≈ 1.2~2.0 s | 明显卡顿 |
+| theresa/eula | 2.2~2.3 | ≈ 1.1 s | ≈ 1.7~2.8 s | 不可接受 |
+| MeloTTS | 2.5 | ≈ 1.25 s | ≈ 1.9~3.1 s | 不可接受 |
+| Kokoro 多语种 | 3.2 | ≈ 1.6 s | ≈ 2.4~4.0 s | 不可接受 |
+
+> 以上是稳态合成时间；首次还要加模型初始化。实际必须按 Step 0 在目标机型实测。
+
+#### 3.3.6 工作量
+
+| 工作 | 人日 |
+| --- | --- |
+| 模型/许可证调研（含法务确认） | 1~2 |
+| PoC：AAR 接入 + 单模型跑通 + 3 台机型 benchmark | 3~4 |
+| 生产集成：生命周期、线程、缓存、回退、设置开关 | 3~4 |
+| QA：低端机/32 位/Android 15/16 KB page/长时间稳定性 | 2~3 |
+| **合计** | **9~13 人日**（不含模型训练） |
+
+#### 3.3.7 最终建议
+
+1. **默认不把神经 TTS 打进 App**：包体 80~220 MB、内存 180~400 MB、老机延迟 1~3 s，和"给长辈用的离线识字 App"不匹配。
+2. **用神经 TTS 在构建期生成 950 字音频**：优先 MeloTTS（MIT，授权最稳）；AISHELL-3（语料 Apache-2.0，模型许可需再核、8 kHz 需试听）作备选。产物只有 3~4 MB，运行时不背引擎包袱。
+3. 若一定要内置：先按 Step 0 做 PoC，只在中高端设备默认开启，低端设备强制回退系统 TTS；不达标就停，不要为了"统一音色"牺牲可用性。
+4. 无论哪条路，**读音正确性仍靠 4.2 的拼音数据 + SSML 音素/词典**；神经 TTS 只解决音色，不解决多音字。
+
+#### 3.3.8 参考链接
+
+- sherpa-onnx（Apache-2.0）：https://github.com/k2-fsa/sherpa-onnx
+- v2.0.4 Release（含 `sherpa-onnx-2.0.4.aar`）：https://github.com/k2-fsa/sherpa-onnx/releases/tag/v2.0.4
+- 中文 VITS 模型列表与体积：https://k2-fsa.github.io/sherpa/onnx/tts/pretrained_models/vits.html
+- RTF 实测表（Raspberry Pi 4）：https://k2-fsa.github.io/sherpa/onnx/tts/pretrained_models/rtf.html
+- MeloTTS-Chinese（MIT）：https://huggingface.co/myshell-ai/MeloTTS-Chinese
+- AISHELL-3（Apache-2.0）：https://www.openslr.org/93/
+- Piper voices（仓库 MIT，逐 voice 看 MODEL_CARD）：https://huggingface.co/rhasspy/piper-voices
+- Huayan MODEL_CARD（数据集 license unknown）：https://huggingface.co/rhasspy/piper-voices/blob/main/zh/zh_CN/huayan/medium/MODEL_CARD
+- Azure TTS 输出使用条款（S0）：https://www.microsoft.com/licensing/terms/
+- Google Cloud TTS 条款：https://cloud.google.com/terms/service-terms
 
 ---
 
@@ -252,7 +608,7 @@
 
 | # | 文件 | 改动 | 说明 |
 | --- | --- | --- | --- |
-| 1 | `tools/build_char_audio.py`（新增） | 从 `words.json` 取 950 字 + `py`，用 SSML 音素强制读音，生成音频 | 支持三种后端：真人录音清单 / 云 TTS / 本地开源 TTS；输出 `audio/chars/<Unicode>.m4a` |
+| 1 | `tools/build_char_audio.py`（新增） | 从 `words.json` 取 950 字 + `py`，用 SSML 音素强制读音，生成音频 | 先按 3.1.4 定后端（Azure/Google、真人、MeloTTS），再生成；输出 `audio/chars/<Unicode>.m4a` |
 | 2 | `app/src/main/assets/audio/chars/*.m4a`（新增） | 950 个单字音频 + 23 声母 + 24 韵母音（可复用现有汉字读音） | 命名用码点（如 `5BB6.m4a`），避免路径编码问题 |
 | 3 | `app/src/main/assets/audio/SOURCES.txt`（新增） | 音源、发音人、许可、生成日期 | 发布合规 |
 | 4 | `utils/CharAudio.java`（新增） | 单例 MediaPlayer：`play(char, onDone)`、`stop()`、`release()`；文件缺失/解码失败回退 `TTSManager.speak(char)` | 复用同一个 MediaPlayer，避免每次 create/release 的延迟与爆音 |
@@ -260,6 +616,7 @@
 | 6 | `ui/HomeFragment.java`、`ui/StudyPagerActivity.java`、`ui/TestActivity.java`、`WordListActivity.java`（以及目前未被调用的 `ui/CardActions.java`） | 点字/播放按钮/考试读题 → `CharAudio.play()`，失败回退 TTS | 覆盖所有"读单字"入口 |
 | 7 | `adapter/WordPagerAdapter.java` | `Segment` 增加"音频段"标记；`playNext` 支持"先播音频、再 TTS"的混合序列；拼读的整音节用字音频，声母/韵母用 TTS 汉字提示 | 保留现有逐段高亮逻辑 |
 | 8 | `app/build.gradle` | 可选：`androidResources { noCompress += 'm4a' }` | `.m4a` 本身已压缩，通常不需要；确认打包后未二次压缩即可 |
+| 9 | `legal/voice/`（仓库外归档，见 3.1） | 按 3.1.4 收齐合同/条款快照/账单/合成清单/验收记录 | 先定音源与授权，再生成音频，避免返工 |
 
 阶段 v1.13 验收：断网、装任意引擎/无中文语音包的手机上，单字与考试读题仍为标准普通话；删掉某个音频文件能自动回退 TTS；APK ≤ 24 MB。
 
