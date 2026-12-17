@@ -1082,7 +1082,7 @@ public final class CharAudio {
 | 盖 | `ge` | `gài` | 覆盖/掩盖/涵盖 | 原值是姓氏音 |
 | 薄 | `bo` | `bó` | 薄弱/单薄/轻薄 | 组词均读 bó；`pinyin.txt` 给 báo，需覆盖 |
 
-> 统计口径：按 `PinyinHelper.plain()` 的去调规则比较，47 条音节不同 + 3 条仅 `ü` 不同 = 50 条。
+> 统计口径：按 `PinyinHelper.stripTone()` 的去调规则比较，47 条音节不同 + 3 条仅 `ü` 不同 = 50 条。实际重生成时又发现 5 条声调错误（呢/罗/只/地/佛），已一并写入 `tools/pinyin_overrides.tsv`，合计 55 条。
 
 ## 附录 B：音频体积测算
 
@@ -1112,4 +1112,4 @@ public final class CharAudio {
 - 规划新增：`utils/SpeechRouter.java`、`utils/SpeechEngine.java`、`utils/SystemTtsEngine.java`、`utils/CharAudio.java`、`ui/CustomTextActivity.java`、`assets/library/polyphones.tsv`、`tools/data/cn3500.txt`
 - 构建：`app/build.gradle`（`versionName 1.11`、`minSdk 24`、`compileSdk 34`）、`gradle/wrapper/gradle-wrapper.properties`
 
-> 本轮未修改任何仓库代码，仅更新本文档。
+> 第一批（不依赖音源）的拼音数据、拼读、TTS 设置与多音字表已落地，改动清单与验证步骤见 `docs/tts-pinyin-batch1-changes.md`。

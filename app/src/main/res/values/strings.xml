@@ -48,6 +48,17 @@
     <string name="settings_good">良好分数线</string>
     <string name="settings_excellent">优秀分数线</string>
     <string name="settings_exam_hint">解锁进度：本批字认到这个比例才解锁该年级考试。\n及格 / 良好 / 优秀：成绩评语和毕业证书用语按这三条线判定。</string>
+    <string name="settings_tts">朗读设置</string>
+    <string name="settings_tts_engine">朗读引擎</string>
+    <string name="settings_tts_engine_default">系统默认</string>
+    <string name="settings_tts_pick">选择</string>
+    <string name="settings_tts_engine_dialog">选择朗读引擎</string>
+    <string name="settings_tts_rate">语速</string>
+    <string name="settings_tts_pitch">音调</string>
+    <string name="settings_tts_preview">试听</string>
+    <string name="settings_tts_value">%1$d%%</string>
+    <string name="settings_tts_preview_text">你好，我们一起来学写字。这个字念家，家庭的家。</string>
+    <string name="settings_tts_hint">建议选手机自带的中文引擎；如果没声音，请到系统设置里安装中文语音包。语速和音调 100 为正常。</string>
     <string name="settings_save">保存</string>
     <string name="settings_saved">设置已保存</string>
     <string name="settings_pick_failed">读取图片失败，换一张试试</string>

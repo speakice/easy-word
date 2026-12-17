@@ -14,6 +14,7 @@ import android.view.ViewOutlineProvider;
 import android.view.inputmethod.InputMethodManager;
 import android.widget.EditText;
 import android.widget.LinearLayout;
+import android.widget.SeekBar;
 import android.widget.TextView;
 import android.widget.Toast;
 
@@ -27,6 +28,7 @@ import com.easyword.learn.databinding.ItemCustomTextBinding;
 import com.easyword.learn.data.TestCatalog;
 import com.easyword.learn.utils.CustomText;
 import com.easyword.learn.utils.Settings;
+import com.easyword.learn.utils.TTSManager;
 import com.easyword.learn.viewmodel.WordViewModel;
 
 import java.io.File;
@@ -47,6 +49,7 @@ public class SettingsActivity extends BaseActivity {
 
     private ActivitySettingsBinding binding;
     private WordViewModel viewModel;
+    private TTSManager tts;
     private final List<CustomText.Entry> customEntries = new ArrayList<>();
     private int currentBatch = 1;
 
@@ -75,6 +78,8 @@ public class SettingsActivity extends BaseActivity {
         binding.rowAvatar.setOnClickListener(v -> pickImage());
 
         loadCurrent();
+        tts = TTSManager.getInstance(this);
+        setupTtsSettings();
         binding.btnSaveSettings.setOnClickListener(v -> save());
 
         viewModel = new ViewModelProvider(this).get(WordViewModel.class);
@@ -94,6 +99,108 @@ public class SettingsActivity extends BaseActivity {
         binding.editGood.setText(String.valueOf(Settings.goodScore(this)));
         binding.editExcellent.setText(String.valueOf(Settings.excellentScore(this)));
         showAvatar();
+    }
+
+    // ---------- 朗读设置 ----------
+
+    private void setupTtsSettings() {
+        // 之前选过的引擎可能已经被卸载：回退到系统默认，避免设置里一直显示一个不存在的包名
+        String saved = Settings.ttsEngine(this);
+        if (!saved.isEmpty() && !engineInstalled(saved)) {
+            Settings.setTtsEngine(this, "");
+            saved = "";
+        }
+        binding.textTtsEngine.setText(tts.describeEngine(saved));
+
+        final int rate = Settings.ttsRate(this);
+        binding.seekRate.setMax(Settings.MAX_TTS_RATE - Settings.MIN_TTS_RATE);
+        binding.seekRate.setProgress(rate - Settings.MIN_TTS_RATE);
+        binding.textRateValue.setText(getString(R.string.settings_tts_value, rate));
+        binding.seekRate.setOnSeekBarChangeListener(new SeekListener() {
+            @Override
+            public void onProgressChanged(SeekBar seekBar, int progress, boolean fromUser) {
+                int value = Settings.MIN_TTS_RATE + progress;
+                binding.textRateValue.setText(getString(R.string.settings_tts_value, value));
+                if (fromUser) {
+                    Settings.setTtsRate(SettingsActivity.this, value);
+                    tts.applySpeechSettings();
+                }
+            }
+        });
+
+        final int pitch = Settings.ttsPitch(this);
+        binding.seekPitch.setMax(Settings.MAX_TTS_PITCH - Settings.MIN_TTS_PITCH);
+        binding.seekPitch.setProgress(pitch - Settings.MIN_TTS_PITCH);
+        binding.textPitchValue.setText(getString(R.string.settings_tts_value, pitch));
+        binding.seekPitch.setOnSeekBarChangeListener(new SeekListener() {
+            @Override
+            public void onProgressChanged(SeekBar seekBar, int progress, boolean fromUser) {
+                int value = Settings.MIN_TTS_PITCH + progress;
+                binding.textPitchValue.setText(getString(R.string.settings_tts_value, value));
+                if (fromUser) {
+                    Settings.setTtsPitch(SettingsActivity.this, value);
+                    tts.applySpeechSettings();
+                }
+            }
+        });
+
+        binding.btnPickEngine.setOnClickListener(v -> pickEngine());
+        binding.btnPreviewVoice.setOnClickListener(v -> {
+            tts.applySpeechSettings();
+            tts.speak(getString(R.string.settings_tts_preview_text));
+        });
+    }
+
+    private boolean engineInstalled(String packageName) {
+        for (TTSManager.EngineInfo info : tts.availableEngines()) {
+            if (info.packageName.equals(packageName)) {
+                return true;
+            }
+        }
+        return false;
+    }
+
+    /** 选择朗读引擎：系统默认 + 手机上已安装的引擎。 */
+    private void pickEngine() {
+        List<TTSManager.EngineInfo> engines = tts.availableEngines();
+        final String[] labels = new String[engines.size() + 1];
+        final String[] packages = new String[engines.size() + 1];
+        labels[0] = getString(R.string.settings_tts_engine_default);
+        packages[0] = "";
+        for (int i = 0; i < engines.size(); i++) {
+            labels[i + 1] = engines.get(i).label;
+            packages[i + 1] = engines.get(i).packageName;
+        }
+        String current = Settings.ttsEngine(this);
+        int checked = 0;
+        for (int i = 0; i < packages.length; i++) {
+            if (packages[i].equals(current)) {
+                checked = i;
+                break;
+            }
+        }
+        new AlertDialog.Builder(this)
+                .setTitle(R.string.settings_tts_engine_dialog)
+                .setSingleChoiceItems(labels, checked, (dialog, which) -> {
+                    Settings.setTtsEngine(this, packages[which]);
+                    binding.textTtsEngine.setText(labels[which]);
+                    // 切换引擎后重新绑定；新引擎不可用时会自动退回系统默认
+                    tts.reload();
+                    dialog.dismiss();
+                })
+                .setNegativeButton("取消", null)
+                .show();
+    }
+
+    /** SeekBar 只需要 onProgressChanged，另外两个回调留空。 */
+    private abstract static class SeekListener implements SeekBar.OnSeekBarChangeListener {
+        @Override
+        public void onStartTrackingTouch(SeekBar seekBar) {
+        }
+
+        @Override
+        public void onStopTrackingTouch(SeekBar seekBar) {
+        }
     }
 
     private void showAvatar() {

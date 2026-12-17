@@ -3,6 +3,8 @@ package com.easyword.learn.utils;
 import android.app.Activity;
 import android.content.Context;
 import android.content.Intent;
+import android.content.pm.ApplicationInfo;
+import android.content.pm.PackageManager;
 import android.content.pm.ResolveInfo;
 import android.media.AudioAttributes;
 import android.media.AudioManager;
@@ -12,7 +14,10 @@ import android.os.Looper;
 import android.os.SystemClock;
 import android.speech.tts.TextToSpeech;
 import android.speech.tts.UtteranceProgressListener;
+import android.speech.tts.Voice;
 import android.util.Log;
+
+import com.easyword.learn.R;
 
 import java.lang.ref.WeakReference;
 import java.util.ArrayList;
@@ -129,12 +134,21 @@ public final class TTSManager {
 
     // ---------- 初始化 ----------
 
-    /** 从头初始化：先试系统默认引擎，再依次试其它已安装的引擎。 */
+    /** 从头初始化：优先用户指定的引擎，再试系统默认，最后试其它已安装的引擎。 */
     private void startInit() {
         final int token = ++initToken;
         engines = new ArrayList<>();
+        // 用户在设置里指定的引擎排在最前面；没指定时行为和以前一样，先试系统默认
+        String preferred = Settings.ttsEngine(appContext);
+        if (!preferred.isEmpty()) {
+            engines.add(preferred);
+        }
         engines.add(DEFAULT_ENGINE);
-        engines.addAll(installedEngines());
+        for (String pkg : installedEngines()) {
+            if (!engines.contains(pkg)) {
+                engines.add(pkg);
+            }
+        }
         engineIndex = 0;
         attemptsOfEngine = 0;
         languageFailure = false;
@@ -175,6 +189,9 @@ public final class TTSManager {
                 result = tts.setLanguage(Locale.CHINESE);
             }
             if (!missingLanguage(result)) {
+                // 中文可用后，优先选本地 zh-CN 音色（本 App 没有联网权限），再套用语速/音调
+                applyChineseVoice();
+                applySpeechSettings();
                 status = Status.READY;
                 flushPending();
                 return;
@@ -257,6 +274,113 @@ public final class TTSManager {
             Log.w(TAG, "枚举朗读引擎失败", e);
         }
         return packages;
+    }
+
+    /** 设置页用的引擎信息：包名 + 给用户看的名称。 */
+    public static final class EngineInfo {
+        public final String packageName;
+        public final String label;
+
+        EngineInfo(String packageName, String label) {
+            this.packageName = packageName;
+            this.label = label;
+        }
+    }
+
+    /** 手机上可选的朗读引擎（不含“系统默认”，设置页自己加一项）。 */
+    public List<EngineInfo> availableEngines() {
+        List<EngineInfo> out = new ArrayList<>();
+        PackageManager pm = appContext.getPackageManager();
+        for (String pkg : installedEngines()) {
+            String label = pkg;
+            try {
+                ApplicationInfo info = pm.getApplicationInfo(pkg, 0);
+                CharSequence name = pm.getApplicationLabel(info);
+                if (name != null && name.length() > 0) {
+                    label = name.toString();
+                }
+            } catch (Exception ignore) {
+                // 取不到名称就显示包名，不影响选择
+            }
+            out.add(new EngineInfo(pkg, label));
+        }
+        return out;
+    }
+
+    /** 把包名翻译成设置页显示的名称；空包名表示“系统默认”。 */
+    public String describeEngine(String packageName) {
+        if (packageName == null || packageName.trim().isEmpty()) {
+            return appContext.getString(R.string.settings_tts_engine_default);
+        }
+        for (EngineInfo info : availableEngines()) {
+            if (info.packageName.equals(packageName)) {
+                return info.label;
+            }
+        }
+        return packageName;
+    }
+
+    /** 重新读取设置并初始化引擎（设置页切换引擎后调用）。 */
+    public void reload() {
+        startInit();
+    }
+
+    /** 语速 / 音调改动后立即生效（设置页拖动滑杆、点试听时调用）。 */
+    public void applySpeechSettings() {
+        if (tts == null) {
+            return;
+        }
+        try {
+            tts.setSpeechRate(Settings.ttsRate(appContext) / 100f);
+            tts.setPitch(Settings.ttsPitch(appContext) / 100f);
+        } catch (Exception e) {
+            Log.w(TAG, "设置语速/音调失败", e);
+        }
+    }
+
+    /**
+     * 优先选本地的 zh-CN 音色：本 App 没有联网权限，网络音色即使选了也读不出来。
+     * 引擎不支持 getVoices / setVoice 时保持 setLanguage 的结果。
+     */
+    private void applyChineseVoice() {
+        if (tts == null) {
+            return;
+        }
+        try {
+            java.util.Set<Voice> voices = tts.getVoices();
+            if (voices == null) {
+                return;
+            }
+            Voice best = null;
+            int bestScore = Integer.MIN_VALUE;
+            for (Voice voice : voices) {
+                Locale locale = voice.getLocale();
+                if (locale == null || !"zh".equalsIgnoreCase(locale.getLanguage())) {
+                    continue;
+                }
+                if (voice.isNetworkConnectionRequired()) {
+                    continue;   // 没有 INTERNET 权限，不要选网络音色
+                }
+                int score = voice.getQuality();
+                if ("CN".equalsIgnoreCase(locale.getCountry())) {
+                    score += 1000;
+                }
+                String name = voice.getName() == null
+                        ? "" : voice.getName().toLowerCase(Locale.US);
+                if (name.contains("zh-cn") || name.contains("cmn")) {
+                    score += 200;
+                }
+                if (score > bestScore) {
+                    bestScore = score;
+                    best = voice;
+                }
+            }
+            if (best != null && tts.setVoice(best) != TextToSpeech.SUCCESS) {
+                Log.w(TAG, "音色设置失败，继续使用默认音色：" + best.getName());
+            }
+        } catch (Exception e) {
+            Log.w(TAG, "选择中文音色失败", e);
+        }
     }
 
     private static void applyAudioAttributes(TextToSpeech engine) {

@@ -17,12 +17,22 @@ public final class Settings {
     private static final String KEY_GOOD = "good_score";
     private static final String KEY_EXCELLENT = "excellent_score";
     private static final String KEY_LAST_WORD = "last_word";
+    private static final String KEY_TTS_ENGINE = "tts_engine";
+    private static final String KEY_TTS_RATE = "tts_rate";
+    private static final String KEY_TTS_PITCH = "tts_pitch";
 
     public static final String DEFAULT_NICKNAME = "我的学习";
     public static final int DEFAULT_UNLOCK = 80;
     public static final int DEFAULT_PASS = 60;
     public static final int DEFAULT_GOOD = 80;
     public static final int DEFAULT_EXCELLENT = 90;
+    /** 朗读语速 / 音调，100 = 正常。 */
+    public static final int DEFAULT_TTS_RATE = 100;
+    public static final int DEFAULT_TTS_PITCH = 100;
+    public static final int MIN_TTS_RATE = 50;
+    public static final int MAX_TTS_RATE = 150;
+    public static final int MIN_TTS_PITCH = 50;
+    public static final int MAX_TTS_PITCH = 150;
 
     private Settings() {
     }
@@ -103,6 +113,44 @@ public final class Settings {
 
     public static void setExcellentScore(Context context, int value) {
         prefs(context).edit().putInt(KEY_EXCELLENT, clamp(value, 1, 100)).apply();
+    }
+
+    // ---------- 朗读（TTS） ----------
+
+    /**
+     * 指定的朗读引擎包名；空串表示跟随系统默认引擎。
+     * 引擎不在手机上时，TTSManager 会自动回退到系统默认，不会读不出声。
+     */
+    public static String ttsEngine(Context context) {
+        String value = prefs(context).getString(KEY_TTS_ENGINE, "");
+        return value == null ? "" : value.trim();
+    }
+
+    public static void setTtsEngine(Context context, String packageName) {
+        prefs(context).edit().putString(KEY_TTS_ENGINE,
+                packageName == null ? "" : packageName.trim()).apply();
+    }
+
+    /** 朗读语速（50~150，100 = 正常）。 */
+    public static int ttsRate(Context context) {
+        return clamp(prefs(context).getInt(KEY_TTS_RATE, DEFAULT_TTS_RATE),
+                MIN_TTS_RATE, MAX_TTS_RATE);
+    }
+
+    public static void setTtsRate(Context context, int value) {
+        prefs(context).edit().putInt(KEY_TTS_RATE,
+                clamp(value, MIN_TTS_RATE, MAX_TTS_RATE)).apply();
+    }
+
+    /** 朗读音调（50~150，100 = 正常）。 */
+    public static int ttsPitch(Context context) {
+        return clamp(prefs(context).getInt(KEY_TTS_PITCH, DEFAULT_TTS_PITCH),
+                MIN_TTS_PITCH, MAX_TTS_PITCH);
+    }
+
+    public static void setTtsPitch(Context context, int value) {
+        prefs(context).edit().putInt(KEY_TTS_PITCH,
+                clamp(value, MIN_TTS_PITCH, MAX_TTS_PITCH)).apply();
     }
 
     private static int clamp(int value, int min, int max) {

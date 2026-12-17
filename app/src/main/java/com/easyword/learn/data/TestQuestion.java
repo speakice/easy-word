@@ -81,8 +81,9 @@ public class TestQuestion {
     }
 
     private static boolean sameReading(Word a, Word b) {
-        String pa = a.getPinyin() == null ? "" : a.getPinyin().trim().toLowerCase();
-        String pb = b.getPinyin() == null ? "" : b.getPinyin().trim().toLowerCase();
+        // 拼音数据现在带声调：按去调后的音节比较，避免把“妈 / 马”放进同一题的备选项
+        String pa = com.easyword.learn.utils.PinyinHelper.stripTone(a.getPinyin());
+        String pb = com.easyword.learn.utils.PinyinHelper.stripTone(b.getPinyin());
         return !pa.isEmpty() && pa.equals(pb);
     }
 }

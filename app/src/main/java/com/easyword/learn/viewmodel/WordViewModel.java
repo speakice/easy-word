@@ -15,6 +15,7 @@ import com.easyword.learn.data.Word;
 import com.easyword.learn.data.WordDao;
 import com.easyword.learn.data.WordDatabase;
 import com.easyword.learn.data.WordRepository;
+import com.easyword.learn.utils.Polyphones;
 import com.easyword.learn.utils.Settings;
 
 import java.text.SimpleDateFormat;
@@ -499,7 +500,10 @@ public class WordViewModel extends AndroidViewModel {
                 }
                 Word word = new Word();
                 word.setWord(ch);
-                word.setPinyin(com.easyword.learn.utils.WordLibrary.pinyin(app, ch));
+                // 姓氏 / 地名多音字优先（单 shàn、六安 lù ān），否则用字库默认读音
+                String special = Polyphones.readingFor(app, ch, hits);
+                word.setPinyin(special != null
+                        ? special : com.easyword.learn.utils.WordLibrary.pinyin(app, ch));
                 word.setCategory("我的资料");
                 word.setWords(words.toString());
                 word.setUsage(usage.toString());

@@ -7,7 +7,7 @@ import java.util.Map;
 
 /**
  * 汉语拼音小工具：声母 / 韵母表、把音节拆成「声母 + 韵母」（中间加空格显示），
- * 以及"拼读"要念的内容（会 → hui，喝，威，hui）。
+ * 以及“拼读”要念的内容（会 → 会，喝，威，会，全部用汉字，不读拉丁字母）。
  */
 public final class PinyinHelper {
 
@@ -53,6 +53,11 @@ public final class PinyinHelper {
     }
 
     private PinyinHelper() {
+    }
+
+    /** 去掉声调（ü 统一成 v 便于比较）。 */
+    public static String stripTone(String pinyin) {
+        return plain(pinyin);
     }
 
     /** 去掉声调（ü 统一成 v 便于比较）。 */
@@ -158,28 +163,43 @@ public final class PinyinHelper {
     }
 
     /**
-     * 拼读要念的内容：会 → "hui，喝，威，hui"；扁 → "biǎn，玻，衣，安，biǎn"
-     * （先读整个音节，再读声母和韵母，最后再读一遍）。整体认读音节只连读两遍。
+     * 拼读要念的内容，全部用汉字，不把拉丁字母交给中文引擎：
+     * 会 → "喝，威，会"；安（零声母）/ 知（整体认读）→ 空串，直接读字本身。
+     *
+     * <p>调用方会先读一遍整字，所以这里只返回“声母 + 韵母 + 整字”，不再重复第一个整字。</p>
+     *
+     * @param pinyin 带调拼音（如 huì）
+     * @param ch     对应的汉字（如 会）
      */
-    public static String spelling(String pinyin) {
-        if (pinyin == null || pinyin.trim().isEmpty()) {
+    public static String spelling(String pinyin, String ch) {
+        if (pinyin == null || pinyin.trim().isEmpty() || ch == null || ch.isEmpty()) {
             return "";
         }
         String value = pinyin.trim();
+        if (value.contains(" ") || value.contains("，")) {
+            return "";   // 多音节拼音不在这里拆，交给调用方按词朗读
+        }
         String initial = initialOf(value);
         if (initial.isEmpty()) {
-            return value + "，" + value;
+            // 零声母 / 整体认读音节：拆不出声母韵母，直接读字本身
+            return "";
         }
         String finals = value.substring(initial.length());
+        StringBuilder sb = new StringBuilder();
         String initialSound = soundOfInitial(initial);
-        StringBuilder sb = new StringBuilder(value).append("，");
         if (!initialSound.isEmpty()) {
-            sb.append(initialSound).append("，");
+            sb.append(initialSound);
         }
         for (String part : finalReadings(finals)) {
-            sb.append(part).append("，");
+            if (sb.length() > 0) {
+                sb.append("，");
+            }
+            sb.append(part);
         }
-        sb.append(value);
-        return sb.toString();
+        if (sb.length() == 0) {
+            return "";
+        }
+        // 最后再读一遍整字，形成“声母 — 韵母 — 整字”的拼读
+        return sb.append("，").append(ch).toString();
     }
 }

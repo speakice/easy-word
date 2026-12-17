@@ -28,6 +28,7 @@ import com.easyword.learn.databinding.ItemGradeDoneBinding;
 import com.easyword.learn.databinding.ItemWordCardBinding;
 import com.easyword.learn.utils.EmphasisText;
 import com.easyword.learn.utils.KaraokeHighlighter;
+import com.easyword.learn.utils.PinyinHelper;
 import com.easyword.learn.utils.TTSManager;
 import com.easyword.learn.view.DrawingView;
 import com.easyword.learn.view.StrokeAnimationView;
@@ -96,7 +97,8 @@ public class WordPagerAdapter extends ListAdapter<Word, RecyclerView.ViewHolder>
 
     // ---- 自动朗读（歌词跟随）状态 ----
     private static final int TYPE_CHAR = 0;
-    private static final int TYPE_SPELL = 4;
+    /** 单字 + 拼读合并成一段朗读，避免同一个字被拆成两次 TTS 调用。 */
+    private static final int TYPE_CHAR_SPELL = 4;
     private static final int TYPE_WORD = 1;
     private static final int TYPE_RHYME = 2;
     private static final int TYPE_USAGE = 3;
@@ -239,12 +241,15 @@ public class WordPagerAdapter extends ListAdapter<Word, RecyclerView.ViewHolder>
         List<Segment> segments = new ArrayList<>();
         Context ctx = b.getRoot().getContext();
 
-        segments.add(new Segment(TYPE_CHAR, word.getWord(), word.getWord(), -1, null));
-
-        // 拼读：先读整个音节，再读声母、韵母，最后再读一遍（会 → hui，喝，威，hui）
-        String spelling = com.easyword.learn.utils.PinyinHelper.spelling(word.getPinyin());
-        if (!spelling.isEmpty()) {
-            segments.add(new Segment(TYPE_SPELL, spelling, null, -1, null));
+        // 单字和拼读合成一段：先读字，再读“声母—韵母—整字”。
+        // 拼读提示全部用汉字（会 → 会，喝，威，会），不把拉丁拼音交给中文引擎。
+        String spelling = PinyinHelper.spelling(word.getPinyin(), word.getWord());
+        if (spelling.isEmpty()) {
+            segments.add(new Segment(TYPE_CHAR, word.getWord(), word.getWord(), -1, null));
+        } else {
+            // 拼读提示本身已包含整字，所以这里直接接在整字后面
+            segments.add(new Segment(TYPE_CHAR_SPELL, word.getWord() + "，" + spelling,
+                    word.getWord(), -1, null));
         }
 
         String[] wordArr = word.getWords() == null ? new String[0]
@@ -279,8 +284,10 @@ public class WordPagerAdapter extends ListAdapter<Word, RecyclerView.ViewHolder>
                 b.textWord.setTextColor(READ_HIGHLIGHT);
                 b.strokeView.replay();
                 break;
-            case TYPE_SPELL:
-                // 拼读时把拼音标红（跟朗读高亮同色），方便跟着念
+            case TYPE_CHAR_SPELL:
+                // 单字和拼读在同一段声音里：整字和拼音一起标红，跟着念
+                b.textWord.setTextColor(READ_HIGHLIGHT);
+                b.strokeView.replay();
                 b.textPinyin.setTextColor(READ_HIGHLIGHT);
                 break;
             case TYPE_WORD:
