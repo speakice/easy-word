@@ -22,6 +22,9 @@ import com.easyword.learn.databinding.FragmentLearnBinding;
 import com.easyword.learn.utils.Settings;
 import com.easyword.learn.utils.TTSManager;
 import com.easyword.learn.utils.VibrateUtil;
+import com.easyword.learn.utils.speech.SpeechCallback;
+import com.easyword.learn.utils.speech.SpeechRequest;
+import com.easyword.learn.utils.speech.SpeechRouter;
 import com.easyword.learn.viewmodel.WordViewModel;
 
 import java.util.ArrayList;
@@ -63,7 +66,7 @@ public class HomeFragment extends Fragment implements WordPagerAdapter.CardListe
     public void onViewCreated(@NonNull View view, @Nullable Bundle savedInstanceState) {
         viewModel = new ViewModelProvider(requireActivity()).get(WordViewModel.class);
         tts = TTSManager.getInstance(requireContext());
-        cardActions = new CardActions(viewModel, tts, requireContext());
+        cardActions = new CardActions(viewModel, requireContext());
 
         pagerAdapter = new WordPagerAdapter(this, tts);
         binding.viewPager.setAdapter(pagerAdapter);
@@ -292,7 +295,9 @@ public class HomeFragment extends Fragment implements WordPagerAdapter.CardListe
 
     @Override
     public void onWordTap(Word word) {
-        tts.speak(word.getWord());
+        SpeechRouter.get(requireContext()).speak(
+                SpeechRequest.charOf(word.getWord(), word.getPinyin()),
+                SpeechCallback.NONE);
     }
 
     @Override
@@ -314,7 +319,11 @@ public class HomeFragment extends Fragment implements WordPagerAdapter.CardListe
 
     @Override
     public void onSpeak(String text) {
-        tts.speak(text);
+        if (text == null || text.trim().isEmpty()) {
+            return;
+        }
+        SpeechRouter.get(requireContext()).speak(
+                SpeechRequest.sentenceOf(text), SpeechCallback.NONE);
     }
 
     @Override

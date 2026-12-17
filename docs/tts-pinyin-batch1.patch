@@ -1,0 +1,6614 @@
+diff --git a/app/build.gradle b/app/build.gradle
+index e61e44e..6397344 100644
+--- a/app/build.gradle
++++ b/app/build.gradle
+@@ -48,6 +48,11 @@ android {
+         viewBinding true
+     }
+ 
++    // 预置音频用 AssetFileDescriptor 直接播放，必须保持不压缩（m4a/ogg 本身已压缩）
++    androidResources {
++        noCompress += ['m4a', 'ogg']
++    }
++
+     // 打正式包时跳过 lint 检查：本机 Android Studio 自带的是 JDK 25，
+     // 而 AGP 8.7 捆绑的 lint 还不支持 JDK 25（会报 lintVitalAnalyzeRelease 失败）。
+     // 想跑 lint 的话，用 JDK 17 执行 ./gradlew :app:lintDebug 即可。
+diff --git a/app/src/main/assets/audio/index.tsv b/app/src/main/assets/audio/index.tsv
+new file mode 100644
+index 0000000..e97af62
+--- /dev/null
++++ b/app/src/main/assets/audio/index.tsv
+@@ -0,0 +1,44 @@
++text	pinyin	variant	synth_text	asset	duration_ms	bytes	sha256	quality
++一	yī	default	一	chars/4E00__yi1.m4a	470	3089	33aa4f44525c6a7d542a00208cff1e26dba3aa48e40ccf26068cf1d89ee0f6a2	ok
++二	èr	default	二	chars/4E8C__er4.m4a	460	3053	446ff84cdf04628fd94930a9f56a87bb523a6026d59ed7b909a9e3925b735ed7	ok
++人	rén	default	人	chars/4EBA__ren2.m4a	390	2891	adc80fbe4d2f88d29aca928b2ecb665ee57f77d32afc8b44ce2810dacd18ea8a	ok
++好	hǎo	default	好	chars/597D__hao3.m4a	380	2688	edea7a22e572d380462d3b44243ab6d19b2cc08376b5770ec2802ebd16e14764	ok
++大	dà	default	大	chars/5927__da4.m4a	370	2706	f0ebe52b92c1b3658fdb4b442685524449e6e148415848b1917a27c1ded45ec5	ok
++女	nǚ	default	女	chars/5973__nv3.m4a	360	2683	9acf641e5d3849b50c2527dd400b158d5a3efd58687ef430c0bbe8232fc8f3f6	ok
++绿	lǜ	default	绿	chars/7EFF__lv4.m4a	390	2915	ceb176788e6978d7cd076154839f0d970e4f600a9f75ec64e98aa038bc2158bb	ok
++去	qù	default	去	chars/53BB__qu4.m4a	300	2376	97e49c69d53da6ef70462426d8095c64429b55c3cfb210af38ff5595c7674638	ok
++妈	mā	default	妈	chars/5988__ma1.m4a	480	3254	2ed09216a320cbbfb64728e665141bde3bbb25eed65818421efcf71b3d1287c5	ok
++麻	má	default	麻	chars/9EBB__ma2.m4a	470	3085	8c7f4b24f69a4b22c99f585c92f322f75636007ec46ea79ebd7e7166de56f882	ok
++马	mǎ	default	马	chars/9A6C__ma3.m4a	300	2322	3e98d8e293c7cdcbc96bd7df8a2d5f7d31ad1fd30050c74c6dd826c0ad048640	ok
++骂	mà	default	骂	chars/9A82__ma4.m4a	460	3020	d7f06aff2c8100109649bc8aaafb06b3beb5179eef69709212eab4e2bedc795c	ok
++知	zhī	default	知	chars/77E5__zhi1.m4a	360	2693	88ebea2bb4ebcaabf4ec2303fba82d4f10efc5079cf96afc91038a282e5d8faa	ok
++吃	chī	default	吃	chars/5403__chi1.m4a	380	2683	2011ef7fe5f658b17fa37b4da6421bf471deb4eb32a7dde12e5dc546197981d3	ok
++是	shì	default	是	chars/662F__shi4.m4a	240	2170	850e2e4d372a8bbaf8bf8ed8f2f9cab8c80833efdfad3def56ee908a9259aadc	ok
++儿	ér	default	儿	chars/513F__er2.m4a	460	3015	efa3762d4ad4cdbb0b45c4770ca2f1538cc4081361f7c61b0caf506e7e6cb801	ok
++安	ān	default	安	chars/5B89__an1.m4a	380	2677	a4494604ef939e75bd406ca3f7491c8db776da30c8738137715255e4316e313c	ok
++我	wǒ	default	我	chars/6211__wo3.m4a	290	2370	2226ee00aad6bdf9d6b9d5f230099a9334413a9ee06a3c873cad0cc37904a506	ok
++会	huì	default	会	chars/4F1A__hui4.m4a	380	2676	07023316c5f2c8eccdab3da94d7f7cb719bf45f8771519f999bfb2a0fb78a6e4	ok
++学	xué	default	学	chars/5B66__xue2.m4a	380	2703	f4182754ef497b895eba9e0b5190bc817cfdaaf791756c362f81e621a96635bc	ok
++写	xiě	default	写	chars/5199__xie3.m4a	480	3246	7e6fbbb6709dee77db0e2a7b15e07a409e59bbbbaa07324556cb57320d7ea1b5	ok
++家	jiā	default	家	chars/5BB6__jia1.m4a	300	2433	c85e54eabaf93f82fcfb2c664ebe5c3b68736e4d566b379552939b4b45d54eee	ok
++你	nǐ	default	你	chars/4F60__ni3.m4a	370	2668	77e032421c9fe22b35ddaabf33125d5075fb84573fca7d31491b8535dcfb8d46	ok
++薄	bó	default	博	chars/8584__bo2.m4a	480	3272	f3b92d210c2fa71a4e3c4b28cb8057dc9498c98174498be7a8ec54cbdf41e849	ok
++呢	ní	default	尼	chars/5462__ni2.m4a	380	2675	0f7d95e19b68f16f83d4f65d062d6f028d7056d25eca246fc83d0f6fb81accbd	ok
++罗	luó	default	罗	chars/7F57__luo2.m4a	360	2683	3e68ae8cd416521e56e71a4d76fe5941247beb1f3f57206d4d6fb05aa783e07e	ok
++只	zhǐ	default	只	chars/53EA__zhi3.m4a	460	3027	e6f73ea6c091d0da8a12a4bef6d43621a5d9945e8a1eb687d700cd4eb86bdc32	ok
++地	dì	default	地	chars/5730__di4.m4a	260	2252	a34415a0974e1df7c9491222e3ec027f3b582ebfd44cfda788eebd0150c31063	ok
++佛	fó	default	佛	chars/4F5B__fo2.m4a	470	3081	bc07505620717394a1d7b52093383e2bc43d7667797b0e1a14c2511ee6b4e618	ok
++单	dān	default	单	chars/5355__dan1.m4a	290	2392	9fb92c1d336d81557793f6b7e7b70ef048319b6157075ac7ceadfa17d3945ff6	ok
++解	jiě	default	解	chars/89E3__jie3.m4a	300	2393	436971c6e0cbf02d8b6ff2932ed347e0b11b7e5df87d18f1bd2dfb26865ebd4e	ok
++查	chá	default	查	chars/67E5__cha2.m4a	480	3228	c2b544460affd1f6fd6e9db798f1011d2c932c91a073118648f0598ab6a564e9	ok
++曾	céng	default	曾	chars/66FE__ceng2.m4a	370	2664	2eec8248a0821e5248b3bb2e98eb160a16a9def96d209c2dd915c6fde56ec9fe	ok
++乐	lè	default	乐	chars/4E50__le4.m4a	490	3206	90aa2c07dd4babf1786bc11b5af7abb3db4ef0c8d0d254a659659dc2e2a5a82e	ok
++长	zhǎng	default	长	chars/957F__zhang3.m4a	480	3249	6b5ed84bb08b6e407d34d1ab2e4a5ebc468d391491c85a7295ba82fc0f5d9daf	ok
++重	zhòng	default	重	chars/91CD__zhong4.m4a	460	3034	9fc5c4868b8f4900a9f111cf9b016f2bb11658125aa9919f71bcc9e8d6d81fa1	ok
++行	xíng	default	行	chars/884C__xing2.m4a	370	2680	f92155ce04870a20066be8554e9b5981d269700f3f1c265dddbd6d50783005bc	ok
++率	lǜ	default	率	chars/7387__lv4.m4a	380	2678	186ff2c2953e3c581f07f80b6714b7dadf78fc1462ac886a42c9ceaaae67c925	ok
++单	shàn	surname	善	chars/5355__shan4.m4a	460	3040	4ce9a6c789bf6c6f1a83e96015b2611baa40d4cc22774b49b8888044af215500	ok
++解	xiè	surname	谢	chars/89E3__xie4.m4a	370	2661	e5458a27560ccbf487f1ad21eb031163e5a7d392d6fc98d47844d3158b7abdce	ok
++查	zhā	surname	渣	chars/67E5__zha1.m4a	290	2249	b3b2a58b4debe2631cb4af9e9366275a91ea5c21220e7aee375028c77e53a436	ok
++乐	yuè	surname	月	chars/4E50__yue4.m4a	700	3990	f9abde371eea6dd69904d00bcc7519fe4e54fdc3a2a76c2ecb9d20aba4ffcedc	ok
++曾	zēng	surname	增	chars/66FE__zeng1.m4a	360	2682	b83b5c5b2d304139be2513395a14c3b420be5e4ec48faa56b5c822f86316c338	ok
+diff --git a/app/src/main/assets/audio/manifest.json b/app/src/main/assets/audio/manifest.json
+new file mode 100644
+index 0000000..0367cdc
+--- /dev/null
++++ b/app/src/main/assets/audio/manifest.json
+@@ -0,0 +1,547 @@
++{
++ "version": 1,
++ "generated_at": "2026-12-17T15:50:30Z",
++ "kind": "chars",
++ "model": {
++  "name": "MeloTTS Chinese+English (ONNX)",
++  "package": "vits-melo-tts-zh_en",
++  "source": "https://github.com/k2-fsa/sherpa-onnx/releases/download/tts-models/vits-melo-tts-zh_en.tar.bz2",
++  "license": "MIT (MyShell.ai)",
++  "tar_sha256": "e58351ed7149f290a54534538badd4077cdbe6fddc964b24d0bee870415d1514",
++  "onnx_sha256": "bf30582eb1b012250a35b1a4a80e7dfbcf8485e7bb9de0d95efbbeef0e4ad86d",
++  "lexicon_sha256": "7236884b02435ac5d10cf69b4be40a61b45aa676b5300f0e412f185748fee528",
++  "tokens_sha256": "d18664a7e12bd7ea1022ddaf951e534e136815016c5a809d6b64156bffb4369d",
++  "runtime": "sherpa-onnx 2.0.3",
++  "noise_scale": 0.2,
++  "length_scale": 1.0,
++  "carriers": [
++   {
++    "template": "{}。这是一个字。",
++    "speed": 0.9
++   },
++   {
++    "template": "{}。这是一个字。",
++    "speed": 0.7
++   },
++   {
++    "template": "{}！这是一个字。",
++    "speed": 0.9
++   },
++   {
++    "template": "{}。这是字。",
++    "speed": 0.9
++   },
++   {
++    "template": "{}。这是字。",
++    "speed": 0.7
++   },
++   {
++    "template": "{}。这个字。",
++    "speed": 0.9
++   },
++   {
++    "template": "{}，这是一个字。",
++    "speed": 0.9
++   },
++   {
++    "template": "{}。读这个字。",
++    "speed": 0.9
++   },
++   {
++    "template": "{}。字。",
++    "speed": 0.7
++   },
++   {
++    "template": "{}。这是一个字。",
++    "speed": 0.6
++   },
++   {
++    "template": "{}。这是一个字。",
++    "speed": 1.1
++   }
++  ]
++ },
++ "format": {
++  "container": "m4a",
++  "codec": "aac-lc",
++  "sample_rate": 24000,
++  "channels": 1,
++  "bitrate": "32k"
++ },
++ "script_sha256": "a192112599e56f3d7a7f8165bab553fd419535d2169333e2e2bb5d8040559ba1",
++ "items": [
++  {
++   "text": "一",
++   "pinyin": "yī",
++   "variant": "default",
++   "synth_text": "一",
++   "asset": "chars/4E00__yi1.m4a",
++   "duration_ms": 470,
++   "bytes": 3089,
++   "sha256": "33aa4f44525c6a7d542a00208cff1e26dba3aa48e40ccf26068cf1d89ee0f6a2",
++   "quality": "ok"
++  },
++  {
++   "text": "二",
++   "pinyin": "èr",
++   "variant": "default",
++   "synth_text": "二",
++   "asset": "chars/4E8C__er4.m4a",
++   "duration_ms": 460,
++   "bytes": 3053,
++   "sha256": "446ff84cdf04628fd94930a9f56a87bb523a6026d59ed7b909a9e3925b735ed7",
++   "quality": "ok"
++  },
++  {
++   "text": "人",
++   "pinyin": "rén",
++   "variant": "default",
++   "synth_text": "人",
++   "asset": "chars/4EBA__ren2.m4a",
++   "duration_ms": 390,
++   "bytes": 2891,
++   "sha256": "adc80fbe4d2f88d29aca928b2ecb665ee57f77d32afc8b44ce2810dacd18ea8a",
++   "quality": "ok"
++  },
++  {
++   "text": "好",
++   "pinyin": "hǎo",
++   "variant": "default",
++   "synth_text": "好",
++   "asset": "chars/597D__hao3.m4a",
++   "duration_ms": 380,
++   "bytes": 2688,
++   "sha256": "edea7a22e572d380462d3b44243ab6d19b2cc08376b5770ec2802ebd16e14764",
++   "quality": "ok"
++  },
++  {
++   "text": "大",
++   "pinyin": "dà",
++   "variant": "default",
++   "synth_text": "大",
++   "asset": "chars/5927__da4.m4a",
++   "duration_ms": 370,
++   "bytes": 2706,
++   "sha256": "f0ebe52b92c1b3658fdb4b442685524449e6e148415848b1917a27c1ded45ec5",
++   "quality": "ok"
++  },
++  {
++   "text": "女",
++   "pinyin": "nǚ",
++   "variant": "default",
++   "synth_text": "女",
++   "asset": "chars/5973__nv3.m4a",
++   "duration_ms": 360,
++   "bytes": 2683,
++   "sha256": "9acf641e5d3849b50c2527dd400b158d5a3efd58687ef430c0bbe8232fc8f3f6",
++   "quality": "ok"
++  },
++  {
++   "text": "绿",
++   "pinyin": "lǜ",
++   "variant": "default",
++   "synth_text": "绿",
++   "asset": "chars/7EFF__lv4.m4a",
++   "duration_ms": 390,
++   "bytes": 2915,
++   "sha256": "ceb176788e6978d7cd076154839f0d970e4f600a9f75ec64e98aa038bc2158bb",
++   "quality": "ok"
++  },
++  {
++   "text": "去",
++   "pinyin": "qù",
++   "variant": "default",
++   "synth_text": "去",
++   "asset": "chars/53BB__qu4.m4a",
++   "duration_ms": 300,
++   "bytes": 2376,
++   "sha256": "97e49c69d53da6ef70462426d8095c64429b55c3cfb210af38ff5595c7674638",
++   "quality": "ok"
++  },
++  {
++   "text": "妈",
++   "pinyin": "mā",
++   "variant": "default",
++   "synth_text": "妈",
++   "asset": "chars/5988__ma1.m4a",
++   "duration_ms": 480,
++   "bytes": 3254,
++   "sha256": "2ed09216a320cbbfb64728e665141bde3bbb25eed65818421efcf71b3d1287c5",
++   "quality": "ok"
++  },
++  {
++   "text": "麻",
++   "pinyin": "má",
++   "variant": "default",
++   "synth_text": "麻",
++   "asset": "chars/9EBB__ma2.m4a",
++   "duration_ms": 470,
++   "bytes": 3085,
++   "sha256": "8c7f4b24f69a4b22c99f585c92f322f75636007ec46ea79ebd7e7166de56f882",
++   "quality": "ok"
++  },
++  {
++   "text": "马",
++   "pinyin": "mǎ",
++   "variant": "default",
++   "synth_text": "马",
++   "asset": "chars/9A6C__ma3.m4a",
++   "duration_ms": 300,
++   "bytes": 2322,
++   "sha256": "3e98d8e293c7cdcbc96bd7df8a2d5f7d31ad1fd30050c74c6dd826c0ad048640",
++   "quality": "ok"
++  },
++  {
++   "text": "骂",
++   "pinyin": "mà",
++   "variant": "default",
++   "synth_text": "骂",
++   "asset": "chars/9A82__ma4.m4a",
++   "duration_ms": 460,
++   "bytes": 3020,
++   "sha256": "d7f06aff2c8100109649bc8aaafb06b3beb5179eef69709212eab4e2bedc795c",
++   "quality": "ok"
++  },
++  {
++   "text": "知",
++   "pinyin": "zhī",
++   "variant": "default",
++   "synth_text": "知",
++   "asset": "chars/77E5__zhi1.m4a",
++   "duration_ms": 360,
++   "bytes": 2693,
++   "sha256": "88ebea2bb4ebcaabf4ec2303fba82d4f10efc5079cf96afc91038a282e5d8faa",
++   "quality": "ok"
++  },
++  {
++   "text": "吃",
++   "pinyin": "chī",
++   "variant": "default",
++   "synth_text": "吃",
++   "asset": "chars/5403__chi1.m4a",
++   "duration_ms": 380,
++   "bytes": 2683,
++   "sha256": "2011ef7fe5f658b17fa37b4da6421bf471deb4eb32a7dde12e5dc546197981d3",
++   "quality": "ok"
++  },
++  {
++   "text": "是",
++   "pinyin": "shì",
++   "variant": "default",
++   "synth_text": "是",
++   "asset": "chars/662F__shi4.m4a",
++   "duration_ms": 240,
++   "bytes": 2170,
++   "sha256": "850e2e4d372a8bbaf8bf8ed8f2f9cab8c80833efdfad3def56ee908a9259aadc",
++   "quality": "ok"
++  },
++  {
++   "text": "儿",
++   "pinyin": "ér",
++   "variant": "default",
++   "synth_text": "儿",
++   "asset": "chars/513F__er2.m4a",
++   "duration_ms": 460,
++   "bytes": 3015,
++   "sha256": "efa3762d4ad4cdbb0b45c4770ca2f1538cc4081361f7c61b0caf506e7e6cb801",
++   "quality": "ok"
++  },
++  {
++   "text": "安",
++   "pinyin": "ān",
++   "variant": "default",
++   "synth_text": "安",
++   "asset": "chars/5B89__an1.m4a",
++   "duration_ms": 380,
++   "bytes": 2677,
++   "sha256": "a4494604ef939e75bd406ca3f7491c8db776da30c8738137715255e4316e313c",
++   "quality": "ok"
++  },
++  {
++   "text": "我",
++   "pinyin": "wǒ",
++   "variant": "default",
++   "synth_text": "我",
++   "asset": "chars/6211__wo3.m4a",
++   "duration_ms": 290,
++   "bytes": 2370,
++   "sha256": "2226ee00aad6bdf9d6b9d5f230099a9334413a9ee06a3c873cad0cc37904a506",
++   "quality": "ok"
++  },
++  {
++   "text": "会",
++   "pinyin": "huì",
++   "variant": "default",
++   "synth_text": "会",
++   "asset": "chars/4F1A__hui4.m4a",
++   "duration_ms": 380,
++   "bytes": 2676,
++   "sha256": "07023316c5f2c8eccdab3da94d7f7cb719bf45f8771519f999bfb2a0fb78a6e4",
++   "quality": "ok"
++  },
++  {
++   "text": "学",
++   "pinyin": "xué",
++   "variant": "default",
++   "synth_text": "学",
++   "asset": "chars/5B66__xue2.m4a",
++   "duration_ms": 380,
++   "bytes": 2703,
++   "sha256": "f4182754ef497b895eba9e0b5190bc817cfdaaf791756c362f81e621a96635bc",
++   "quality": "ok"
++  },
++  {
++   "text": "写",
++   "pinyin": "xiě",
++   "variant": "default",
++   "synth_text": "写",
++   "asset": "chars/5199__xie3.m4a",
++   "duration_ms": 480,
++   "bytes": 3246,
++   "sha256": "7e6fbbb6709dee77db0e2a7b15e07a409e59bbbbaa07324556cb57320d7ea1b5",
++   "quality": "ok"
++  },
++  {
++   "text": "家",
++   "pinyin": "jiā",
++   "variant": "default",
++   "synth_text": "家",
++   "asset": "chars/5BB6__jia1.m4a",
++   "duration_ms": 300,
++   "bytes": 2433,
++   "sha256": "c85e54eabaf93f82fcfb2c664ebe5c3b68736e4d566b379552939b4b45d54eee",
++   "quality": "ok"
++  },
++  {
++   "text": "你",
++   "pinyin": "nǐ",
++   "variant": "default",
++   "synth_text": "你",
++   "asset": "chars/4F60__ni3.m4a",
++   "duration_ms": 370,
++   "bytes": 2668,
++   "sha256": "77e032421c9fe22b35ddaabf33125d5075fb84573fca7d31491b8535dcfb8d46",
++   "quality": "ok"
++  },
++  {
++   "text": "薄",
++   "pinyin": "bó",
++   "variant": "default",
++   "synth_text": "博",
++   "asset": "chars/8584__bo2.m4a",
++   "duration_ms": 480,
++   "bytes": 3272,
++   "sha256": "f3b92d210c2fa71a4e3c4b28cb8057dc9498c98174498be7a8ec54cbdf41e849",
++   "quality": "ok"
++  },
++  {
++   "text": "呢",
++   "pinyin": "ní",
++   "variant": "default",
++   "synth_text": "尼",
++   "asset": "chars/5462__ni2.m4a",
++   "duration_ms": 380,
++   "bytes": 2675,
++   "sha256": "0f7d95e19b68f16f83d4f65d062d6f028d7056d25eca246fc83d0f6fb81accbd",
++   "quality": "ok"
++  },
++  {
++   "text": "罗",
++   "pinyin": "luó",
++   "variant": "default",
++   "synth_text": "罗",
++   "asset": "chars/7F57__luo2.m4a",
++   "duration_ms": 360,
++   "bytes": 2683,
++   "sha256": "3e68ae8cd416521e56e71a4d76fe5941247beb1f3f57206d4d6fb05aa783e07e",
++   "quality": "ok"
++  },
++  {
++   "text": "只",
++   "pinyin": "zhǐ",
++   "variant": "default",
++   "synth_text": "只",
++   "asset": "chars/53EA__zhi3.m4a",
++   "duration_ms": 460,
++   "bytes": 3027,
++   "sha256": "e6f73ea6c091d0da8a12a4bef6d43621a5d9945e8a1eb687d700cd4eb86bdc32",
++   "quality": "ok"
++  },
++  {
++   "text": "地",
++   "pinyin": "dì",
++   "variant": "default",
++   "synth_text": "地",
++   "asset": "chars/5730__di4.m4a",
++   "duration_ms": 260,
++   "bytes": 2252,
++   "sha256": "a34415a0974e1df7c9491222e3ec027f3b582ebfd44cfda788eebd0150c31063",
++   "quality": "ok"
++  },
++  {
++   "text": "佛",
++   "pinyin": "fó",
++   "variant": "default",
++   "synth_text": "佛",
++   "asset": "chars/4F5B__fo2.m4a",
++   "duration_ms": 470,
++   "bytes": 3081,
++   "sha256": "bc07505620717394a1d7b52093383e2bc43d7667797b0e1a14c2511ee6b4e618",
++   "quality": "ok"
++  },
++  {
++   "text": "单",
++   "pinyin": "dān",
++   "variant": "default",
++   "synth_text": "单",
++   "asset": "chars/5355__dan1.m4a",
++   "duration_ms": 290,
++   "bytes": 2392,
++   "sha256": "9fb92c1d336d81557793f6b7e7b70ef048319b6157075ac7ceadfa17d3945ff6",
++   "quality": "ok"
++  },
++  {
++   "text": "解",
++   "pinyin": "jiě",
++   "variant": "default",
++   "synth_text": "解",
++   "asset": "chars/89E3__jie3.m4a",
++   "duration_ms": 300,
++   "bytes": 2393,
++   "sha256": "436971c6e0cbf02d8b6ff2932ed347e0b11b7e5df87d18f1bd2dfb26865ebd4e",
++   "quality": "ok"
++  },
++  {
++   "text": "查",
++   "pinyin": "chá",
++   "variant": "default",
++   "synth_text": "查",
++   "asset": "chars/67E5__cha2.m4a",
++   "duration_ms": 480,
++   "bytes": 3228,
++   "sha256": "c2b544460affd1f6fd6e9db798f1011d2c932c91a073118648f0598ab6a564e9",
++   "quality": "ok"
++  },
++  {
++   "text": "曾",
++   "pinyin": "céng",
++   "variant": "default",
++   "synth_text": "曾",
++   "asset": "chars/66FE__ceng2.m4a",
++   "duration_ms": 370,
++   "bytes": 2664,
++   "sha256": "2eec8248a0821e5248b3bb2e98eb160a16a9def96d209c2dd915c6fde56ec9fe",
++   "quality": "ok"
++  },
++  {
++   "text": "乐",
++   "pinyin": "lè",
++   "variant": "default",
++   "synth_text": "乐",
++   "asset": "chars/4E50__le4.m4a",
++   "duration_ms": 490,
++   "bytes": 3206,
++   "sha256": "90aa2c07dd4babf1786bc11b5af7abb3db4ef0c8d0d254a659659dc2e2a5a82e",
++   "quality": "ok"
++  },
++  {
++   "text": "长",
++   "pinyin": "zhǎng",
++   "variant": "default",
++   "synth_text": "长",
++   "asset": "chars/957F__zhang3.m4a",
++   "duration_ms": 480,
++   "bytes": 3249,
++   "sha256": "6b5ed84bb08b6e407d34d1ab2e4a5ebc468d391491c85a7295ba82fc0f5d9daf",
++   "quality": "ok"
++  },
++  {
++   "text": "重",
++   "pinyin": "zhòng",
++   "variant": "default",
++   "synth_text": "重",
++   "asset": "chars/91CD__zhong4.m4a",
++   "duration_ms": 460,
++   "bytes": 3034,
++   "sha256": "9fc5c4868b8f4900a9f111cf9b016f2bb11658125aa9919f71bcc9e8d6d81fa1",
++   "quality": "ok"
++  },
++  {
++   "text": "行",
++   "pinyin": "xíng",
++   "variant": "default",
++   "synth_text": "行",
++   "asset": "chars/884C__xing2.m4a",
++   "duration_ms": 370,
++   "bytes": 2680,
++   "sha256": "f92155ce04870a20066be8554e9b5981d269700f3f1c265dddbd6d50783005bc",
++   "quality": "ok"
++  },
++  {
++   "text": "率",
++   "pinyin": "lǜ",
++   "variant": "default",
++   "synth_text": "率",
++   "asset": "chars/7387__lv4.m4a",
++   "duration_ms": 380,
++   "bytes": 2678,
++   "sha256": "186ff2c2953e3c581f07f80b6714b7dadf78fc1462ac886a42c9ceaaae67c925",
++   "quality": "ok"
++  },
++  {
++   "text": "单",
++   "pinyin": "shàn",
++   "variant": "surname",
++   "synth_text": "善",
++   "asset": "chars/5355__shan4.m4a",
++   "duration_ms": 460,
++   "bytes": 3040,
++   "sha256": "4ce9a6c789bf6c6f1a83e96015b2611baa40d4cc22774b49b8888044af215500",
++   "quality": "ok"
++  },
++  {
++   "text": "解",
++   "pinyin": "xiè",
++   "variant": "surname",
++   "synth_text": "谢",
++   "asset": "chars/89E3__xie4.m4a",
++   "duration_ms": 370,
++   "bytes": 2661,
++   "sha256": "e5458a27560ccbf487f1ad21eb031163e5a7d392d6fc98d47844d3158b7abdce",
++   "quality": "ok"
++  },
++  {
++   "text": "查",
++   "pinyin": "zhā",
++   "variant": "surname",
++   "synth_text": "渣",
++   "asset": "chars/67E5__zha1.m4a",
++   "duration_ms": 290,
++   "bytes": 2249,
++   "sha256": "b3b2a58b4debe2631cb4af9e9366275a91ea5c21220e7aee375028c77e53a436",
++   "quality": "ok"
++  },
++  {
++   "text": "乐",
++   "pinyin": "yuè",
++   "variant": "surname",
++   "synth_text": "月",
++   "asset": "chars/4E50__yue4.m4a",
++   "duration_ms": 700,
++   "bytes": 3990,
++   "sha256": "f9abde371eea6dd69904d00bcc7519fe4e54fdc3a2a76c2ecb9d20aba4ffcedc",
++   "quality": "ok"
++  },
++  {
++   "text": "曾",
++   "pinyin": "zēng",
++   "variant": "surname",
++   "synth_text": "增",
++   "asset": "chars/66FE__zeng1.m4a",
++   "duration_ms": 360,
++   "bytes": 2682,
++   "sha256": "b83b5c5b2d304139be2513395a14c3b420be5e4ec48faa56b5c822f86316c338",
++   "quality": "ok"
++  }
++ ]
++}
+diff --git a/app/src/main/assets/audio/manifest.sha256 b/app/src/main/assets/audio/manifest.sha256
+new file mode 100644
+index 0000000..ad71a72
+--- /dev/null
++++ b/app/src/main/assets/audio/manifest.sha256
+@@ -0,0 +1 @@
++d17b56f9b258472b8b82b0157200c64e2ec3efcce6aa05b6ec8ef7cfc1589ec3
+diff --git a/app/src/main/java/com/easyword/learn/adapter/WordPagerAdapter.java b/app/src/main/java/com/easyword/learn/adapter/WordPagerAdapter.java
+index 2cf084e..83f1195 100644
+--- a/app/src/main/java/com/easyword/learn/adapter/WordPagerAdapter.java
++++ b/app/src/main/java/com/easyword/learn/adapter/WordPagerAdapter.java
+@@ -30,6 +30,7 @@ import com.easyword.learn.utils.EmphasisText;
+ import com.easyword.learn.utils.KaraokeHighlighter;
+ import com.easyword.learn.utils.PinyinHelper;
+ import com.easyword.learn.utils.TTSManager;
++import com.easyword.learn.utils.speech.SpeechRouter;
+ import com.easyword.learn.view.DrawingView;
+ import com.easyword.learn.view.StrokeAnimationView;
+ 
+@@ -71,6 +72,8 @@ public class WordPagerAdapter extends ListAdapter<Word, RecyclerView.ViewHolder>
+ 
+     private final CardListener cardListener;
+     private final TTSManager ttsManager;
++    /** 单字点击可能走预置音频；翻页时要把这条链路一起停掉。 */
++    private SpeechRouter speechRouter;
+ 
+     /** 朗读时的跟读高亮色：跟描红笔迹同一个红（= {@code R.color.stroke_red}）。 */
+     private static final int READ_HIGHLIGHT = 0xFFFF3B30;
+@@ -153,6 +156,7 @@ public class WordPagerAdapter extends ListAdapter<Word, RecyclerView.ViewHolder>
+         if (binding == null || word == null) {
+             return;
+         }
++        speechRouter = SpeechRouter.get(binding.getRoot().getContext());
+         if (!ttsManager.isReady()) {
+             // 引擎不可用（没装语音包 / 没引擎）时说清楚原因，别让长辈对着没声的手机干等
+             ttsManager.warnIfUnavailable();
+@@ -171,6 +175,9 @@ public class WordPagerAdapter extends ListAdapter<Word, RecyclerView.ViewHolder>
+     public void stopReading() {
+         readingToken++;
+         ttsManager.stop();
++        if (speechRouter != null) {
++            speechRouter.stop();
++        }
+         resetHighlights(readingBinding);
+         readingBinding = null;
+         readingWord = null;
+diff --git a/app/src/main/java/com/easyword/learn/ui/CardActions.java b/app/src/main/java/com/easyword/learn/ui/CardActions.java
+index da4d784..3dcf0fe 100644
+--- a/app/src/main/java/com/easyword/learn/ui/CardActions.java
++++ b/app/src/main/java/com/easyword/learn/ui/CardActions.java
+@@ -4,8 +4,10 @@ import android.content.Context;
+ 
+ import com.easyword.learn.adapter.WordPagerAdapter;
+ import com.easyword.learn.data.Word;
+-import com.easyword.learn.utils.TTSManager;
+ import com.easyword.learn.utils.VibrateUtil;
++import com.easyword.learn.utils.speech.SpeechCallback;
++import com.easyword.learn.utils.speech.SpeechRequest;
++import com.easyword.learn.utils.speech.SpeechRouter;
+ import com.easyword.learn.viewmodel.WordViewModel;
+ 
+ /**
+@@ -15,18 +17,19 @@ import com.easyword.learn.viewmodel.WordViewModel;
+ public class CardActions implements WordPagerAdapter.CardListener {
+ 
+     private final WordViewModel viewModel;
+-    private final TTSManager tts;
+     private final Context context;
+ 
+-    public CardActions(WordViewModel viewModel, TTSManager tts, Context context) {
++    public CardActions(WordViewModel viewModel, Context context) {
+         this.viewModel = viewModel;
+-        this.tts = tts;
+         this.context = context;
+     }
+ 
+     @Override
+     public void onWordTap(Word word) {
+-        tts.speak(word.getWord());
++        // 单字优先播预置音频；没有就自动回退系统 TTS
++        SpeechRouter.get(context).speak(
++                SpeechRequest.charOf(word.getWord(), word.getPinyin()),
++                SpeechCallback.NONE);
+     }
+ 
+     @Override
+@@ -53,7 +56,8 @@ public class CardActions implements WordPagerAdapter.CardListener {
+         if (text == null || text.trim().isEmpty()) {
+             return;
+         }
+-        // 引擎没就绪 / 缺语音包时的提示由 TTSManager 统一处理
+-        tts.speak(text);
++        // 词组 / 整句没有预置音频时，整段交给系统 TTS，不逐字拆读
++        SpeechRouter.get(context).speak(
++                SpeechRequest.sentenceOf(text), SpeechCallback.NONE);
+     }
+ }
+diff --git a/app/src/main/java/com/easyword/learn/ui/HomeFragment.java b/app/src/main/java/com/easyword/learn/ui/HomeFragment.java
+index 71d7539..da345e2 100644
+--- a/app/src/main/java/com/easyword/learn/ui/HomeFragment.java
++++ b/app/src/main/java/com/easyword/learn/ui/HomeFragment.java
+@@ -22,6 +22,9 @@ import com.easyword.learn.databinding.FragmentLearnBinding;
+ import com.easyword.learn.utils.Settings;
+ import com.easyword.learn.utils.TTSManager;
+ import com.easyword.learn.utils.VibrateUtil;
++import com.easyword.learn.utils.speech.SpeechCallback;
++import com.easyword.learn.utils.speech.SpeechRequest;
++import com.easyword.learn.utils.speech.SpeechRouter;
+ import com.easyword.learn.viewmodel.WordViewModel;
+ 
+ import java.util.ArrayList;
+@@ -63,7 +66,7 @@ public class HomeFragment extends Fragment implements WordPagerAdapter.CardListe
+     public void onViewCreated(@NonNull View view, @Nullable Bundle savedInstanceState) {
+         viewModel = new ViewModelProvider(requireActivity()).get(WordViewModel.class);
+         tts = TTSManager.getInstance(requireContext());
+-        cardActions = new CardActions(viewModel, tts, requireContext());
++        cardActions = new CardActions(viewModel, requireContext());
+ 
+         pagerAdapter = new WordPagerAdapter(this, tts);
+         binding.viewPager.setAdapter(pagerAdapter);
+@@ -292,7 +295,9 @@ public class HomeFragment extends Fragment implements WordPagerAdapter.CardListe
+ 
+     @Override
+     public void onWordTap(Word word) {
+-        tts.speak(word.getWord());
++        SpeechRouter.get(requireContext()).speak(
++                SpeechRequest.charOf(word.getWord(), word.getPinyin()),
++                SpeechCallback.NONE);
+     }
+ 
+     @Override
+@@ -314,7 +319,11 @@ public class HomeFragment extends Fragment implements WordPagerAdapter.CardListe
+ 
+     @Override
+     public void onSpeak(String text) {
+-        tts.speak(text);
++        if (text == null || text.trim().isEmpty()) {
++            return;
++        }
++        SpeechRouter.get(requireContext()).speak(
++                SpeechRequest.sentenceOf(text), SpeechCallback.NONE);
+     }
+ 
+     @Override
+diff --git a/app/src/main/java/com/easyword/learn/ui/StudyPagerActivity.java b/app/src/main/java/com/easyword/learn/ui/StudyPagerActivity.java
+index 2d73564..26f846f 100644
+--- a/app/src/main/java/com/easyword/learn/ui/StudyPagerActivity.java
++++ b/app/src/main/java/com/easyword/learn/ui/StudyPagerActivity.java
+@@ -16,6 +16,9 @@ import com.easyword.learn.data.Word;
+ import com.easyword.learn.databinding.ActivityStudyBinding;
+ import com.easyword.learn.utils.TTSManager;
+ import com.easyword.learn.utils.VibrateUtil;
++import com.easyword.learn.utils.speech.SpeechCallback;
++import com.easyword.learn.utils.speech.SpeechRequest;
++import com.easyword.learn.utils.speech.SpeechRouter;
+ import com.easyword.learn.viewmodel.WordViewModel;
+ 
+ import java.util.List;
+@@ -139,7 +142,9 @@ public class StudyPagerActivity extends BaseActivity implements WordPagerAdapter
+ 
+     @Override
+     public void onWordTap(Word word) {
+-        tts.speak(word.getWord());
++        SpeechRouter.get(this).speak(
++                SpeechRequest.charOf(word.getWord(), word.getPinyin()),
++                SpeechCallback.NONE);
+     }
+ 
+     @Override
+@@ -160,7 +165,11 @@ public class StudyPagerActivity extends BaseActivity implements WordPagerAdapter
+ 
+     @Override
+     public void onSpeak(String text) {
+-        tts.speak(text);
++        if (text == null || text.trim().isEmpty()) {
++            return;
++        }
++        SpeechRouter.get(this).speak(
++                SpeechRequest.sentenceOf(text), SpeechCallback.NONE);
+     }
+ 
+     @Override
+diff --git a/app/src/main/java/com/easyword/learn/utils/speech/AudioManifest.java b/app/src/main/java/com/easyword/learn/utils/speech/AudioManifest.java
+new file mode 100644
+index 0000000..e51d685
+--- /dev/null
++++ b/app/src/main/java/com/easyword/learn/utils/speech/AudioManifest.java
+@@ -0,0 +1,122 @@
++package com.easyword.learn.utils.speech;
++
++import android.content.Context;
++import android.util.Log;
++
++import com.easyword.learn.utils.PinyinHelper;
++
++import org.json.JSONArray;
++import org.json.JSONObject;
++
++import java.io.ByteArrayOutputStream;
++import java.io.InputStream;
++import java.nio.charset.StandardCharsets;
++import java.util.HashMap;
++import java.util.Map;
++
++/**
++ * 预置音频索引：{@code assets/audio/manifest.json}。
++ *
++ * <p>按“文字 + 带调拼音”命中；多音字（单 dān / 单 shàn）靠拼音区分。
++ * 索引不存在或解析失败时返回 null，调用方自动回退系统 TTS。</p>
++ */
++public final class AudioManifest {
++
++    public static final class Item {
++        public final String text;
++        public final String pinyin;
++        public final String asset;
++        public final String variant;
++        public final int durationMs;
++
++        Item(String text, String pinyin, String asset, String variant, int durationMs) {
++            this.text = text;
++            this.pinyin = pinyin;
++            this.asset = asset;
++            this.variant = variant;
++            this.durationMs = durationMs;
++        }
++    }
++
++    private final Context appContext;
++    private final Map<String, Item> exact = new HashMap<>();
++    private final Map<String, Item> toneless = new HashMap<>();
++    private final Map<String, Item> byText = new HashMap<>();
++    private boolean loaded;
++
++    public AudioManifest(Context context) {
++        this.appContext = context.getApplicationContext();
++    }
++
++    /**
++     * 查找预置音频。
++     *
++     * @param text   原文
++     * @param pinyin 带调拼音；null / 空表示不区分读音
++     */
++    public Item find(String text, String pinyin) {
++        if (text == null || text.isEmpty()) {
++            return null;
++        }
++        ensureLoaded();
++        String py = pinyin == null ? "" : pinyin.trim();
++        Item item = exact.get(text + "|" + py);
++        if (item != null) {
++            return item;
++        }
++        if (!py.isEmpty()) {
++            item = toneless.get(text + "|" + PinyinHelper.stripTone(py));
++            if (item != null) {
++                return item;
++            }
++            // 有明确拼音但没对应变体时不要拿别的读音凑数，交给 TTS
++            return null;
++        }
++        return byText.get(text);
++    }
++
++    private synchronized void ensureLoaded() {
++        if (loaded) {
++            return;
++        }
++        loaded = true;
++        try (InputStream in = appContext.getAssets().open("audio/manifest.json")) {
++            ByteArrayOutputStream out = new ByteArrayOutputStream();
++            byte[] buffer = new byte[8192];
++            int read;
++            while ((read = in.read(buffer)) != -1) {
++                out.write(buffer, 0, read);
++            }
++            JSONObject root = new JSONObject(new String(out.toByteArray(), StandardCharsets.UTF_8));
++            JSONArray items = root.optJSONArray("items");
++            if (items == null) {
++                return;
++            }
++            for (int i = 0; i < items.length(); i++) {
++                JSONObject obj = items.optJSONObject(i);
++                if (obj == null) {
++                    continue;
++                }
++                String text = obj.optString("text", "");
++                String pinyin = obj.optString("pinyin", "");
++                String asset = obj.optString("asset", "");
++                if (text.isEmpty() || asset.isEmpty()) {
++                    continue;
++                }
++                String variant = obj.optString("variant", "default");
++                Item item = new Item(text, pinyin, asset, variant,
++                        obj.optInt("duration_ms", 0));
++                exact.put(text + "|" + pinyin, item);
++                if (!pinyin.isEmpty()) {
++                    toneless.put(text + "|" + PinyinHelper.stripTone(pinyin), item);
++                }
++                // 默认读音优先，保证“不带拼音”的请求也能命中
++                if ("default".equals(variant) || !byText.containsKey(text)) {
++                    byText.put(text, item);
++                }
++            }
++        } catch (Exception e) {
++            Log.w("AudioManifest", "读取 audio/manifest.json 失败，回退系统 TTS", e);
++        }
++    }
++}
+diff --git a/app/src/main/java/com/easyword/learn/utils/speech/PrebakedAudioSource.java b/app/src/main/java/com/easyword/learn/utils/speech/PrebakedAudioSource.java
+new file mode 100644
+index 0000000..7aa6843
+--- /dev/null
++++ b/app/src/main/java/com/easyword/learn/utils/speech/PrebakedAudioSource.java
+@@ -0,0 +1,192 @@
++package com.easyword.learn.utils.speech;
++
++import android.content.Context;
++import android.content.res.AssetFileDescriptor;
++import android.content.res.AssetManager;
++import android.media.AudioAttributes;
++import android.media.MediaPlayer;
++import android.os.Handler;
++import android.os.Looper;
++
++import java.io.File;
++import java.io.FileOutputStream;
++import java.io.IOException;
++import java.io.InputStream;
++
++/**
++ * 预置音频音源：播放 {@code assets/audio/chars/*.m4a} 等文件。
++ *
++ * <p>开始播放前不会阻塞界面；文件缺失、解码失败或 700ms 内没起播都会回调
++ * {@link SpeechCallback#onError(String)}，由 {@link SpeechRouter} 回退系统 TTS。</p>
++ */
++public final class PrebakedAudioSource implements SpeechSource {
++
++    private static final long START_TIMEOUT_MS = 700L;
++
++    private final Context appContext;
++    private final AudioManifest manifest;
++    private final Handler main = new Handler(Looper.getMainLooper());
++
++    private MediaPlayer player;
++    private SpeechCallback callback;
++    private Runnable timeout;
++    private boolean started;
++    private boolean finished;
++
++    public PrebakedAudioSource(Context context) {
++        this.appContext = context.getApplicationContext();
++        this.manifest = new AudioManifest(appContext);
++    }
++
++    @Override
++    public String name() {
++        return "audio";
++    }
++
++    @Override
++    public boolean canHandle(SpeechRequest request) {
++        return request != null
++                && request.kind != SpeechRequest.Kind.UI
++                && manifest.find(request.text, request.pinyin) != null;
++    }
++
++    @Override
++    public void speak(SpeechRequest request, SpeechCallback cb) {
++        stop();
++        AudioManifest.Item item = manifest.find(request.text, request.pinyin);
++        if (item == null) {
++            cb.onError("audio missing");
++            return;
++        }
++        callback = cb;
++        started = false;
++        finished = false;
++        try {
++            player = new MediaPlayer();
++            player.setAudioAttributes(new AudioAttributes.Builder()
++                    .setUsage(AudioAttributes.USAGE_MEDIA)
++                    .setContentType(AudioAttributes.CONTENT_TYPE_SPEECH)
++                    .build());
++            setDataSource(player, item);
++            player.setOnPreparedListener(mp -> {
++                if (finished) {
++                    return;
++                }
++                started = true;
++                cancelTimeout();
++                mp.start();
++                callback.onStart(name());
++                callback.onRange(0, request.text.length());
++            });
++            player.setOnCompletionListener(mp -> {
++                if (finished) {
++                    return;
++                }
++                SpeechCallback done = callback;
++                finish();
++                if (done != null) {
++                    done.onDone();
++                }
++            });
++            player.setOnErrorListener((mp, what, extra) -> {
++                if (finished) {
++                    return true;
++                }
++                SpeechCallback error = callback;
++                finish();
++                if (error != null) {
++                    error.onError("audio error " + what);
++                }
++                return true;
++            });
++            player.prepareAsync();
++            timeout = () -> {
++                if (!started && !finished) {
++                    SpeechCallback error = callback;
++                    finish();
++                    if (error != null) {
++                        error.onError("audio timeout");
++                    }
++                }
++            };
++            main.postDelayed(timeout, START_TIMEOUT_MS);
++        } catch (Exception e) {
++            SpeechCallback error = callback;
++            finish();
++            if (error != null) {
++                error.onError("audio open failed: " + e.getMessage());
++            }
++        }
++    }
++
++    @Override
++    public void stop() {
++        finished = true;
++        cancelTimeout();
++        if (player != null) {
++            try {
++                player.stop();
++            } catch (Exception ignore) {
++                // 还没 prepare 完就 stop 会抛，忽略即可
++            }
++            try {
++                player.release();
++            } catch (Exception ignore) {
++            }
++            player = null;
++        }
++        callback = null;
++    }
++
++    private void finish() {
++        finished = true;
++        cancelTimeout();
++        if (player != null) {
++            try {
++                player.reset();
++            } catch (Exception ignore) {
++            }
++            try {
++                player.release();
++            } catch (Exception ignore) {
++            }
++            player = null;
++        }
++        callback = null;
++    }
++
++    private void cancelTimeout() {
++        if (timeout != null) {
++            main.removeCallbacks(timeout);
++            timeout = null;
++        }
++    }
++
++    private void setDataSource(MediaPlayer mp, AudioManifest.Item item) throws IOException {
++        AssetManager assets = appContext.getAssets();
++        String path = "audio/" + item.asset;
++        try {
++            AssetFileDescriptor fd = assets.openFd(path);
++            try {
++                mp.setDataSource(fd.getFileDescriptor(), fd.getStartOffset(), fd.getLength());
++            } finally {
++                fd.close();
++            }
++        } catch (IOException e) {
++            // assets 被压缩时 openFd 会失败：复制到缓存再播，保证老机型也能用
++            File cache = new File(appContext.getCacheDir(),
++                    "speech_" + item.asset.replace('/', '_'));
++            if (!cache.exists()) {
++                try (InputStream in = assets.open(path);
++                     FileOutputStream out = new FileOutputStream(cache)) {
++                    byte[] buffer = new byte[8192];
++                    int read;
++                    while ((read = in.read(buffer)) != -1) {
++                        out.write(buffer, 0, read);
++                    }
++                }
++            }
++            mp.setDataSource(cache.getAbsolutePath());
++        }
++    }
++}
+diff --git a/app/src/main/java/com/easyword/learn/utils/speech/SpeechCallback.java b/app/src/main/java/com/easyword/learn/utils/speech/SpeechCallback.java
+new file mode 100644
+index 0000000..48fb74b
+--- /dev/null
++++ b/app/src/main/java/com/easyword/learn/utils/speech/SpeechCallback.java
+@@ -0,0 +1,37 @@
++package com.easyword.learn.utils.speech;
++
++/**
++ * 朗读回调。所有回调都会被 {@link SpeechRouter} 切到主线程，方便直接更新界面。
++ */
++public interface SpeechCallback {
++
++    /** 开始播放；source 为 "audio" 或 "tts"。 */
++    void onStart(String source);
++
++    /** 朗读位置（原文下标），用于逐字高亮；引擎不支持时不会回调。 */
++    void onRange(int start, int end);
++
++    void onDone();
++
++    /** 当前音源失败，路由会尝试下一个音源；全部失败才回调这里。 */
++    void onError(String message);
++
++    /** 不需要回调时用的空实现。 */
++    SpeechCallback NONE = new SpeechCallback() {
++        @Override
++        public void onStart(String source) {
++        }
++
++        @Override
++        public void onRange(int start, int end) {
++        }
++
++        @Override
++        public void onDone() {
++        }
++
++        @Override
++        public void onError(String message) {
++        }
++    };
++}
+diff --git a/app/src/main/java/com/easyword/learn/utils/speech/SpeechRequest.java b/app/src/main/java/com/easyword/learn/utils/speech/SpeechRequest.java
+new file mode 100644
+index 0000000..f8c5bad
+--- /dev/null
++++ b/app/src/main/java/com/easyword/learn/utils/speech/SpeechRequest.java
+@@ -0,0 +1,57 @@
++package com.easyword.learn.utils.speech;
++
++/**
++ * 一次朗读请求。
++ *
++ * <p>把“读什么”和“怎么读”分开：卡片、词组、整句、界面提示都走同一种请求，
++ * 由 {@link SpeechRouter} 决定用预置音频还是系统 TTS。</p>
++ */
++public final class SpeechRequest {
++
++    public enum Kind {
++        /** 单字：优先预置单字音频。 */
++        CHAR,
++        /** 词组：优先预置词音频，没有就整词交给 TTS，不逐字拆。 */
++        WORD,
++        /** 整句 / 短文：优先预置整句音频，没有就整句交给 TTS。 */
++        SENTENCE,
++        /** 界面提示音（按钮反馈等），一般只走系统 TTS。 */
++        UI
++    }
++
++    public final Kind kind;
++    /** 要读的原文。 */
++    public final String text;
++    /** 单字 / 词组的带调拼音，可为 null；用于命中多音字变体音频。 */
++    public final String pinyin;
++    /** true 表示追加到当前朗读队列，false 表示打断当前朗读。 */
++    public final boolean append;
++
++    private SpeechRequest(Kind kind, String text, String pinyin, boolean append) {
++        this.kind = kind;
++        this.text = text == null ? "" : text;
++        this.pinyin = pinyin;
++        this.append = append;
++    }
++
++    public static SpeechRequest charOf(String text, String pinyin) {
++        return new SpeechRequest(Kind.CHAR, text, pinyin, false);
++    }
++
++    public static SpeechRequest wordOf(String text, String pinyin) {
++        return new SpeechRequest(Kind.WORD, text, pinyin, false);
++    }
++
++    public static SpeechRequest sentenceOf(String text) {
++        return new SpeechRequest(Kind.SENTENCE, text, null, false);
++    }
++
++    public static SpeechRequest uiOf(String text) {
++        return new SpeechRequest(Kind.UI, text, null, false);
++    }
++
++    /** 追加到当前朗读队列（逐段朗读时用）。 */
++    public SpeechRequest appendToQueue() {
++        return new SpeechRequest(kind, text, pinyin, true);
++    }
++}
+diff --git a/app/src/main/java/com/easyword/learn/utils/speech/SpeechRouter.java b/app/src/main/java/com/easyword/learn/utils/speech/SpeechRouter.java
+new file mode 100644
+index 0000000..dc8b3bb
+--- /dev/null
++++ b/app/src/main/java/com/easyword/learn/utils/speech/SpeechRouter.java
+@@ -0,0 +1,101 @@
++package com.easyword.learn.utils.speech;
++
++import android.content.Context;
++
++import com.easyword.learn.utils.TTSManager;
++
++import java.util.ArrayList;
++import java.util.List;
++
++/**
++ * 朗读路由：按“预置音频 → 系统 TTS”的顺序选音源，失败自动回退。
++ *
++ * <p>本 App 是纯离线应用，预置音频命中时音色和读音最稳定；没命中（例如用户
++ * 自己添加的字、还没生成音频的字）就交给系统 TTS，不会读不出声。</p>
++ *
++ * <p>以后接入神经 TTS 时，只需要在 {@link #SpeechRouter(Context)} 里把它加到
++ * {@code sources} 的末尾，不用改调用方。</p>
++ */
++public final class SpeechRouter {
++
++    private static volatile SpeechRouter instance;
++
++    private final List<SpeechSource> sources = new ArrayList<>();
++
++    private SpeechRouter(Context context) {
++        Context app = context.getApplicationContext();
++        // 顺序就是回退顺序：预置音频优先，系统 TTS 兜底
++        sources.add(new PrebakedAudioSource(app));
++        sources.add(new SystemTtsSource(TTSManager.getInstance(app)));
++    }
++
++    public static SpeechRouter get(Context context) {
++        if (instance == null) {
++            synchronized (SpeechRouter.class) {
++                if (instance == null) {
++                    instance = new SpeechRouter(context.getApplicationContext());
++                }
++            }
++        }
++        return instance;
++    }
++
++    /**
++     * 朗读。会先停掉上一段，避免两路声音叠在一起。
++     *
++     * @param callback 可为 null；回调都在主线程
++     */
++    public void speak(SpeechRequest request, SpeechCallback callback) {
++        if (request == null || request.text.trim().isEmpty()) {
++            return;
++        }
++        stop();
++        speakFrom(0, request, callback == null ? SpeechCallback.NONE : callback);
++    }
++
++    private void speakFrom(int index, SpeechRequest request, SpeechCallback callback) {
++        for (int i = index; i < sources.size(); i++) {
++            final SpeechSource source = sources.get(i);
++            if (!source.canHandle(request)) {
++                continue;
++            }
++            final int next = i + 1;
++            source.speak(request, new SpeechCallback() {
++                @Override
++                public void onStart(String ignored) {
++                    callback.onStart(source.name());
++                }
++
++                @Override
++                public void onRange(int start, int end) {
++                    callback.onRange(start, end);
++                }
++
++                @Override
++                public void onDone() {
++                    callback.onDone();
++                }
++
++                @Override
++                public void onError(String message) {
++                    // 当前音源失败：静默换下一个，不打扰长辈
++                    source.stop();
++                    if (next < sources.size()) {
++                        speakFrom(next, request, callback);
++                    } else {
++                        callback.onError(message);
++                    }
++                }
++            });
++            return;
++        }
++        callback.onError("no speech source");
++    }
++
++    /** 停止所有音源（翻页、退出页面时调用）。 */
++    public void stop() {
++        for (SpeechSource source : sources) {
++            source.stop();
++        }
++    }
++}
+diff --git a/app/src/main/java/com/easyword/learn/utils/speech/SpeechSource.java b/app/src/main/java/com/easyword/learn/utils/speech/SpeechSource.java
+new file mode 100644
+index 0000000..a1447b6
+--- /dev/null
++++ b/app/src/main/java/com/easyword/learn/utils/speech/SpeechSource.java
+@@ -0,0 +1,17 @@
++package com.easyword.learn.utils.speech;
++
++/** 一个朗读音源：预置音频、系统 TTS，以后可以再加神经 TTS。 */
++public interface SpeechSource {
++
++    /** 音源名称，用于回调里区分（"audio" / "tts"）。 */
++    String name();
++
++    /** 这个请求能不能由当前音源处理。 */
++    boolean canHandle(SpeechRequest request);
++
++    /** 开始朗读；失败时回调 onError，由路由决定是否回退。 */
++    void speak(SpeechRequest request, SpeechCallback callback);
++
++    /** 停止当前播放（不影响其它音源）。 */
++    void stop();
++}
+diff --git a/app/src/main/java/com/easyword/learn/utils/speech/SystemTtsSource.java b/app/src/main/java/com/easyword/learn/utils/speech/SystemTtsSource.java
+new file mode 100644
+index 0000000..fc0e52e
+--- /dev/null
++++ b/app/src/main/java/com/easyword/learn/utils/speech/SystemTtsSource.java
+@@ -0,0 +1,61 @@
++package com.easyword.learn.utils.speech;
++
++import android.os.Handler;
++import android.os.Looper;
++import android.speech.tts.TextToSpeech;
++import android.speech.tts.UtteranceProgressListener;
++
++import com.easyword.learn.utils.TTSManager;
++
++/** 系统 TTS 音源：包装现有 {@link TTSManager}，把回调统一切到主线程。 */
++public final class SystemTtsSource implements SpeechSource {
++
++    private final TTSManager tts;
++    private final Handler main = new Handler(Looper.getMainLooper());
++
++    public SystemTtsSource(TTSManager tts) {
++        this.tts = tts;
++    }
++
++    @Override
++    public String name() {
++        return "tts";
++    }
++
++    @Override
++    public boolean canHandle(SpeechRequest request) {
++        return request != null && !request.text.trim().isEmpty();
++    }
++
++    @Override
++    public void speak(SpeechRequest request, SpeechCallback callback) {
++        tts.speak(request.text,
++                request.append ? TextToSpeech.QUEUE_ADD : TextToSpeech.QUEUE_FLUSH,
++                new UtteranceProgressListener() {
++                    @Override
++                    public void onStart(String utteranceId) {
++                        main.post(() -> callback.onStart(name()));
++                    }
++
++                    @Override
++                    public void onRangeStart(String utteranceId, int start, int end, int frame) {
++                        main.post(() -> callback.onRange(start, end));
++                    }
++
++                    @Override
++                    public void onDone(String utteranceId) {
++                        main.post(callback::onDone);
++                    }
++
++                    @Override
++                    public void onError(String utteranceId) {
++                        main.post(() -> callback.onError("tts error: " + utteranceId));
++                    }
++                });
++    }
++
++    @Override
++    public void stop() {
++        tts.stop();
++    }
++}
+diff --git a/docs/audio-samples/index.html b/docs/audio-samples/index.html
+new file mode 100644
+index 0000000..4299956
+--- /dev/null
++++ b/docs/audio-samples/index.html
+@@ -0,0 +1,471 @@
++<!doctype html><html lang="zh-CN"><head><meta charset="utf-8">
++<meta name="viewport" content="width=device-width,initial-scale=1">
++<title>MeloTTS 样音试听 · easy-word</title>
++<style>
++body{font-family:-apple-system,"Noto Sans SC","Microsoft YaHei",sans-serif;margin:0;background:#f6f7f9;color:#222}
++.wrap{max-width:1100px;margin:0 auto;padding:24px}
++h1{font-size:24px;margin:0 0 6px}
++.sub{color:#666;font-size:14px;line-height:1.7}
++.card{background:#fff;border-radius:10px;padding:16px;margin:16px 0;box-shadow:0 1px 3px rgba(0,0,0,.06)}
++.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:12px}
++.k{color:#888;font-size:12px}.v{font-size:18px;font-weight:600;margin-top:2px}
++table{width:100%;border-collapse:collapse;background:#fff;border-radius:10px;overflow:hidden;box-shadow:0 1px 3px rgba(0,0,0,.06)}
++th,td{padding:10px 8px;border-bottom:1px solid #eee;font-size:14px;text-align:left;vertical-align:middle}
++th{background:#fafafa;color:#555;font-weight:600;position:sticky;top:0}
++td.ch{font-size:22px;font-weight:700;text-align:center}
++.pin{font-family:"DejaVu Sans",sans-serif;color:#555}
++.tag{display:inline-block;font-size:11px;padding:1px 6px;border-radius:999px;background:#eef2ff;color:#4455aa}
++.tag.surname{background:#fff1e6;color:#a45a00}
++.tag.place{background:#e8f5e9;color:#2e7d32}
++audio{height:32px;max-width:220px}
++.note{background:#fff8e1;border-left:4px solid #f0b429;padding:10px 14px;border-radius:6px;color:#5d4a00;font-size:13px;line-height:1.7}
++code{background:#f1f3f5;padding:1px 5px;border-radius:4px}
++</style></head><body><div class="wrap">
++<h1>MeloTTS 样音试听</h1>
++<div class="sub">43 条单字样音，用于确认音质、格式与命名。多音字用同音字借音生成（例：单 shàn 用“善”），音频里只包含目标音节。</div>
++<div class="grid">
++<div class="card"><div class="k">样音数量</div><div class="v">43 条</div></div>
++<div class="card"><div class="k">M4A（AAC 32k）</div><div class="v">118 KB，平均 2804 B/条</div></div>
++<div class="card"><div class="k">OGG（Opus 24k）</div><div class="v">61 KB，平均 1452 B/条</div></div>
++<div class="card"><div class="k">3500 字估算（M4A）</div><div class="v">约 9.4 MB</div></div>
++<div class="card"><div class="k">3500 字估算（OGG）</div><div class="v">约 4.8 MB</div></div>
++</div>
++<div class="note">
++<b>估算口径：</b>M4A 平均 2804 字节/条 × 3500 ≈ 9.4 MB，加上多音字变体约 30 条，整体约 9.4 MB。音频本身已是压缩格式，且会以 <code>noCompress</code> 方式原样进 APK，压缩后增量预计约 10 MB。
++<br><b>模型：</b>MeloTTS Chinese+English (ONNX)，MIT (MyShell.ai)，运行时 sherpa-onnx 2.0.3；校验和与生成参数见 <code>app/src/main/assets/audio/manifest.json</code>。
++<br><b>文件：</b>M4A 在 <code>app/src/main/assets/audio/chars/</code>；OGG 在 <code>docs/audio-samples/ogg/</code>（仅试听，不随包发布）。
++</div>
++<table><thead><tr><th>字</th><th>拼音</th><th>变体</th><th>合成用字</th><th>时长</th><th>M4A 试听</th><th>OGG 试听</th><th>大小</th></tr></thead><tbody>
++<tr>
++<td class="ch">一</td>
++<td class="pin">yī</td>
++<td><span class="tag">默认</span></td>
++<td class="pin">一</td>
++<td>470 ms</td>
++<td><audio controls preload="none" src="../../app/src/main/assets/audio/chars/4E00__yi1.m4a"></audio></td>
++<td><audio controls preload="none" src="ogg/4E00__yi1.ogg"></audio></td>
++<td>3089 B</td>
++</tr>
++<tr>
++<td class="ch">二</td>
++<td class="pin">èr</td>
++<td><span class="tag">默认</span></td>
++<td class="pin">二</td>
++<td>460 ms</td>
++<td><audio controls preload="none" src="../../app/src/main/assets/audio/chars/4E8C__er4.m4a"></audio></td>
++<td><audio controls preload="none" src="ogg/4E8C__er4.ogg"></audio></td>
++<td>3053 B</td>
++</tr>
++<tr>
++<td class="ch">人</td>
++<td class="pin">rén</td>
++<td><span class="tag">默认</span></td>
++<td class="pin">人</td>
++<td>390 ms</td>
++<td><audio controls preload="none" src="../../app/src/main/assets/audio/chars/4EBA__ren2.m4a"></audio></td>
++<td><audio controls preload="none" src="ogg/4EBA__ren2.ogg"></audio></td>
++<td>2891 B</td>
++</tr>
++<tr>
++<td class="ch">好</td>
++<td class="pin">hǎo</td>
++<td><span class="tag">默认</span></td>
++<td class="pin">好</td>
++<td>380 ms</td>
++<td><audio controls preload="none" src="../../app/src/main/assets/audio/chars/597D__hao3.m4a"></audio></td>
++<td><audio controls preload="none" src="ogg/597D__hao3.ogg"></audio></td>
++<td>2688 B</td>
++</tr>
++<tr>
++<td class="ch">大</td>
++<td class="pin">dà</td>
++<td><span class="tag">默认</span></td>
++<td class="pin">大</td>
++<td>370 ms</td>
++<td><audio controls preload="none" src="../../app/src/main/assets/audio/chars/5927__da4.m4a"></audio></td>
++<td><audio controls preload="none" src="ogg/5927__da4.ogg"></audio></td>
++<td>2706 B</td>
++</tr>
++<tr>
++<td class="ch">女</td>
++<td class="pin">nǚ</td>
++<td><span class="tag">默认</span></td>
++<td class="pin">女</td>
++<td>360 ms</td>
++<td><audio controls preload="none" src="../../app/src/main/assets/audio/chars/5973__nv3.m4a"></audio></td>
++<td><audio controls preload="none" src="ogg/5973__nv3.ogg"></audio></td>
++<td>2683 B</td>
++</tr>
++<tr>
++<td class="ch">绿</td>
++<td class="pin">lǜ</td>
++<td><span class="tag">默认</span></td>
++<td class="pin">绿</td>
++<td>390 ms</td>
++<td><audio controls preload="none" src="../../app/src/main/assets/audio/chars/7EFF__lv4.m4a"></audio></td>
++<td><audio controls preload="none" src="ogg/7EFF__lv4.ogg"></audio></td>
++<td>2915 B</td>
++</tr>
++<tr>
++<td class="ch">去</td>
++<td class="pin">qù</td>
++<td><span class="tag">默认</span></td>
++<td class="pin">去</td>
++<td>300 ms</td>
++<td><audio controls preload="none" src="../../app/src/main/assets/audio/chars/53BB__qu4.m4a"></audio></td>
++<td><audio controls preload="none" src="ogg/53BB__qu4.ogg"></audio></td>
++<td>2376 B</td>
++</tr>
++<tr>
++<td class="ch">妈</td>
++<td class="pin">mā</td>
++<td><span class="tag">默认</span></td>
++<td class="pin">妈</td>
++<td>480 ms</td>
++<td><audio controls preload="none" src="../../app/src/main/assets/audio/chars/5988__ma1.m4a"></audio></td>
++<td><audio controls preload="none" src="ogg/5988__ma1.ogg"></audio></td>
++<td>3254 B</td>
++</tr>
++<tr>
++<td class="ch">麻</td>
++<td class="pin">má</td>
++<td><span class="tag">默认</span></td>
++<td class="pin">麻</td>
++<td>470 ms</td>
++<td><audio controls preload="none" src="../../app/src/main/assets/audio/chars/9EBB__ma2.m4a"></audio></td>
++<td><audio controls preload="none" src="ogg/9EBB__ma2.ogg"></audio></td>
++<td>3085 B</td>
++</tr>
++<tr>
++<td class="ch">马</td>
++<td class="pin">mǎ</td>
++<td><span class="tag">默认</span></td>
++<td class="pin">马</td>
++<td>300 ms</td>
++<td><audio controls preload="none" src="../../app/src/main/assets/audio/chars/9A6C__ma3.m4a"></audio></td>
++<td><audio controls preload="none" src="ogg/9A6C__ma3.ogg"></audio></td>
++<td>2322 B</td>
++</tr>
++<tr>
++<td class="ch">骂</td>
++<td class="pin">mà</td>
++<td><span class="tag">默认</span></td>
++<td class="pin">骂</td>
++<td>460 ms</td>
++<td><audio controls preload="none" src="../../app/src/main/assets/audio/chars/9A82__ma4.m4a"></audio></td>
++<td><audio controls preload="none" src="ogg/9A82__ma4.ogg"></audio></td>
++<td>3020 B</td>
++</tr>
++<tr>
++<td class="ch">知</td>
++<td class="pin">zhī</td>
++<td><span class="tag">默认</span></td>
++<td class="pin">知</td>
++<td>360 ms</td>
++<td><audio controls preload="none" src="../../app/src/main/assets/audio/chars/77E5__zhi1.m4a"></audio></td>
++<td><audio controls preload="none" src="ogg/77E5__zhi1.ogg"></audio></td>
++<td>2693 B</td>
++</tr>
++<tr>
++<td class="ch">吃</td>
++<td class="pin">chī</td>
++<td><span class="tag">默认</span></td>
++<td class="pin">吃</td>
++<td>380 ms</td>
++<td><audio controls preload="none" src="../../app/src/main/assets/audio/chars/5403__chi1.m4a"></audio></td>
++<td><audio controls preload="none" src="ogg/5403__chi1.ogg"></audio></td>
++<td>2683 B</td>
++</tr>
++<tr>
++<td class="ch">是</td>
++<td class="pin">shì</td>
++<td><span class="tag">默认</span></td>
++<td class="pin">是</td>
++<td>240 ms</td>
++<td><audio controls preload="none" src="../../app/src/main/assets/audio/chars/662F__shi4.m4a"></audio></td>
++<td><audio controls preload="none" src="ogg/662F__shi4.ogg"></audio></td>
++<td>2170 B</td>
++</tr>
++<tr>
++<td class="ch">儿</td>
++<td class="pin">ér</td>
++<td><span class="tag">默认</span></td>
++<td class="pin">儿</td>
++<td>460 ms</td>
++<td><audio controls preload="none" src="../../app/src/main/assets/audio/chars/513F__er2.m4a"></audio></td>
++<td><audio controls preload="none" src="ogg/513F__er2.ogg"></audio></td>
++<td>3015 B</td>
++</tr>
++<tr>
++<td class="ch">安</td>
++<td class="pin">ān</td>
++<td><span class="tag">默认</span></td>
++<td class="pin">安</td>
++<td>380 ms</td>
++<td><audio controls preload="none" src="../../app/src/main/assets/audio/chars/5B89__an1.m4a"></audio></td>
++<td><audio controls preload="none" src="ogg/5B89__an1.ogg"></audio></td>
++<td>2677 B</td>
++</tr>
++<tr>
++<td class="ch">我</td>
++<td class="pin">wǒ</td>
++<td><span class="tag">默认</span></td>
++<td class="pin">我</td>
++<td>290 ms</td>
++<td><audio controls preload="none" src="../../app/src/main/assets/audio/chars/6211__wo3.m4a"></audio></td>
++<td><audio controls preload="none" src="ogg/6211__wo3.ogg"></audio></td>
++<td>2370 B</td>
++</tr>
++<tr>
++<td class="ch">会</td>
++<td class="pin">huì</td>
++<td><span class="tag">默认</span></td>
++<td class="pin">会</td>
++<td>380 ms</td>
++<td><audio controls preload="none" src="../../app/src/main/assets/audio/chars/4F1A__hui4.m4a"></audio></td>
++<td><audio controls preload="none" src="ogg/4F1A__hui4.ogg"></audio></td>
++<td>2676 B</td>
++</tr>
++<tr>
++<td class="ch">学</td>
++<td class="pin">xué</td>
++<td><span class="tag">默认</span></td>
++<td class="pin">学</td>
++<td>380 ms</td>
++<td><audio controls preload="none" src="../../app/src/main/assets/audio/chars/5B66__xue2.m4a"></audio></td>
++<td><audio controls preload="none" src="ogg/5B66__xue2.ogg"></audio></td>
++<td>2703 B</td>
++</tr>
++<tr>
++<td class="ch">写</td>
++<td class="pin">xiě</td>
++<td><span class="tag">默认</span></td>
++<td class="pin">写</td>
++<td>480 ms</td>
++<td><audio controls preload="none" src="../../app/src/main/assets/audio/chars/5199__xie3.m4a"></audio></td>
++<td><audio controls preload="none" src="ogg/5199__xie3.ogg"></audio></td>
++<td>3246 B</td>
++</tr>
++<tr>
++<td class="ch">家</td>
++<td class="pin">jiā</td>
++<td><span class="tag">默认</span></td>
++<td class="pin">家</td>
++<td>300 ms</td>
++<td><audio controls preload="none" src="../../app/src/main/assets/audio/chars/5BB6__jia1.m4a"></audio></td>
++<td><audio controls preload="none" src="ogg/5BB6__jia1.ogg"></audio></td>
++<td>2433 B</td>
++</tr>
++<tr>
++<td class="ch">你</td>
++<td class="pin">nǐ</td>
++<td><span class="tag">默认</span></td>
++<td class="pin">你</td>
++<td>370 ms</td>
++<td><audio controls preload="none" src="../../app/src/main/assets/audio/chars/4F60__ni3.m4a"></audio></td>
++<td><audio controls preload="none" src="ogg/4F60__ni3.ogg"></audio></td>
++<td>2668 B</td>
++</tr>
++<tr>
++<td class="ch">薄</td>
++<td class="pin">bó</td>
++<td><span class="tag">默认</span></td>
++<td class="pin">博</td>
++<td>480 ms</td>
++<td><audio controls preload="none" src="../../app/src/main/assets/audio/chars/8584__bo2.m4a"></audio></td>
++<td><audio controls preload="none" src="ogg/8584__bo2.ogg"></audio></td>
++<td>3272 B</td>
++</tr>
++<tr>
++<td class="ch">呢</td>
++<td class="pin">ní</td>
++<td><span class="tag">默认</span></td>
++<td class="pin">尼</td>
++<td>380 ms</td>
++<td><audio controls preload="none" src="../../app/src/main/assets/audio/chars/5462__ni2.m4a"></audio></td>
++<td><audio controls preload="none" src="ogg/5462__ni2.ogg"></audio></td>
++<td>2675 B</td>
++</tr>
++<tr>
++<td class="ch">罗</td>
++<td class="pin">luó</td>
++<td><span class="tag">默认</span></td>
++<td class="pin">罗</td>
++<td>360 ms</td>
++<td><audio controls preload="none" src="../../app/src/main/assets/audio/chars/7F57__luo2.m4a"></audio></td>
++<td><audio controls preload="none" src="ogg/7F57__luo2.ogg"></audio></td>
++<td>2683 B</td>
++</tr>
++<tr>
++<td class="ch">只</td>
++<td class="pin">zhǐ</td>
++<td><span class="tag">默认</span></td>
++<td class="pin">只</td>
++<td>460 ms</td>
++<td><audio controls preload="none" src="../../app/src/main/assets/audio/chars/53EA__zhi3.m4a"></audio></td>
++<td><audio controls preload="none" src="ogg/53EA__zhi3.ogg"></audio></td>
++<td>3027 B</td>
++</tr>
++<tr>
++<td class="ch">地</td>
++<td class="pin">dì</td>
++<td><span class="tag">默认</span></td>
++<td class="pin">地</td>
++<td>260 ms</td>
++<td><audio controls preload="none" src="../../app/src/main/assets/audio/chars/5730__di4.m4a"></audio></td>
++<td><audio controls preload="none" src="ogg/5730__di4.ogg"></audio></td>
++<td>2252 B</td>
++</tr>
++<tr>
++<td class="ch">佛</td>
++<td class="pin">fó</td>
++<td><span class="tag">默认</span></td>
++<td class="pin">佛</td>
++<td>470 ms</td>
++<td><audio controls preload="none" src="../../app/src/main/assets/audio/chars/4F5B__fo2.m4a"></audio></td>
++<td><audio controls preload="none" src="ogg/4F5B__fo2.ogg"></audio></td>
++<td>3081 B</td>
++</tr>
++<tr>
++<td class="ch">单</td>
++<td class="pin">dān</td>
++<td><span class="tag">默认</span></td>
++<td class="pin">单</td>
++<td>290 ms</td>
++<td><audio controls preload="none" src="../../app/src/main/assets/audio/chars/5355__dan1.m4a"></audio></td>
++<td><audio controls preload="none" src="ogg/5355__dan1.ogg"></audio></td>
++<td>2392 B</td>
++</tr>
++<tr>
++<td class="ch">解</td>
++<td class="pin">jiě</td>
++<td><span class="tag">默认</span></td>
++<td class="pin">解</td>
++<td>300 ms</td>
++<td><audio controls preload="none" src="../../app/src/main/assets/audio/chars/89E3__jie3.m4a"></audio></td>
++<td><audio controls preload="none" src="ogg/89E3__jie3.ogg"></audio></td>
++<td>2393 B</td>
++</tr>
++<tr>
++<td class="ch">查</td>
++<td class="pin">chá</td>
++<td><span class="tag">默认</span></td>
++<td class="pin">查</td>
++<td>480 ms</td>
++<td><audio controls preload="none" src="../../app/src/main/assets/audio/chars/67E5__cha2.m4a"></audio></td>
++<td><audio controls preload="none" src="ogg/67E5__cha2.ogg"></audio></td>
++<td>3228 B</td>
++</tr>
++<tr>
++<td class="ch">曾</td>
++<td class="pin">céng</td>
++<td><span class="tag">默认</span></td>
++<td class="pin">曾</td>
++<td>370 ms</td>
++<td><audio controls preload="none" src="../../app/src/main/assets/audio/chars/66FE__ceng2.m4a"></audio></td>
++<td><audio controls preload="none" src="ogg/66FE__ceng2.ogg"></audio></td>
++<td>2664 B</td>
++</tr>
++<tr>
++<td class="ch">乐</td>
++<td class="pin">lè</td>
++<td><span class="tag">默认</span></td>
++<td class="pin">乐</td>
++<td>490 ms</td>
++<td><audio controls preload="none" src="../../app/src/main/assets/audio/chars/4E50__le4.m4a"></audio></td>
++<td><audio controls preload="none" src="ogg/4E50__le4.ogg"></audio></td>
++<td>3206 B</td>
++</tr>
++<tr>
++<td class="ch">长</td>
++<td class="pin">zhǎng</td>
++<td><span class="tag">默认</span></td>
++<td class="pin">长</td>
++<td>480 ms</td>
++<td><audio controls preload="none" src="../../app/src/main/assets/audio/chars/957F__zhang3.m4a"></audio></td>
++<td><audio controls preload="none" src="ogg/957F__zhang3.ogg"></audio></td>
++<td>3249 B</td>
++</tr>
++<tr>
++<td class="ch">重</td>
++<td class="pin">zhòng</td>
++<td><span class="tag">默认</span></td>
++<td class="pin">重</td>
++<td>460 ms</td>
++<td><audio controls preload="none" src="../../app/src/main/assets/audio/chars/91CD__zhong4.m4a"></audio></td>
++<td><audio controls preload="none" src="ogg/91CD__zhong4.ogg"></audio></td>
++<td>3034 B</td>
++</tr>
++<tr>
++<td class="ch">行</td>
++<td class="pin">xíng</td>
++<td><span class="tag">默认</span></td>
++<td class="pin">行</td>
++<td>370 ms</td>
++<td><audio controls preload="none" src="../../app/src/main/assets/audio/chars/884C__xing2.m4a"></audio></td>
++<td><audio controls preload="none" src="ogg/884C__xing2.ogg"></audio></td>
++<td>2680 B</td>
++</tr>
++<tr>
++<td class="ch">率</td>
++<td class="pin">lǜ</td>
++<td><span class="tag">默认</span></td>
++<td class="pin">率</td>
++<td>380 ms</td>
++<td><audio controls preload="none" src="../../app/src/main/assets/audio/chars/7387__lv4.m4a"></audio></td>
++<td><audio controls preload="none" src="ogg/7387__lv4.ogg"></audio></td>
++<td>2678 B</td>
++</tr>
++<tr>
++<td class="ch">单</td>
++<td class="pin">shàn</td>
++<td><span class="tag surname">姓氏/多音</span></td>
++<td class="pin">善</td>
++<td>460 ms</td>
++<td><audio controls preload="none" src="../../app/src/main/assets/audio/chars/5355__shan4.m4a"></audio></td>
++<td><audio controls preload="none" src="ogg/5355__shan4.ogg"></audio></td>
++<td>3040 B</td>
++</tr>
++<tr>
++<td class="ch">解</td>
++<td class="pin">xiè</td>
++<td><span class="tag surname">姓氏/多音</span></td>
++<td class="pin">谢</td>
++<td>370 ms</td>
++<td><audio controls preload="none" src="../../app/src/main/assets/audio/chars/89E3__xie4.m4a"></audio></td>
++<td><audio controls preload="none" src="ogg/89E3__xie4.ogg"></audio></td>
++<td>2661 B</td>
++</tr>
++<tr>
++<td class="ch">查</td>
++<td class="pin">zhā</td>
++<td><span class="tag surname">姓氏/多音</span></td>
++<td class="pin">渣</td>
++<td>290 ms</td>
++<td><audio controls preload="none" src="../../app/src/main/assets/audio/chars/67E5__zha1.m4a"></audio></td>
++<td><audio controls preload="none" src="ogg/67E5__zha1.ogg"></audio></td>
++<td>2249 B</td>
++</tr>
++<tr>
++<td class="ch">乐</td>
++<td class="pin">yuè</td>
++<td><span class="tag surname">姓氏/多音</span></td>
++<td class="pin">月</td>
++<td>700 ms</td>
++<td><audio controls preload="none" src="../../app/src/main/assets/audio/chars/4E50__yue4.m4a"></audio></td>
++<td><audio controls preload="none" src="ogg/4E50__yue4.ogg"></audio></td>
++<td>3990 B</td>
++</tr>
++<tr>
++<td class="ch">曾</td>
++<td class="pin">zēng</td>
++<td><span class="tag surname">姓氏/多音</span></td>
++<td class="pin">增</td>
++<td>360 ms</td>
++<td><audio controls preload="none" src="../../app/src/main/assets/audio/chars/66FE__zeng1.m4a"></audio></td>
++<td><audio controls preload="none" src="ogg/66FE__zeng1.ogg"></audio></td>
++<td>2682 B</td>
++</tr>
++</tbody></table>
++<p class="sub">听完后确认：1) 音质是否自然；2) 单音节是否完整；3) 选 M4A 还是 OGG；4) 是否按此命名批量生成 3500 字。</p>
++</div></body></html>
+\ No newline at end of file
+diff --git a/docs/tts-audio-melotts.md b/docs/tts-audio-melotts.md
+new file mode 100644
+index 0000000..3a42e06
+--- /dev/null
++++ b/docs/tts-audio-melotts.md
+@@ -0,0 +1,345 @@
++# MeloTTS 预置音频方案（样音已生成）
++
++> 日期：2026-12-17
++> 状态：43 条样音已生成，等试听确认后批量生成 3500 字
++> 试听页：[docs/audio-samples/index.html](audio-samples/index.html)
++
++---
++
++## 1. 结论
++
++| 项目 | 结论 |
++| --- | --- |
++| 模型 | MeloTTS 中文+英文模型 `vits-melo-tts-zh_en` 的 ONNX 版（MyShell.ai，MIT） |
++| 运行时 | sherpa-onnx 2.0.3，CPU 4 线程，单条约 0.1~0.2 秒 |
++| 音频格式 | **M4A / AAC-LC，单声道 24 kHz，32 kbps**（Android 兼容性最好） |
++| 备选格式 | OGG / Opus，单声道 24 kbps，体积约为 M4A 的 50%，但老机型兼容性略差 |
++| 命名 | `chars/<Unicode 码点>__<数字声调>.m4a`，例如 `5355__shan4.m4a` |
++| 资源目录 | `app/src/main/assets/audio/`（`chars/`、`manifest.json`、`index.tsv`） |
++| 3500 字体积 | M4A 约 **9.4 MB**；OGG 约 **4.7 MB** |
++| APK 增量 | 音频以 `noCompress` 原样进包，预计约 **10 MB**（M4A） |
++| 回退链 | 预置音频 → 系统 TTS；缺失 / 解码失败 / 700ms 未起播自动回退 |
++
++**推荐**：先按 M4A 批量生成 3500 字。M4A 比 OGG 多约 5 MB，但 Android 4.4+ 都能直接播，和现有 minSdk 24 完全匹配；OGG 作为备选，等确认音质后再决定是否换。
++
++---
++
++## 2. 为什么是 sherpa-onnx 的 MeloTTS ONNX
++
++官方 MeloTTS 是 PyTorch 项目，中文推理还要额外加载 `hfl/chinese-roberta-wwm-ext-large`（约 1.3 GB），在构建机上安装 PyTorch + BERT 后单条推理更慢，环境也更容易坏。
++
++`sherpa-onnx` 提供的是 **同一套 MeloTTS 中文模型导出的 ONNX 版**，模型包 160 MB，只依赖 onnxruntime，CPU 上单条 0.1~0.2 秒，内存占用低，适合一次生成 3500 条。模型包内附 MIT LICENSE（MyShell.ai），可以随 App 分发合成音频。
++
++代价：ONNX 版对“孤立单字”不稳定（有的字会静音、只剩爆破音），所以生成脚本用“载体句 + 首音节切片”解决，详见第 5 节。
++
++---
++
++## 3. 样音结果
++
++- 样音数量：**43 条**（38 个目标字 + 5 个多音字变体）
++- M4A 总体积：**121,706 B（约 119 KB）**，平均 **2,830 B/条**
++- OGG 总体积：**60,852 B（约 59 KB）**，平均 **1,415 B/条**
++- 时长：最短 230 ms，最长 700 ms，平均 403 ms
++- 低质量待复核：**0 条**
++- 多音字变体：单 shàn、解 xiè、查 zhā、曾 zēng、乐 yuè（默认读音也各有一条）
++
++按平均大小外推 3500 字：
++
++| 格式 | 3500 条估算 | 说明 |
++| --- | --- | --- |
++| M4A 32k | **9.4 MB** | 推荐，Android 原生支持 |
++| OGG 24k | **4.7 MB** | 体积小，但部分老 ROM 的 MediaPlayer 对 Ogg Opus 支持不完整 |
++| 加上约 30 条多音字变体 | +0.08 MB | 可忽略 |
++
++试听文件：
++
++- M4A：`app/src/main/assets/audio/chars/`
++- OGG：`docs/audio-samples/ogg/`（仅试听，不随包发布）
++- 试听页：`docs/audio-samples/index.html`
++
++---
++
++## 4. 命名、目录与索引
++
++### 4.1 文件命名
++
++```
++chars/4F1A__hui4.m4a      # 会 huì
++chars/5973__nv3.m4a       # 女 nǚ
++chars/5355__dan1.m4a      # 单 dān（默认）
++chars/5355__shan4.m4a     # 单 shàn（姓氏，音频内容借“善”）
++```
++
++- 码点：4 位以上大写十六进制，避免中文文件名；
++- 声调：数字 1~4，轻声 5；`ü` 写成 `v`；
++- 同一个字的不同读音用不同后缀，manifest 里用 `pinyin` 区分。
++
++### 4.2 目录
++
++```
++app/src/main/assets/audio/
++├── chars/                 # 单字音频
++├── words/                 # 预留：词组音频
++├── passages/              # 预留：短文音频
++├── manifest.json          # 索引 + 模型信息 + 校验和
++├── index.tsv              # 人工可读索引
++└── manifest.sha256        # manifest 自身校验和
++```
++
++### 4.3 manifest 字段
++
++```json
++{
++  "version": 1,
++  "generated_at": "2026-12-17T...Z",
++  "kind": "chars",
++  "model": {
++    "name": "MeloTTS Chinese+English (ONNX)",
++    "package": "vits-melo-tts-zh_en",
++    "license": "MIT (MyShell.ai)",
++    "tar_sha256": "e58351...",
++    "onnx_sha256": "bf3058...",
++    "lexicon_sha256": "723688...",
++    "tokens_sha256": "d18664...",
++    "runtime": "sherpa-onnx 2.0.3",
++    "noise_scale": 0.2
++  },
++  "format": {"container": "m4a", "codec": "aac-lc", "sample_rate": 24000,
++             "channels": 1, "bitrate": "32k"},
++  "script_sha256": "06704a...",
++  "items": [
++    {"text": "会", "pinyin": "huì", "variant": "default",
++     "synth_text": "会", "asset": "chars/4F1A__hui4.m4a",
++     "duration_ms": 280, "bytes": 2250, "sha256": "..."}
++  ]
++}
++```
++
++- `text + pinyin` 精确命中；没有精确命中时按去调音节再比一次；
++- 有明确拼音但找不到对应变体时**不拿别的读音凑数**，直接回退 TTS；
++- 没有预置音频 / manifest 缺失 / 解析失败时，`AudioManifest.find()` 返回 null，`SpeechRouter` 自动走系统 TTS。
++
++---
++
++## 5. 生成流程（可复现）
++
++### 5.1 环境
++
++```bash
++bash tools/setup_melotts_onnx.sh
++```
++
++脚本会：
++
++1. 建 Python 3.10 虚拟环境（有 `uv` 用 `uv`，没有用 `venv`）；
++2. 安装 `sherpa-onnx==2.0.3`、`numpy==1.26.4`、`soundfile==0.14.0`、`pypinyin==0.50.0`；
++3. 下载 `vits-melo-tts-zh_en.tar.bz2`（约 160 MB）并解压；
++4. 校验模型 tar 的 SHA-256：`e58351ed7149f290a54534538badd4077cdbe6fddc964b24d0bee870415d1514`。
++
++### 5.2 样音 / 批量命令
++
++```bash
++# 只生成指定字（试听 / 抽检）
++python3 tools/generate_char_audio.py \
++  --only "一二人好大女绿去单善" \
++  --out /tmp/audio-sample
++
++# 3500 字全量（可断点续跑）
++python3 tools/generate_char_audio.py --resume
++
++# 只重建索引，不重新合成
++python3 tools/generate_char_audio.py --resume --limit 0
++```
++
++脚本参数：
++
++- `--out` 默认 `app/src/main/assets/audio`；
++- `--chars` 默认 `tools/data/cn3500.txt`（《通用规范汉字表》一级字表 3500 字）；
++- `--polyphones` 默认 `app/src/main/assets/library/polyphones.tsv`；
++- `--codec m4a|ogg`、`--bitrate 32k`、`--sample-rate 24000`；
++- `--resume` 已有文件直接复用并重新计算校验和；
++- `--dry-run` 只打印计划。
++
++### 5.3 单字为什么需要“载体句”
++
++MeloTTS 是句子级模型，直接输入一个孤字时，部分字会输出静音或只剩一个爆破音。脚本用固定载体：
++
++```
++字。这是一个字。
++```
++
++1. 用 TTS 生成整句；
++2. 按 10ms 能量包络找第一段非静音；
++3. 如果第一段很短（爆破 / 送气），自动并到下一段；
++4. 截出第一个音节，做去直流、峰值归一化（0.8）、10ms 淡入淡出；
++5. ffmpeg 转 24 kHz 单声道 AAC 32k。
++
++这样每个字都有上下文，音质比裸单字稳定；代价是合成时每条多读了一句载体，但截掉后不影响成品。
++
++### 5.4 多音字 / 姓氏怎么读对
++
++MeloTTS 只接受文本，不接受拼音。脚本用**同音字借音**：
++
++| 目标 | 读音 | 借音字 | 说明 |
++| --- | --- | --- | --- |
++| 单 | shàn | 善 | 姓氏 |
++| 解 | xiè | 谢 | 姓氏 |
++| 查 | zhā | 渣 | 姓氏 |
++| 曾 | zēng | 增 | 姓氏 |
++| 乐 | yuè | 月 | 姓氏 |
++| 长 | zhǎng | 掌 | 多音 |
++| 重 | zhòng | 众 | 多音 |
++| 行 | xíng | 形 | 多音 |
++| 率 | lǜ | 律 | 多音 |
++| 薄 | bó | 博 | 多音 |
++| 呢 | ní | 尼 | 多音 |
++| 罗 | luó | 萝 | 多音 |
++| 只 | zhǐ | 纸 | 多音 |
++| 地 | dì | 弟 | 多音 |
++
++- 优先用 `tools/pinyin_overrides.tsv` 的教学读音；
++- 如果 `pypinyin` 对目标字的默认读音和目标一致，直接读目标字；
++- 不一致时，从 `pinyin.txt` + 人工表里找同音字，优先 950 字库、再 3500 字表；
++- manifest 里同时记录 `text`（目标字）和 `synth_text`（借音字），审计时能看出用了哪个字。
++
++**限制**：借音字和原字音色可能有一点差异；单音节听感通常可接受，但成品需要抽检。
++
++### 5.5 可复现性
++
++manifest 记录：
++
++- 模型包 URL、tar SHA-256、`model.onnx` / `lexicon.txt` / `tokens.txt` 的 SHA-256；
++- 模型许可证、运行时版本、`noise_scale`、`length_scale`、载体模板；
++- 生成脚本自身的 SHA-256；
++- 每条音频的时长、字节数、SHA-256；
++- `manifest.sha256` 记录 manifest 自身的 SHA-256。
++
++注意：`sherpa-onnx` 的 VITS 有随机噪声（`noise_scale=0.2`），**两次生成不会逐字节完全一致**，但模型、参数、脚本、索引都可追溯。要完全确定，可把 `noise_scale` 设为 0，但部分字会退化，不推荐。
++
++---
++
++## 6. 播放方式
++
++### 6.1 为什么用 MediaPlayer + AssetFileDescriptor
++
++- 单条音频 2~4 KB，`MediaPlayer` 启动延迟约几十毫秒，足够点读；
++- 不需要引入 ExoPlayer，包体最小；
++- `assets/audio/chars/*.m4a` 通过 `AssetFileDescriptor` 直接播，不复制到缓存；
++- 如果 assets 被压缩导致 `openFd` 失败，自动复制到 `cacheDir` 再播，兼容老机型。
++
++`app/build.gradle` 已加：
++
++```gradle
++androidResources {
++    noCompress += ['m4a', 'ogg']
++}
++```
++
++### 6.2 回退链
++
++```
++SpeechRouter.speak(request)
++  ├─ PrebakedAudioSource
++  │    canHandle = manifest 里有 (text, pinyin)
++  │    缺失 / 解码失败 / 700ms 未起播 → onError
++  ├─ SystemTtsSource（包装 TTSManager）
++  │    引擎不可用 → 原有 TtsGuide 引导装语音包
++  └─ onError（理论上不会走到）
++```
++
++- 预置音频失败**静默**回退，不弹“音频损坏”；
++- 预置音频命中时，`onStart` 立即回调，`onRange(0, text.length())` 让整字高亮；
++- 系统 TTS 仍走原来的 `onRangeStart`，逐字高亮不变。
++
++### 6.3 已接入的调用点
++
++| 调用点 | 现状 |
++| --- | --- |
++| 首页 / 字表学习页单击卡片 | 已走 `SpeechRouter.charOf`，命中样音播音频，否则 TTS |
++| 卡片逐行朗读按钮 | 已走 `SpeechRouter.sentenceOf`，目前无词/句音频，等价 TTS |
++| 翻页停止 | `WordPagerAdapter.stopReading()` 同时停 TTS 和预置音频 |
++| 字卡自动朗读 | 仍走 TTS（要保留“会，喝，威，会”的拼读提示） |
++| 阅读页 / 听音选字 / 考试页 | 仍走 TTS，等 3500 字音频确认后迁移 |
++
++---
++
++## 7. 3500 字批量计划
++
++### 7.1 字表
++
++`tools/data/cn3500.txt`：教育部《通用规范汉字表》一级字表 3500 字，按原表顺序一行一字。950 个内置字全部包含在内。
++
++### 7.2 读音来源
++
++1. `app/src/main/assets/library/pinyin.txt`（带调首选读音）；
++2. `tools/pinyin_overrides.tsv`（55 条教学读音覆盖）；
++3. `app/src/main/assets/library/polyphones.tsv`（姓氏 / 地名变体）。
++
++### 7.3 预计产出
++
++| 项目 | 估算 |
++| --- | --- |
++| 单字音频 | 3500 条 |
++| 多音字变体 | 约 25~30 条（单/解/查/曾/乐/六/厦/蚌/铅等） |
++| M4A 总体积 | 约 9.4 MB |
++| OGG 总体积 | 约 4.7 MB |
++| APK 增量（M4A） | 约 10 MB |
++| 单条生成耗时 | 约 0.1~0.2 秒（CPU 4 线程，不含 ffmpeg） |
++
++### 7.4 验收
++
++1. `index.tsv` 行数 = 3500 + 变体数；
++2. `low_quality.tsv` 为空，或逐条人工复听；
++3. 随机抽 50 字，用系统 TTS / 人耳对比声调；
++4. 多音字 14 条全部试听（单 shàn、解 xiè、查 zhā、曾 zēng、乐 yuè、长 zhǎng、重 zhòng、行 xíng、率 lǜ、薄 bó、呢 ní、罗 luó、只 zhǐ、地 dì）；
++5. 安装到真机，点读命中率 = 已生成字 / 总字数；未生成字应自动回退 TTS。
++
++---
++
++## 8. 风险与待确认
++
++1. **单字音质**：载体句切片能解决大部分静音/爆破问题，但不同字的语调可能不完全一致；需要试听后确认。
++2. **借音字的音色**：多音字用同音字生成，音色和原字可能有细微差异；如果不可接受，需要按“词”生成（如“单雄信”）再切片。
++3. **`noise_scale=0.2` 非确定性**：同一字两次生成不会逐字节一致；manifest 记录的是实际产物校验和。
++4. **OGG 兼容性**：Ogg Opus 在部分老 ROM 的 MediaPlayer 上可能不支持；M4A 更稳。
++5. **APK 体积**：3500 字 M4A 约 9.4 MB，加上现有 46 MB 笔顺资源，安装包会到约 56 MB；用户已表示不介意体积。
++6. **自动朗读未迁移**：字卡自动朗读仍走系统 TTS，因为预置单字音频不含“喝，威，会”的拼读提示；需要决定是否为拼读也生成短句音频。
++
++---
++
++## 9. 文件清单
++
++### 9.1 音频与索引
++
++| 路径 | 说明 |
++| --- | --- |
++| `app/src/main/assets/audio/chars/*.m4a` | 43 条样音（3500 字批量后会扩到 3500+ 条） |
++| `app/src/main/assets/audio/manifest.json` | 索引 + 模型信息 + 每条音频的校验和 |
++| `app/src/main/assets/audio/index.tsv` | 人工可读索引 |
++| `app/src/main/assets/audio/manifest.sha256` | manifest 自身校验和 |
++| `docs/audio-samples/index.html` | 试听页 |
++| `docs/audio-samples/ogg/*.ogg` | 43 条 OGG 对照样音（不随包发布） |
++
++### 9.2 生成工具
++
++| 路径 | 说明 |
++| --- | --- |
++| `tools/setup_melotts_onnx.sh` | 建环境、装依赖、下载并校验模型 |
++| `tools/generate_char_audio.py` | 生成单字音频、载体切片、借音、索引、校验和 |
++| `tools/patch_melotts.py` | 给 PyTorch 版 MeloTTS 打“只加载中文”补丁（可选，ONNX 路线不需要） |
++| `tools/data/cn3500.txt` | 《通用规范汉字表》一级字表 3500 字 |
++
++### 9.3 播放代码
++
++> 下表路径均在 `app/src/main/java/com/easyword/learn/` 下。
++
++| 路径 | 说明 |
++| --- | --- |
++| `utils/speech/SpeechRouter.java` | 预置音频 → 系统 TTS 的路由与回退 |
++| `utils/speech/PrebakedAudioSource.java` | `MediaPlayer` 播放 assets 音频 |
++| `utils/speech/AudioManifest.java` | 解析 manifest，按文字 + 拼音命中 |
++| `utils/speech/SystemTtsSource.java` | 包装 `TTSManager` |
++| `utils/speech/SpeechRequest.java` / `SpeechCallback.java` / `SpeechSource.java` | 请求、回调、音源接口 |
++| `app/build.gradle` | `noCompress += ['m4a', 'ogg']` |
++| `ui/CardActions.java`、`ui/HomeFragment.java`、`ui/StudyPagerActivity.java` | 单字点击 / 逐行朗读接入路由 |
++| `adapter/WordPagerAdapter.java` | 翻页时停掉预置音频 |
+diff --git a/docs/tts-pinyin-batch1-changes.md b/docs/tts-pinyin-batch1-changes.md
+index 4e84a4a..00135e9 100644
+--- a/docs/tts-pinyin-batch1-changes.md
++++ b/docs/tts-pinyin-batch1-changes.md
+@@ -1,9 +1,10 @@
+-# 第一批落地说明：读音、拼音与 TTS 设置
++# 第一批落地说明：读音、拼音、TTS 设置与预置音频
+ 
+ > 版本基线：easy-word v1.11（Java + View，纯离线）
+ > 日期：2026-12-17
+-> 范围：不依赖任何新增音源、用户可以立即应用的改动
+-> 状态：工作区已改，**未提交 Git**；沙箱无 JDK / Android SDK，未编译
++> 范围：不依赖外部账号的改动；预置音频由沙箱内 MeloTTS 生成
++> 状态：拼音 / TTS 设置 / 多音字表已在 `e42e1a6`；SpeechRouter 与 43 条样音在工作区，未提交；沙箱无 JDK / Android SDK，未编译
++> 音频专题：[docs/tts-audio-melotts.md](tts-audio-melotts.md)
+ 
+ ---
+ 
+@@ -15,7 +16,7 @@
+ | 2 | 提升系统 TTS 音质 | 设置页可选朗读引擎；自动优先本地 zh-CN 音色；语速 / 音调可调；新增“试听” |
+ | 3 | 单字朗读不拆段、拼读不读拉丁字母 | 单字 + 拼读合并成一次 TTS；拼读提示改为“会，喝，威，会”全中文 |
+ | 4 | 多音字基础表 | 新增姓氏 / 地名表，用于用户自己添加的姓名、籍贯等字 |
+-| 5 | 自定义文本朗读 + SpeechRouter | 本批只出接口设计与改动方案，不接线、不加音频 |
++| 5 | 自定义文本朗读 + SpeechRouter | `SpeechRouter` 已实现并接入单字点击 / 逐行朗读；MeloTTS 43 条样音已生成，等确认后批量生成 3500 字 |
+ 
+ ---
+ 
+@@ -46,6 +47,8 @@
+ | `app/src/main/res/values/strings.xml` | 新增朗读设置文案 |
+ | `app/src/main/java/com/easyword/learn/viewmodel/WordViewModel.java` | 自定义字入库时优先使用姓氏 / 地名读音 |
+ 
++> 预置音频、生成脚本与 `SpeechRouter` 的文件清单见 [docs/tts-audio-melotts.md](tts-audio-melotts.md)。
++
+ ---
+ 
+ ## 3. 拼音数据：改了什么、怎么复核
+@@ -153,7 +156,19 @@ python3 tools/build_word_pinyin.py
+ 
+ ---
+ 
+-## 5. 自定义文本朗读入口 + SpeechRouter：接口设计与改动方案
++## 5. 自定义文本朗读入口 + SpeechRouter（已落地部分）
++
++### 5.0 这一轮已经实现的内容
++
++- 新增 `utils/speech/` 六个类：`SpeechRouter`、`SpeechRequest`、`SpeechCallback`、`SpeechSource`、`SystemTtsSource`、`PrebakedAudioSource`、`AudioManifest`（共 7 个文件）。
++- `SpeechRouter` 的回退链：**预置音频 → 系统 TTS**；预置音频缺失 / 解码失败 / 700ms 没起播都会静默回退。
++- 单字点击（首页、字表学习页）已经走 `SpeechRequest.charOf(字, 拼音)`：命中了 43 条样音就播音频，没命中就系统 TTS。
++- 逐行朗读按钮已经走 `SpeechRequest.sentenceOf(text)`：目前没有预置词/句音频，等价于原来的系统 TTS。
++- 翻页时 `WordPagerAdapter.stopReading()` 会同时停掉系统 TTS 和预置音频，避免两路声音叠在一起。
++- `app/build.gradle` 增加 `noCompress += ['m4a', 'ogg']`，保证 `MediaPlayer` 能用 `AssetFileDescriptor` 直接读 assets。
++- 43 条样音与索引在 `app/src/main/assets/audio/`，试听页 [docs/audio-samples/index.html](audio-samples/index.html)。
++
++**还没迁移的路径**：字卡自动朗读（需要保留“会，喝，威，会”的拼读提示）、阅读页、听音选字、考试页。它们继续走 `TTSManager`，等 3500 字音频确认后再统一改成 `SpeechRouter`。
+ 
+ > 本批**不实现**，等 3500 字音频 / 音源确认后再接线。下面是可以直接照着写的接口和文件清单。
+ 
+@@ -224,7 +239,10 @@ SpeechRouter
+ 
+ 回退顺序统一为：**预置音频 → 系统 TTS → 引导装语音包**；神经 TTS 只作为可选最后一层，不改变这个顺序。
+ 
+-### 5.5 具体改动清单（音源确认后实施）
++### 5.5 改动清单（本轮已实现 / 后续待迁移）
++
++**本轮已实现**：`utils/speech/` 下 7 个类、`CardActions`、`HomeFragment`、`StudyPagerActivity`、`WordPagerAdapter.stopReading()`、`app/build.gradle` 的 `noCompress`。
++**后续待迁移**：字卡自动朗读、阅读页、听音选字、考试页；等 3500 字音频确认后统一接入。
+ 
+ | 文件 | 改动 |
+ | --- | --- |
+@@ -246,7 +264,7 @@ SpeechRouter
+ | `tools/synthesize_audio.py` | 新增，生成 950/3500 字音频（MeloTTS 或商用云 TTS） |
+ | `tools/build_audio_manifest.py` | 新增，生成 `assets/audio/manifest.json` 与校验和 |
+ 
+-**本批不创建这些文件**，因此当前运行路径完全不变。
++`utils/speech/` 的 7 个类和单字点击路径已经落地；预置音频目前只有 43 条样音，没命中的字仍走系统 TTS，所以运行路径是“能命中就播音频，命中不了自动回退”，不会出现没声音。
+ 
+ ### 5.6 自定义文本朗读入口（具体交互）
+ 
+@@ -328,7 +346,15 @@ grep -n '"py": "[^"]*[v0-9 ]' app/src/main/assets/library/words.json
+ 7. **无语音包 / 无引擎**：在模拟器或一台没装中文语音包的手机上，点喇叭仍应弹出原有引导，不崩溃。
+ 8. **后台停止**：朗读中按 Home 或返回，声音应停止。
+ 
+-### 6.4 回归风险清单
++### 6.4 预置音频样音（新增）
++
++1. 在电脑上打开 [docs/audio-samples/index.html](audio-samples/index.html)，逐条试听 43 条样音，确认音质、单音节完整性、多音字借音是否可接受。
++2. 装到真机后，点“会 / 女 / 绿 / 单（dān）”等已生成样音的字：应直接出声，不弹“安装中文语音包”。
++3. 点“的 / 是”等没有样音的字：应自动回退系统 TTS。
++4. 点“单”的自定义姓氏卡片（拼音 shàn）：应播 `5355__shan4.m4a`；如果只生成了 dān，则回退 TTS，不能播错读音。
++5. 临时把 `assets/audio/manifest.json` 改名后重新安装：所有字都应回退 TTS，不能崩溃。
++
++### 6.5 回归风险清单
+ 
+ - `WordPagerAdapter` 的 `TYPE_CHAR_SPELL` 是新增分支，重点看：自动朗读结束后高亮是否全部恢复、翻页是否停止上一页朗读、点词组喇叭是否仍逐字高亮。
+ - `TTSManager.reload()` 会重建引擎，重点看：切换引擎后立即点试听、连续快速切换引擎，不能崩溃或双声。
+@@ -347,10 +373,10 @@ grep -n '"py": "[^"]*[v0-9 ]' app/src/main/assets/library/words.json
+ 
+ ---
+ 
+-## 8. 下一步（等音源确认）
++## 8. 下一步（等样音确认）
+ 
+-1. 按第 5 节落地 `SpeechRouter` + `SystemTtsSource`，先不接预置音频，让所有朗读走同一条链路；
+-2. 设置页“常用写字”加 🔊，验证自定义姓名 / 地名 / 住址的整词、整句朗读；
+-3. 生成 950 字音频与 manifest，接 `PrebakedAudioSource`；
+-4. 扩到 3500 字，按字频抽检 + 多音字表复核；
++1. 试听 [docs/audio-samples/index.html](audio-samples/index.html)，确认音质、M4A / OGG 格式与命名；
++2. 确认后运行 `python3 tools/generate_char_audio.py --resume` 批量生成 3500 字（命令与校验见 [docs/tts-audio-melotts.md](tts-audio-melotts.md)）；
++3. 把字卡自动朗读、阅读页、听音选字、考试页迁移到 `SpeechRouter`；
++4. 设置页“常用写字”每行加 🔊，验证自定义姓名 / 地名 / 住址的整词、整句朗读；
+ 5. 再评估是否给组词、22 篇短文做预置音频。
+diff --git a/tools/build_word_pinyin.py b/tools/build_word_pinyin.py
+old mode 100644
+new mode 100755
+diff --git a/tools/data/cn3500.txt b/tools/data/cn3500.txt
+new file mode 100644
+index 0000000..e178ef0
+--- /dev/null
++++ b/tools/data/cn3500.txt
+@@ -0,0 +1,3504 @@
++# 《通用规范汉字表》一级字表（3500 字）
++# 来源：教育部、国家语言文字工作委员会《通用规范汉字表》（2013 年）
++# 提取：https://yywzgz.ustb.edu.cn/docs/2019-12/3257a7350ff544449f4d26577b48d292.pdf
++# 说明：按原表顺序，一行一字；字表本身是规范用字清单，不含版权文本。
++一
++乙
++二
++十
++丁
++厂
++七
++卜
++八
++人
++入
++儿
++匕
++几
++九
++刁
++了
++刀
++力
++乃
++又
++三
++干
++于
++亏
++工
++土
++士
++才
++下
++寸
++大
++丈
++与
++万
++上
++小
++口
++山
++巾
++千
++乞
++川
++亿
++个
++夕
++久
++么
++勺
++凡
++丸
++及
++广
++亡
++门
++丫
++义
++之
++尸
++己
++已
++巳
++弓
++子
++卫
++也
++女
++刃
++飞
++习
++叉
++马
++乡
++丰
++王
++开
++井
++天
++夫
++元
++无
++云
++专
++丐
++扎
++艺
++木
++五
++支
++厅
++不
++犬
++太
++区
++历
++歹
++友
++尤
++匹
++车
++巨
++牙
++屯
++戈
++比
++互
++切
++瓦
++止
++少
++曰
++日
++中
++贝
++冈
++内
++水
++见
++午
++牛
++手
++气
++毛
++壬
++升
++夭
++长
++仁
++什
++片
++仆
++化
++仇
++币
++仍
++仅
++斤
++爪
++反
++介
++父
++从
++仑
++今
++凶
++分
++乏
++公
++仓
++月
++氏
++勿
++欠
++风
++丹
++匀
++乌
++勾
++凤
++六
++文
++亢
++方
++火
++为
++斗
++忆
++计
++订
++户
++认
++冗
++讥
++心
++尺
++引
++丑
++巴
++孔
++队
++办
++以
++允
++予
++邓
++劝
++双
++书
++幻
++玉
++刊
++未
++末
++示
++击
++打
++巧
++正
++扑
++卉
++扒
++功
++扔
++去
++甘
++世
++艾
++古
++节
++本
++术
++可
++丙
++左
++厉
++石
++右
++布
++夯
++戊
++龙
++平
++灭
++轧
++东
++卡
++北
++占
++凸
++卢
++业
++旧
++帅
++归
++旦
++目
++且
++叶
++甲
++申
++叮
++电
++号
++田
++由
++只
++叭
++史
++央
++兄
++叽
++叼
++叫
++叩
++叨
++另
++叹
++冉
++皿
++凹
++囚
++四
++生
++矢
++失
++乍
++禾
++丘
++付
++仗
++代
++仙
++们
++仪
++白
++仔
++他
++斥
++瓜
++乎
++丛
++令
++用
++甩
++印
++尔
++乐
++句
++匆
++册
++卯
++犯
++外
++处
++冬
++鸟
++务
++包
++饥
++主
++市
++立
++冯
++玄
++闪
++兰
++半
++汁
++汇
++头
++汉
++宁
++穴
++它
++讨
++写
++让
++礼
++训
++议
++必
++讯
++记
++永
++司
++尼
++民
++弗
++弘
++出
++辽
++奶
++奴
++召
++加
++皮
++边
++孕
++发
++圣
++对
++台
++矛
++纠
++母
++幼
++丝
++邦
++式
++迂
++刑
++戎
++动
++扛
++寺
++吉
++扣
++考
++托
++老
++巩
++圾
++执
++扩
++扫
++地
++场
++扬
++耳
++芋
++共
++芒
++亚
++芝
++朽
++朴
++机
++权
++过
++臣
++吏
++再
++协
++西
++压
++厌
++戌
++在
++百
++有
++存
++而
++页
++匠
++夸
++夺
++灰
++达
++列
++死
++成
++夹
++夷
++轨
++邪
++尧
++划
++迈
++毕
++至
++此
++贞
++师
++尘
++尖
++劣
++光
++当
++早
++吁
++吐
++吓
++虫
++曲
++团
++吕
++同
++吊
++吃
++因
++吸
++吗
++吆
++屿
++屹
++岁
++帆
++回
++岂
++则
++刚
++网
++肉
++年
++朱
++先
++丢
++廷
++舌
++竹
++迁
++乔
++迄
++伟
++传
++乒
++乓
++休
++伍
++伏
++优
++臼
++伐
++延
++仲
++件
++任
++伤
++价
++伦
++份
++华
++仰
++仿
++伙
++伪
++自
++伊
++血
++向
++似
++后
++行
++舟
++全
++会
++杀
++合
++兆
++企
++众
++爷
++伞
++创
++肌
++肋
++朵
++杂
++危
++旬
++旨
++旭
++负
++匈
++名
++各
++多
++争
++色
++壮
++冲
++妆
++冰
++庄
++庆
++亦
++刘
++齐
++交
++衣
++次
++产
++决
++亥
++充
++妄
++闭
++问
++闯
++羊
++并
++关
++米
++灯
++州
++汗
++污
++江
++汛
++池
++汝
++汤
++忙
++兴
++宇
++守
++宅
++字
++安
++讲
++讳
++军
++讶
++许
++讹
++论
++讼
++农
++讽
++设
++访
++诀
++寻
++那
++迅
++尽
++导
++异
++弛
++孙
++阵
++阳
++收
++阶
++阴
++防
++奸
++如
++妇
++妃
++好
++她
++妈
++戏
++羽
++观
++欢
++买
++红
++驮
++纤
++驯
++约
++级
++纪
++驰
++纫
++巡
++寿
++弄
++麦
++玖
++玛
++形
++进
++戒
++吞
++远
++违
++韧
++运
++扶
++抚
++坛
++技
++坏
++抠
++扰
++扼
++拒
++找
++批
++址
++扯
++走
++抄
++贡
++汞
++坝
++攻
++赤
++折
++抓
++扳
++抡
++扮
++抢
++孝
++坎
++均
++抑
++抛
++投
++坟
++坑
++抗
++坊
++抖
++护
++壳
++志
++块
++扭
++声
++把
++报
++拟
++却
++抒
++劫
++芙
++芜
++苇
++芽
++花
++芹
++芥
++芬
++苍
++芳
++严
++芦
++芯
++劳
++克
++芭
++苏
++杆
++杠
++杜
++材
++村
++杖
++杏
++杉
++巫
++极
++李
++杨
++求
++甫
++匣
++更
++束
++吾
++豆
++两
++酉
++丽
++医
++辰
++励
++否
++还
++尬
++歼
++来
++连
++轩
++步
++卤
++坚
++肖
++旱
++盯
++呈
++时
++吴
++助
++县
++里
++呆
++吱
++吠
++呕
++园
++旷
++围
++呀
++吨
++足
++邮
++男
++困
++吵
++串
++员
++呐
++听
++吟
++吩
++呛
++吻
++吹
++呜
++吭
++吧
++邑
++吼
++囤
++别
++吮
++岖
++岗
++帐
++财
++针
++钉
++牡
++告
++我
++乱
++利
++秃
++秀
++私
++每
++兵
++估
++体
++何
++佐
++佑
++但
++伸
++佃
++作
++伯
++伶
++佣
++低
++你
++住
++位
++伴
++身
++皂
++伺
++佛
++囱
++近
++彻
++役
++返
++余
++希
++坐
++谷
++妥
++含
++邻
++岔
++肝
++肛
++肚
++肘
++肠
++龟
++甸
++免
++狂
++犹
++狈
++角
++删
++条
++彤
++卵
++灸
++岛
++刨
++迎
++饭
++饮
++系
++言
++冻
++状
++亩
++况
++床
++库
++庇
++疗
++吝
++应
++这
++冷
++庐
++序
++辛
++弃
++冶
++忘
++闰
++闲
++间
++闷
++判
++兑
++灶
++灿
++灼
++弟
++汪
++沐
++沛
++汰
++沥
++沙
++汽
++沃
++沦
++汹
++泛
++沧
++没
++沟
++沪
++沈
++沉
++沁
++怀
++忧
++忱
++快
++完
++宋
++宏
++牢
++究
++穷
++灾
++良
++证
++启
++评
++补
++初
++社
++祀
++识
++诈
++诉
++罕
++诊
++词
++译
++君
++灵
++即
++层
++屁
++尿
++尾
++迟
++局
++改
++张
++忌
++际
++陆
++阿
++陈
++阻
++附
++坠
++妓
++妙
++妖
++姊
++妨
++妒
++努
++忍
++劲
++矣
++鸡
++纬
++驱
++纯
++纱
++纲
++纳
++驳
++纵
++纷
++纸
++纹
++纺
++驴
++纽
++奉
++玩
++环
++武
++青
++责
++现
++玫
++表
++规
++抹
++卦
++坷
++坯
++拓
++拢
++拔
++坪
++拣
++坦
++担
++坤
++押
++抽
++拐
++拖
++者
++拍
++顶
++拆
++拎
++拥
++抵
++拘
++势
++抱
++拄
++垃
++拉
++拦
++幸
++拌
++拧
++拂
++拙
++招
++坡
++披
++拨
++择
++抬
++拇
++拗
++其
++取
++茉
++苦
++昔
++苛
++若
++茂
++苹
++苗
++英
++苟
++苑
++苞
++范
++直
++茁
++茄
++茎
++苔
++茅
++枉
++林
++枝
++杯
++枢
++柜
++枚
++析
++板
++松
++枪
++枫
++构
++杭
++杰
++述
++枕
++丧
++或
++画
++卧
++事
++刺
++枣
++雨
++卖
++郁
++矾
++矿
++码
++厕
++奈
++奔
++奇
++奋
++态
++欧
++殴
++垄
++妻
++轰
++顷
++转
++斩
++轮
++软
++到
++非
++叔
++歧
++肯
++齿
++些
++卓
++虎
++虏
++肾
++贤
++尚
++旺
++具
++味
++果
++昆
++国
++哎
++咕
++昌
++呵
++畅
++明
++易
++咙
++昂
++迪
++典
++固
++忠
++呻
++咒
++咋
++咐
++呼
++鸣
++咏
++呢
++咄
++咖
++岸
++岩
++帖
++罗
++帜
++帕
++岭
++凯
++败
++账
++贩
++贬
++购
++贮
++图
++钓
++制
++知
++迭
++氛
++垂
++牧
++物
++乖
++刮
++秆
++和
++季
++委
++秉
++佳
++侍
++岳
++供
++使
++例
++侠
++侥
++版
++侄
++侦
++侣
++侧
++凭
++侨
++佩
++货
++侈
++依
++卑
++的
++迫
++质
++欣
++征
++往
++爬
++彼
++径
++所
++舍
++金
++刹
++命
++肴
++斧
++爸
++采
++觅
++受
++乳
++贪
++念
++贫
++忿
++肤
++肺
++肢
++肿
++胀
++朋
++股
++肮
++肪
++肥
++服
++胁
++周
++昏
++鱼
++兔
++狐
++忽
++狗
++狞
++备
++饰
++饱
++饲
++变
++京
++享
++庞
++店
++夜
++庙
++府
++底
++疟
++疙
++疚
++剂
++卒
++郊
++庚
++废
++净
++盲
++放
++刻
++育
++氓
++闸
++闹
++郑
++券
++卷
++单
++炬
++炒
++炊
++炕
++炎
++炉
++沫
++浅
++法
++泄
++沽
++河
++沾
++泪
++沮
++油
++泊
++沿
++泡
++注
++泣
++泞
++泻
++泌
++泳
++泥
++沸
++沼
++波
++泼
++泽
++治
++怔
++怯
++怖
++性
++怕
++怜
++怪
++怡
++学
++宝
++宗
++定
++宠
++宜
++审
++宙
++官
++空
++帘
++宛
++实
++试
++郎
++诗
++肩
++房
++诚
++衬
++衫
++视
++祈
++话
++诞
++诡
++询
++该
++详
++建
++肃
++录
++隶
++帚
++屉
++居
++届
++刷
++屈
++弧
++弥
++弦
++承
++孟
++陋
++陌
++孤
++陕
++降
++函
++限
++妹
++姑
++姐
++姓
++妮
++始
++姆
++迢
++驾
++叁
++参
++艰
++线
++练
++组
++绅
++细
++驶
++织
++驹
++终
++驻
++绊
++驼
++绍
++绎
++经
++贯
++契
++贰
++奏
++春
++帮
++玷
++珍
++玲
++珊
++玻
++毒
++型
++拭
++挂
++封
++持
++拷
++拱
++项
++垮
++挎
++城
++挟
++挠
++政
++赴
++赵
++挡
++拽
++哉
++挺
++括
++垢
++拴
++拾
++挑
++垛
++指
++垫
++挣
++挤
++拼
++挖
++按
++挥
++挪
++拯
++某
++甚
++荆
++茸
++革
++茬
++荐
++巷
++带
++草
++茧
++茵
++茶
++荒
++茫
++荡
++荣
++荤
++荧
++故
++胡
++荫
++荔
++南
++药
++标
++栈
++柑
++枯
++柄
++栋
++相
++查
++柏
++栅
++柳
++柱
++柿
++栏
++柠
++树
++勃
++要
++柬
++咸
++威
++歪
++研
++砖
++厘
++厚
++砌
++砂
++泵
++砚
++砍
++面
++耐
++耍
++牵
++鸥
++残
++殃
++轴
++轻
++鸦
++皆
++韭
++背
++战
++点
++虐
++临
++览
++竖
++省
++削
++尝
++昧
++盹
++是
++盼
++眨
++哇
++哄
++哑
++显
++冒
++映
++星
++昨
++咧
++昭
++畏
++趴
++胃
++贵
++界
++虹
++虾
++蚁
++思
++蚂
++虽
++品
++咽
++骂
++勋
++哗
++咱
++响
++哈
++哆
++咬
++咳
++咪
++哪
++哟
++炭
++峡
++罚
++贱
++贴
++贻
++骨
++幽
++钙
++钝
++钞
++钟
++钢
++钠
++钥
++钦
++钧
++钩
++钮
++卸
++缸
++拜
++看
++矩
++毡
++氢
++怎
++牲
++选
++适
++秒
++香
++种
++秋
++科
++重
++复
++竿
++段
++便
++俩
++贷
++顺
++修
++俏
++保
++促
++俄
++俐
++侮
++俭
++俗
++俘
++信
++皇
++泉
++鬼
++侵
++禹
++侯
++追
++俊
++盾
++待
++徊
++衍
++律
++很
++须
++叙
++剑
++逃
++食
++盆
++胚
++胧
++胆
++胜
++胞
++胖
++脉
++胎
++勉
++狭
++狮
++独
++狰
++狡
++狱
++狠
++贸
++怨
++急
++饵
++饶
++蚀
++饺
++饼
++峦
++弯
++将
++奖
++哀
++亭
++亮
++度
++迹
++庭
++疮
++疯
++疫
++疤
++咨
++姿
++亲
++音
++帝
++施
++闺
++闻
++闽
++阀
++阁
++差
++养
++美
++姜
++叛
++送
++类
++迷
++籽
++娄
++前
++首
++逆
++兹
++总
++炼
++炸
++烁
++炮
++炫
++烂
++剃
++洼
++洁
++洪
++洒
++柒
++浇
++浊
++洞
++测
++洗
++活
++派
++洽
++染
++洛
++浏
++济
++洋
++洲
++浑
++浓
++津
++恃
++恒
++恢
++恍
++恬
++恤
++恰
++恼
++恨
++举
++觉
++宣
++宦
++室
++宫
++宪
++突
++穿
++窃
++客
++诫
++冠
++诬
++语
++扁
++袄
++祖
++神
++祝
++祠
++误
++诱
++诲
++说
++诵
++垦
++退
++既
++屋
++昼
++屏
++屎
++费
++陡
++逊
++眉
++孩
++陨
++除
++险
++院
++娃
++姥
++姨
++姻
++娇
++姚
++娜
++怒
++架
++贺
++盈
++勇
++怠
++癸
++蚤
++柔
++垒
++绑
++绒
++结
++绕
++骄
++绘
++给
++绚
++骆
++络
++绝
++绞
++骇
++统
++耕
++耘
++耗
++耙
++艳
++泰
++秦
++珠
++班
++素
++匿
++蚕
++顽
++盏
++匪
++捞
++栽
++捕
++埂
++捂
++振
++载
++赶
++起
++盐
++捎
++捍
++捏
++埋
++捉
++捆
++捐
++损
++袁
++捌
++都
++哲
++逝
++捡
++挫
++换
++挽
++挚
++热
++恐
++捣
++壶
++捅
++埃
++挨
++耻
++耿
++耽
++聂
++恭
++莽
++莱
++莲
++莫
++莉
++荷
++获
++晋
++恶
++莹
++莺
++真
++框
++梆
++桂
++桔
++栖
++档
++桐
++株
++桥
++桦
++栓
++桃
++格
++桩
++校
++核
++样
++根
++索
++哥
++速
++逗
++栗
++贾
++酌
++配
++翅
++辱
++唇
++夏
++砸
++砰
++砾
++础
++破
++原
++套
++逐
++烈
++殊
++殉
++顾
++轿
++较
++顿
++毙
++致
++柴
++桌
++虑
++监
++紧
++党
++逞
++晒
++眠
++晓
++哮
++唠
++鸭
++晃
++哺
++晌
++剔
++晕
++蚌
++畔
++蚣
++蚊
++蚪
++蚓
++哨
++哩
++圃
++哭
++哦
++恩
++鸯
++唤
++唁
++哼
++唧
++啊
++唉
++唆
++罢
++峭
++峨
++峰
++圆
++峻
++贼
++贿
++赂
++赃
++钱
++钳
++钻
++钾
++铁
++铃
++铅
++缺
++氧
++氨
++特
++牺
++造
++乘
++敌
++秤
++租
++积
++秧
++秩
++称
++秘
++透
++笔
++笑
++笋
++债
++借
++值
++倚
++俺
++倾
++倒
++倘
++俱
++倡
++候
++赁
++俯
++倍
++倦
++健
++臭
++射
++躬
++息
++倔
++徒
++徐
++殷
++舰
++舱
++般
++航
++途
++拿
++耸
++爹
++舀
++爱
++豺
++豹
++颁
++颂
++翁
++胰
++脆
++脂
++胸
++胳
++脏
++脐
++胶
++脑
++脓
++逛
++狸
++狼
++卿
++逢
++鸵
++留
++鸳
++皱
++饿
++馁
++凌
++凄
++恋
++桨
++浆
++衰
++衷
++高
++郭
++席
++准
++座
++症
++病
++疾
++斋
++疹
++疼
++疲
++脊
++效
++离
++紊
++唐
++瓷
++资
++凉
++站
++剖
++竞
++部
++旁
++旅
++畜
++阅
++羞
++羔
++瓶
++拳
++粉
++料
++益
++兼
++烤
++烘
++烦
++烧
++烛
++烟
++烙
++递
++涛
++浙
++涝
++浦
++酒
++涉
++消
++涡
++浩
++海
++涂
++浴
++浮
++涣
++涤
++流
++润
++涧
++涕
++浪
++浸
++涨
++烫
++涩
++涌
++悖
++悟
++悄
++悍
++悔
++悯
++悦
++害
++宽
++家
++宵
++宴
++宾
++窍
++窄
++容
++宰
++案
++请
++朗
++诸
++诺
++读
++扇
++诽
++袜
++袖
++袍
++被
++祥
++课
++冥
++谁
++调
++冤
++谅
++谆
++谈
++谊
++剥
++恳
++展
++剧
++屑
++弱
++陵
++祟
++陶
++陷
++陪
++娱
++娟
++恕
++娥
++娘
++通
++能
++难
++预
++桑
++绢
++绣
++验
++继
++骏
++球
++琐
++理
++琉
++琅
++捧
++堵
++措
++描
++域
++捺
++掩
++捷
++排
++焉
++掉
++捶
++赦
++堆
++推
++埠
++掀
++授
++捻
++教
++掏
++掐
++掠
++掂
++培
++接
++掷
++控
++探
++据
++掘
++掺
++职
++基
++聆
++勘
++聊
++娶
++著
++菱
++勒
++黄
++菲
++萌
++萝
++菌
++萎
++菜
++萄
++菊
++菩
++萍
++菠
++萤
++营
++乾
++萧
++萨
++菇
++械
++彬
++梦
++婪
++梗
++梧
++梢
++梅
++检
++梳
++梯
++桶
++梭
++救
++曹
++副
++票
++酝
++酗
++厢
++戚
++硅
++硕
++奢
++盔
++爽
++聋
++袭
++盛
++匾
++雪
++辅
++辆
++颅
++虚
++彪
++雀
++堂
++常
++眶
++匙
++晨
++睁
++眯
++眼
++悬
++野
++啪
++啦
++曼
++晦
++晚
++啄
++啡
++距
++趾
++啃
++跃
++略
++蚯
++蛀
++蛇
++唬
++累
++鄂
++唱
++患
++啰
++唾
++唯
++啤
++啥
++啸
++崖
++崎
++崭
++逻
++崔
++帷
++崩
++崇
++崛
++婴
++圈
++铐
++铛
++铝
++铜
++铭
++铲
++银
++矫
++甜
++秸
++梨
++犁
++秽
++移
++笨
++笼
++笛
++笙
++符
++第
++敏
++做
++袋
++悠
++偿
++偶
++偎
++偷
++您
++售
++停
++偏
++躯
++兜
++假
++衅
++徘
++徙
++得
++衔
++盘
++舶
++船
++舵
++斜
++盒
++鸽
++敛
++悉
++欲
++彩
++领
++脚
++脖
++脯
++豚
++脸
++脱
++象
++够
++逸
++猜
++猪
++猎
++猫
++凰
++猖
++猛
++祭
++馅
++馆
++凑
++减
++毫
++烹
++庶
++麻
++庵
++痊
++痒
++痕
++廊
++康
++庸
++鹿
++盗
++章
++竟
++商
++族
++旋
++望
++率
++阎
++阐
++着
++羚
++盖
++眷
++粘
++粗
++粒
++断
++剪
++兽
++焊
++焕
++清
++添
++鸿
++淋
++涯
++淹
++渠
++渐
++淑
++淌
++混
++淮
++淆
++渊
++淫
++渔
++淘
++淳
++液
++淤
++淡
++淀
++深
++涮
++涵
++婆
++梁
++渗
++情
++惜
++惭
++悼
++惧
++惕
++惟
++惊
++惦
++悴
++惋
++惨
++惯
++寇
++寅
++寄
++寂
++宿
++窒
++窑
++密
++谋
++谍
++谎
++谐
++袱
++祷
++祸
++谓
++谚
++谜
++逮
++敢
++尉
++屠
++弹
++隋
++堕
++随
++蛋
++隅
++隆
++隐
++婚
++婶
++婉
++颇
++颈
++绩
++绪
++续
++骑
++绰
++绳
++维
++绵
++绷
++绸
++综
++绽
++绿
++缀
++巢
++琴
++琳
++琢
++琼
++斑
++替
++揍
++款
++堪
++塔
++搭
++堰
++揩
++越
++趁
++趋
++超
++揽
++堤
++提
++博
++揭
++喜
++彭
++揣
++插
++揪
++搜
++煮
++援
++搀
++裁
++搁
++搓
++搂
++搅
++壹
++握
++搔
++揉
++斯
++期
++欺
++联
++葫
++散
++惹
++葬
++募
++葛
++董
++葡
++敬
++葱
++蒋
++蒂
++落
++韩
++朝
++辜
++葵
++棒
++棱
++棋
++椰
++植
++森
++焚
++椅
++椒
++棵
++棍
++椎
++棉
++棚
++棕
++棺
++榔
++椭
++惠
++惑
++逼
++粟
++棘
++酣
++酥
++厨
++厦
++硬
++硝
++确
++硫
++雁
++殖
++裂
++雄
++颊
++雳
++暂
++雅
++翘
++辈
++悲
++紫
++凿
++辉
++敞
++棠
++赏
++掌
++晴
++睐
++暑
++最
++晰
++量
++鼎
++喷
++喳
++晶
++喇
++遇
++喊
++遏
++晾
++景
++畴
++践
++跋
++跌
++跑
++跛
++遗
++蛙
++蛛
++蜓
++蜒
++蛤
++喝
++鹃
++喂
++喘
++喉
++喻
++啼
++喧
++嵌
++幅
++帽
++赋
++赌
++赎
++赐
++赔
++黑
++铸
++铺
++链
++销
++锁
++锄
++锅
++锈
++锋
++锌
++锐
++甥
++掰
++短
++智
++氮
++毯
++氯
++鹅
++剩
++稍
++程
++稀
++税
++筐
++等
++筑
++策
++筛
++筒
++筏
++答
++筋
++筝
++傲
++傅
++牌
++堡
++集
++焦
++傍
++储
++皓
++皖
++粤
++奥
++街
++惩
++御
++循
++艇
++舒
++逾
++番
++释
++禽
++腊
++脾
++腋
++腔
++腕
++鲁
++猩
++猬
++猾
++猴
++惫
++然
++馈
++馋
++装
++蛮
++就
++敦
++斌
++痘
++痢
++痪
++痛
++童
++竣
++阔
++善
++翔
++羡
++普
++粪
++尊
++奠
++道
++遂
++曾
++焰
++港
++滞
++湖
++湘
++渣
++渤
++渺
++湿
++温
++渴
++溃
++溅
++滑
++湃
++渝
++湾
++渡
++游
++滋
++渲
++溉
++愤
++慌
++惰
++愕
++愣
++惶
++愧
++愉
++慨
++割
++寒
++富
++寓
++窜
++窝
++窖
++窗
++窘
++遍
++雇
++裕
++裤
++裙
++禅
++禄
++谢
++谣
++谤
++谦
++犀
++属
++屡
++强
++粥
++疏
++隔
++隙
++隘
++媒
++絮
++嫂
++媚
++婿
++登
++缅
++缆
++缉
++缎
++缓
++缔
++缕
++骗
++编
++骚
++缘
++瑟
++鹉
++瑞
++瑰
++瑙
++魂
++肆
++摄
++摸
++填
++搏
++塌
++鼓
++摆
++携
++搬
++摇
++搞
++塘
++摊
++聘
++斟
++蒜
++勤
++靴
++靶
++鹊
++蓝
++墓
++幕
++蓬
++蓄
++蒲
++蓉
++蒙
++蒸
++献
++椿
++禁
++楚
++楷
++榄
++想
++槐
++榆
++楼
++概
++赖
++酪
++酬
++感
++碍
++碘
++碑
++碎
++碰
++碗
++碌
++尴
++雷
++零
++雾
++雹
++辐
++辑
++输
++督
++频
++龄
++鉴
++睛
++睹
++睦
++瞄
++睫
++睡
++睬
++嗜
++鄙
++嗦
++愚
++暖
++盟
++歇
++暗
++暇
++照
++畸
++跨
++跷
++跳
++跺
++跪
++路
++跤
++跟
++遣
++蜈
++蜗
++蛾
++蜂
++蜕
++嗅
++嗡
++嗓
++署
++置
++罪
++罩
++蜀
++幌
++错
++锚
++锡
++锣
++锤
++锥
++锦
++键
++锯
++锰
++矮
++辞
++稚
++稠
++颓
++愁
++筹
++签
++简
++筷
++毁
++舅
++鼠
++催
++傻
++像
++躲
++魁
++衙
++微
++愈
++遥
++腻
++腰
++腥
++腮
++腹
++腺
++鹏
++腾
++腿
++鲍
++猿
++颖
++触
++解
++煞
++雏
++馍
++馏
++酱
++禀
++痹
++廓
++痴
++痰
++廉
++靖
++新
++韵
++意
++誊
++粮
++数
++煎
++塑
++慈
++煤
++煌
++满
++漠
++滇
++源
++滤
++滥
++滔
++溪
++溜
++漓
++滚
++溢
++溯
++滨
++溶
++溺
++粱
++滩
++慎
++誉
++塞
++寞
++窥
++窟
++寝
++谨
++褂
++裸
++福
++谬
++群
++殿
++辟
++障
++媳
++嫉
++嫌
++嫁
++叠
++缚
++缝
++缠
++缤
++剿
++静
++碧
++璃
++赘
++熬
++墙
++墟
++嘉
++摧
++赫
++截
++誓
++境
++摘
++摔
++撇
++聚
++慕
++暮
++摹
++蔓
++蔑
++蔡
++蔗
++蔽
++蔼
++熙
++蔚
++兢
++模
++槛
++榴
++榜
++榨
++榕
++歌
++遭
++酵
++酷
++酿
++酸
++碟
++碱
++碳
++磁
++愿
++需
++辖
++辗
++雌
++裳
++颗
++瞅
++墅
++嗽
++踊
++蜻
++蜡
++蝇
++蜘
++蝉
++嘛
++嘀
++赚
++锹
++锻
++镀
++舞
++舔
++稳
++熏
++箕
++算
++箩
++管
++箫
++舆
++僚
++僧
++鼻
++魄
++魅
++貌
++膜
++膊
++膀
++鲜
++疑
++孵
++馒
++裹
++敲
++豪
++膏
++遮
++腐
++瘩
++瘟
++瘦
++辣
++彰
++竭
++端
++旗
++精
++粹
++歉
++弊
++熄
++熔
++煽
++潇
++漆
++漱
++漂
++漫
++滴
++漾
++演
++漏
++慢
++慷
++寨
++赛
++寡
++察
++蜜
++寥
++谭
++肇
++褐
++褪
++谱
++隧
++嫩
++翠
++熊
++凳
++骡
++缩
++慧
++撵
++撕
++撒
++撩
++趣
++趟
++撑
++撮
++撬
++播
++擒
++墩
++撞
++撤
++增
++撰
++聪
++鞋
++鞍
++蕉
++蕊
++蔬
++蕴
++横
++槽
++樱
++橡
++樟
++橄
++敷
++豌
++飘
++醋
++醇
++醉
++磕
++磊
++磅
++碾
++震
++霄
++霉
++瞒
++题
++暴
++瞎
++嘻
++嘶
++嘲
++嘹
++影
++踢
++踏
++踩
++踪
++蝶
++蝴
++蝠
++蝎
++蝌
++蝗
++蝙
++嘿
++嘱
++幢
++墨
++镇
++镐
++镑
++靠
++稽
++稻
++黎
++稿
++稼
++箱
++篓
++箭
++篇
++僵
++躺
++僻
++德
++艘
++膝
++膛
++鲤
++鲫
++熟
++摩
++褒
++瘪
++瘤
++瘫
++凛
++颜
++毅
++糊
++遵
++憋
++潜
++澎
++潮
++潭
++鲨
++澳
++潘
++澈
++澜
++澄
++懂
++憔
++懊
++憎
++额
++翩
++褥
++谴
++鹤
++憨
++慰
++劈
++履
++豫
++缭
++撼
++擂
++操
++擅
++燕
++蕾
++薯
++薛
++薇
++擎
++薪
++薄
++颠
++翰
++噩
++橱
++橙
++橘
++整
++融
++瓢
++醒
++霍
++霎
++辙
++冀
++餐
++嘴
++踱
++蹄
++蹂
++蟆
++螃
++器
++噪
++鹦
++赠
++默
++黔
++镜
++赞
++穆
++篮
++篡
++篷
++篱
++儒
++邀
++衡
++膨
++雕
++鲸
++磨
++瘾
++瘸
++凝
++辨
++辩
++糙
++糖
++糕
++燃
++濒
++澡
++激
++懒
++憾
++懈
++窿
++壁
++避
++缰
++缴
++戴
++擦
++藉
++鞠
++藏
++藐
++檬
++檐
++檀
++礁
++磷
++霜
++霞
++瞭
++瞧
++瞬
++瞳
++瞩
++瞪
++曙
++蹋
++蹈
++螺
++蟋
++蟀
++嚎
++赡
++穗
++魏
++簧
++簇
++繁
++徽
++爵
++朦
++臊
++鳄
++癌
++辫
++赢
++糟
++糠
++燥
++懦
++豁
++臀
++臂
++翼
++骤
++藕
++鞭
++藤
++覆
++瞻
++蹦
++嚣
++镰
++翻
++鳍
++鹰
++瀑
++襟
++璧
++戳
++孽
++警
++蘑
++藻
++攀
++曝
++蹲
++蹭
++蹬
++巅
++簸
++簿
++蟹
++颤
++靡
++癣
++瓣
++羹
++鳖
++爆
++疆
++鬓
++壤
++馨
++耀
++躁
++蠕
++嚼
++嚷
++巍
++籍
++鳞
++魔
++糯
++灌
++譬
++蠢
++霸
++露
++霹
++躏
++黯
++髓
++赣
++囊
++镶
++瓤
++罐
++矗
+diff --git a/tools/generate_char_audio.py b/tools/generate_char_audio.py
+new file mode 100755
+index 0000000..2d879fb
+--- /dev/null
++++ b/tools/generate_char_audio.py
+@@ -0,0 +1,528 @@
++#!/usr/bin/env python3
++"""用 MeloTTS（ONNX 版，MIT）生成单字音频、索引和校验和。
++
++前置条件（见 tools/setup_melotts_onnx.sh）：
++  * Python 3.10 + sherpa-onnx==2.0.3 + numpy + soundfile + pypinyin
++  * MeloTTS 中文 ONNX 模型目录（vits-melo-tts-zh_en）
++  * ffmpeg / ffprobe
++
++用法：
++  # 30 条样音
++  python3 tools/generate_char_audio.py --only "一二人好大女绿去单善" --out /tmp/audio-sample
++
++  # 3500 字全量（可断点续跑）
++  python3 tools/generate_char_audio.py --resume
++
++设计说明：
++  * MeloTTS 对“孤立单字”不稳定（有的字会静音或只剩爆破音），所以用
++    “字。这是一个字。”做载体，取第一个音节；遇到爆破/送气段会自动并到下一段。
++  * 多音字/姓氏用同音字借音（单 shàn → 善），音频文件名仍按目标字命名。
++  * 音频统一转成单声道 24kHz AAC-LC 32kbps 的 .m4a，Android MediaPlayer 直接可播。
++  * manifest.json 记录模型、参数、每条音频的时长/大小/SHA-256，便于复现和校验。
++"""
++
++import argparse
++import hashlib
++import json
++import os
++import shutil
++import subprocess
++import sys
++import tempfile
++from datetime import datetime, timezone
++from pathlib import Path
++
++import numpy as np
++
++ROOT = Path(__file__).resolve().parents[1]
++TOOLS = ROOT / "tools"
++sys.path.insert(0, str(TOOLS))
++
++import build_word_pinyin as pinyin_data  # noqa: E402
++
++# 带调字符 -> (无调字母, 声调)
++TONE_TABLE = {}
++for _chars, _base in [
++    ("āáǎà", "a"), ("ōóǒò", "o"), ("ēéěè", "e"),
++    ("īíǐì", "i"), ("ūúǔù", "u"), ("ǖǘǚǜ", "v"),
++]:
++    for _i, _c in enumerate(_chars, 1):
++        TONE_TABLE[_c] = (_base, _i)
++
++# 常见多音字/姓氏的借音字（优先于自动从 pinyin.txt 找同音字）
++EXTRA_HOMOPHONES = {
++    "shàn": "善", "xiè": "谢", "zhā": "渣", "zēng": "增", "céng": "层",
++    "yuè": "月", "zhǎng": "掌", "zhòng": "众", "xíng": "形", "lǜ": "律",
++    "bó": "博", "ní": "尼", "luó": "萝", "zhǐ": "纸", "dì": "弟",
++    "háng": "航", "huán": "环", "jiào": "叫", "cháng": "常", "chóng": "虫",
++    "shuài": "帅", "lè": "勒", "sàn": "散", "chǔ": "楚", "juàn": "倦",
++}
++
++# 载体模板：{c} 会被替换成目标字或借音字
++CARRIERS = [
++    ("{}。这是一个字。", 0.9, 3.0),
++    ("{}。这是一个字。", 0.7, 2.8),
++    ("{}！这是一个字。", 0.9, 2.5),
++    ("{}。这是字。", 0.9, 2.2),
++    ("{}。这是字。", 0.7, 2.0),
++    ("{}。这个字。", 0.9, 1.8),
++    ("{}，这是一个字。", 0.9, 1.6),
++    ("{}。读这个字。", 0.9, 1.4),
++    ("{}。字。", 0.7, 1.2),
++    ("{}。这是一个字。", 0.6, 1.0),
++    ("{}。这是一个字。", 1.1, 0.8),
++]
++
++
++def pinyin_to_number(pinyin):
++    """带调拼音 -> ASCII 数字声调：lǜ -> lv4，shàn -> shan4，de -> de5。"""
++    out = []
++    tone = 5
++    for c in (pinyin or "").strip():
++        if c in TONE_TABLE:
++            base, tone = TONE_TABLE[c]
++            out.append(base)
++        elif c == "ü":
++            out.append("v")
++        else:
++            out.append(c)
++    return "".join(out) + str(tone)
++
++
++def same_reading(a, b):
++    return bool(a) and bool(b) and pinyin_to_number(a) == pinyin_to_number(b)
++
++
++def sha256_file(path):
++    h = hashlib.sha256()
++    with open(path, "rb") as fh:
++        for chunk in iter(lambda: fh.read(1 << 20), b""):
++            h.update(chunk)
++    return h.hexdigest()
++
++
++def load_chars(path):
++    chars = []
++    with open(path, encoding="utf-8") as fh:
++        for line in fh:
++            line = line.strip()
++            if not line or line.startswith("#"):
++                continue
++            for c in line:
++                if "\u4e00" <= c <= "\u9fff" and c not in chars:
++                    chars.append(c)
++    return chars
++
++
++def load_polyphones(path, chars):
++    """返回 [(char, reading, variant, note)]，只保留在目标字表里的字。"""
++    wanted = set(chars)
++    out = []
++    try:
++        fh = open(path, encoding="utf-8")
++    except OSError:
++        return out
++    with fh:
++        for line in fh:
++            line = line.strip()
++            if not line or line.startswith("#"):
++                continue
++            parts = line.split("\t")
++            if len(parts) < 2:
++                continue
++            key, value = parts[0].strip(), parts[1].strip()
++            note = parts[2].strip() if len(parts) > 2 else ""
++            syllables = value.split()
++            if len(key) == 1:
++                if key in wanted:
++                    out.append((key, syllables[0], "surname", note))
++            elif len(syllables) == len(key):
++                for i, c in enumerate(key):
++                    if c in wanted:
++                        out.append((c, syllables[i], "place", note))
++    return out
++
++
++def build_homophones(pinyin_table, common, all_chars):
++    """reading(数字声调) -> 按常用度排序的候选字。"""
++    groups = {}
++    for c, py in pinyin_table.items():
++        groups.setdefault(pinyin_to_number(py), []).append(c)
++    extra_chars = set(EXTRA_HOMOPHONES.values())
++    for reading, c in EXTRA_HOMOPHONES.items():
++        groups.setdefault(pinyin_to_number(reading), []).insert(0, c)
++
++    def rank(c):
++        # 人工挑的借音字优先，避免“解 xiè”被排到“亵”这种生僻字
++        if c in extra_chars:
++            return -1
++        if c in common:
++            return 0
++        if c in all_chars:
++            return 1
++        return 2
++
++    for key in groups:
++        # 去重并按优先级、码点排序
++        groups[key] = sorted(set(groups[key]), key=lambda c: (rank(c), ord(c)))
++    return groups
++
++
++def load_tts(model_dir, threads):
++    import sherpa_onnx
++    cfg = sherpa_onnx.OfflineTtsConfig(
++        model=sherpa_onnx.OfflineTtsModelConfig(
++            vits=sherpa_onnx.OfflineTtsVitsModelConfig(
++                model=str(Path(model_dir) / "model.onnx"),
++                lexicon=str(Path(model_dir) / "lexicon.txt"),
++                tokens=str(Path(model_dir) / "tokens.txt"),
++                dict_dir=str(Path(model_dir) / "dict"),
++                noise_scale=0.2,
++            ),
++            num_threads=threads,
++            provider="cpu",
++        ),
++        max_num_sentences=1,
++    )
++    return sherpa_onnx.OfflineTts(cfg)
++
++
++def first_segment(x, sr, threshold_ratio=0.06, min_len=0.02):
++    """取第一个音节；遇到很短的爆破/送气段就并到下一段。"""
++    hop = max(1, int(sr * 0.01))
++    if len(x) < hop:
++        return None
++    env = np.array([np.sqrt(np.mean(x[i:i + hop] ** 2))
++                    for i in range(0, len(x) - hop, hop)])
++    if not len(env) or env.max() <= 0:
++        return None
++    on = env > env.max() * threshold_ratio
++    start = None
++    segs = []
++    for i, v in enumerate(on):
++        if v and start is None:
++            start = i
++        elif not v and start is not None:
++            if (i - start) * 0.01 >= min_len:
++                segs.append((start, i))
++            start = None
++    if start is not None:
++        segs.append((start, len(env)))
++    if not segs:
++        return None
++    a, b = segs[0]
++    if (b - a) * 0.01 < 0.22 and len(segs) > 1:
++        na, nb = segs[1]
++        gap = (na - b) * 0.01
++        ndur = (nb - na) * 0.01
++        if gap <= 0.3 and 0.22 <= ndur <= 0.75:
++            a, b = na, nb
++    return a * hop, min(len(x), b * hop)
++
++
++def trim_fade_normalize(y, sr):
++    y = y.astype(np.float32)
++    y = y - float(np.mean(y))
++    peak = float(np.max(np.abs(y))) if len(y) else 0.0
++    if peak > 0:
++        y = y * (0.8 / peak)
++    fade = max(1, int(sr * 0.01))
++    if len(y) > 2 * fade:
++        ramp = np.linspace(0.0, 1.0, fade, dtype=np.float32)
++        y[:fade] *= ramp
++        y[-fade:] *= ramp[::-1]
++    return y
++
++
++def encode(wav_path, out_path, codec, sample_rate, bitrate):
++    if codec == "m4a":
++        args = ["ffmpeg", "-y", "-loglevel", "error", "-i", str(wav_path),
++                "-ar", str(sample_rate), "-ac", "1", "-c:a", "aac",
++                "-b:a", bitrate, "-movflags", "+faststart", str(out_path)]
++    else:
++        args = ["ffmpeg", "-y", "-loglevel", "error", "-i", str(wav_path),
++                "-ar", str(sample_rate), "-ac", "1", "-c:a", "libopus",
++                "-b:a", bitrate, str(out_path)]
++    subprocess.run(args, check=True)
++
++
++def probe_duration_ms(path):
++    try:
++        out = subprocess.check_output(
++            ["ffprobe", "-v", "error", "-show_entries", "format=duration",
++             "-of", "default=nw=1:nk=1", str(path)], text=True).strip()
++        return int(float(out) * 1000)
++    except Exception:
++        return 0
++
++
++def choose_synth_char(target, reading, homophones, pypinyin):
++    """优先直接读目标字；读不对就借同音字。"""
++    if pypinyin is None:
++        return target
++    try:
++        default = pypinyin(target)
++    except Exception:
++        default = ""
++    if same_reading(default, reading):
++        return target
++    for cand in homophones.get(pinyin_to_number(reading), []):
++        if cand == target:
++            continue
++        try:
++            if same_reading(pypinyin(cand), reading):
++                return cand
++        except Exception:
++            continue
++    return target
++
++
++def synthesise_item(tts, target, reading, synth, codec, sample_rate, bitrate,
++                    out_dir, resume):
++    """生成一条音频，返回 (asset 相对路径, duration_ms, quality, bytes, sha)。"""
++    stem = f"{ord(target):04X}__{pinyin_to_number(reading)}"
++    ext = ".m4a" if codec == "m4a" else ".ogg"
++    asset = f"chars/{stem}{ext}"
++    out_path = out_dir / asset
++    if resume and out_path.exists() and out_path.stat().st_size > 0:
++        return asset, probe_duration_ms(out_path), "existing", \
++            out_path.stat().st_size, sha256_file(out_path)
++
++    out_path.parent.mkdir(parents=True, exist_ok=True)
++    best = None
++    for template, speed, bonus in CARRIERS:
++        text = template.format(synth)
++        audio = tts.generate(text, sid=0, speed=speed)
++        x = np.array(audio.samples, dtype=np.float32)
++        sr = audio.sample_rate
++        seg = first_segment(x, sr)
++        if not seg:
++            continue
++        s, e = seg
++        y = x[s:e]
++        dur = len(y) / sr
++        peak = float(np.max(np.abs(y))) if len(y) else 0.0
++        rms = float(np.sqrt(np.mean(y * y))) if len(y) else 0.0
++        if not (0.22 <= dur <= 0.72 and s / sr <= 0.5
++                and peak >= 0.008 and rms >= 0.0015):
++            continue
++        score = bonus * 2 - abs(dur - 0.38) * 200 + peak * 800 + rms * 2000
++        if best is None or score > best[0]:
++            best = (score, y, sr, dur, peak, rms, text)
++
++    if best is None:
++        # 没有合格片段：再放宽一次，取最长且非静音的一段，标记 low
++        for template, speed, _bonus in CARRIERS[:4]:
++            text = template.format(synth)
++            audio = tts.generate(text, sid=0, speed=speed)
++            x = np.array(audio.samples, dtype=np.float32)
++            sr = audio.sample_rate
++            seg = first_segment(x, sr)
++            if not seg:
++                continue
++            s, e = seg
++            y = x[s:e]
++            dur = len(y) / sr
++            peak = float(np.max(np.abs(y))) if len(y) else 0.0
++            if peak < 0.003:
++                continue
++            if best is None or dur > best[3]:
++                best = (0.0, y, sr, dur, peak, 0.0, text)
++    if best is None:
++        raise RuntimeError(f"{target} {reading} 没有生成出可用音频")
++
++    _score, y, sr, dur, _peak, _rms, _text = best
++    y = trim_fade_normalize(y, sr)
++    quality = "ok" if 0.22 <= dur <= 0.72 else "low"
++    tmp = Path(tempfile.mkstemp(suffix=".wav")[1])
++    try:
++        import soundfile as sf
++        sf.write(tmp, y, sr)
++        encode(tmp, out_path, codec, sample_rate, bitrate)
++    finally:
++        try:
++            tmp.unlink()
++        except OSError:
++            pass
++    return asset, probe_duration_ms(out_path), quality, \
++        out_path.stat().st_size, sha256_file(out_path)
++
++
++def main():
++    ap = argparse.ArgumentParser()
++    ap.add_argument("--model-dir", default="/tmp/vits-melo-tts-zh_en")
++    ap.add_argument("--model-archive", default="/tmp/vits-melo-tts-zh_en.tar.bz2")
++    ap.add_argument("--out", default=str(ROOT / "app/src/main/assets/audio"))
++    ap.add_argument("--chars", default=str(ROOT / "tools/data/cn3500.txt"))
++    ap.add_argument("--pinyin", default=str(ROOT / "app/src/main/assets/library/pinyin.txt"))
++    ap.add_argument("--overrides", default=str(ROOT / "tools/pinyin_overrides.tsv"))
++    ap.add_argument("--polyphones", default=str(ROOT / "app/src/main/assets/library/polyphones.tsv"))
++    ap.add_argument("--only", default="", help="只生成这些字，例如 一二人")
++    ap.add_argument("--limit", type=int, default=0)
++    ap.add_argument("--codec", choices=["m4a", "ogg"], default="m4a")
++    ap.add_argument("--bitrate", default="32k")
++    ap.add_argument("--sample-rate", type=int, default=24000)
++    ap.add_argument("--threads", type=int, default=4)
++    ap.add_argument("--resume", action="store_true")
++    ap.add_argument("--dry-run", action="store_true")
++    args = ap.parse_args()
++
++    chars = load_chars(args.chars)
++    if args.only:
++        chars = [c for c in args.only if "\u4e00" <= c <= "\u9fff"]
++    if args.limit:
++        chars = chars[:args.limit]
++    if not chars:
++        raise SystemExit("没有要生成的字")
++
++    pinyin_table = pinyin_data.load_pinyin(args.pinyin)
++    overrides = pinyin_data.load_overrides(args.overrides)
++    common = set()
++    lib_path = ROOT / "app/src/main/assets/library/words.json"
++    try:
++        lib = json.loads(lib_path.read_text(encoding="utf-8"))
++        common = {w["c"] for w in lib["words"]}
++    except Exception:
++        pass
++    all_chars = set(pinyin_table) | set(chars)
++    homophones = build_homophones(pinyin_table, common, all_chars)
++
++    try:
++        from pypinyin import lazy_pinyin, Style
++        def py(ch):
++            return lazy_pinyin(ch, style=Style.TONE)[0]
++    except Exception:
++        py = None
++
++    items = []
++    missing = []
++    for ch in chars:
++        override = overrides.get(ch)
++        reading = override[0] if override else pinyin_table.get(ch, "")
++        if not reading:
++            missing.append(ch)
++            continue
++        items.append((ch, reading, "default", choose_synth_char(ch, reading, homophones, py)))
++
++    for ch, reading, variant, note in load_polyphones(args.polyphones, chars):
++        default = overrides.get(ch)
++        default_reading = default[0] if default else pinyin_table.get(ch, "")
++        if same_reading(default_reading, reading):
++            continue
++        items.append((ch, reading, variant, choose_synth_char(ch, reading, homophones, py)))
++
++    # 去重（同一个字同一个读音只留一条，默认读音优先）
++    dedup = {}
++    for item in items:
++        key = (item[0], pinyin_to_number(item[1]))
++        if key not in dedup or item[2] == "default":
++            dedup[key] = item
++    items = list(dedup.values())
++
++    print(f"目标 {len(chars)} 字，生成 {len(items)} 条（含多音字变体），"
++          f"缺拼音 {len(missing)} 字")
++    if missing:
++        print("缺拼音：" + "".join(missing), file=sys.stderr)
++    if args.dry_run:
++        for ch, reading, variant, synth in items[:20]:
++            print(ch, reading, variant, "借音=" + synth)
++        return 0
++
++    tts = load_tts(args.model_dir, args.threads)
++    out_dir = Path(args.out)
++    rows = []
++    try:
++        for i, (ch, reading, variant, synth) in enumerate(items, 1):
++            asset, dur, quality, size, digest = synthesise_item(
++                tts, ch, reading, synth, args.codec, args.sample_rate,
++                args.bitrate, out_dir, args.resume)
++            rows.append({
++                "text": ch, "pinyin": reading, "variant": variant,
++                "synth_text": synth, "asset": asset, "duration_ms": dur,
++                "bytes": size, "sha256": digest, "quality": quality,
++            })
++            if i % 25 == 0 or i == len(items):
++                print(f"{i}/{len(items)} {ch} {reading} {quality}", flush=True)
++    except KeyboardInterrupt:
++        print("已中断；加 --resume 可以接着跑", file=sys.stderr)
++
++    # 写索引
++    out_dir.mkdir(parents=True, exist_ok=True)
++    with open(out_dir / "index.tsv", "w", encoding="utf-8") as fh:
++        fh.write("text\tpinyin\tvariant\tsynth_text\tasset\tduration_ms\tbytes\tsha256\tquality\n")
++        for r in rows:
++            fh.write("\t".join(str(r[k]) for k in
++                               ["text", "pinyin", "variant", "synth_text", "asset",
++                                "duration_ms", "bytes", "sha256", "quality"]) + "\n")
++
++    low = [r for r in rows if r["quality"] == "low"]
++    with open(out_dir / "low_quality.tsv", "w", encoding="utf-8") as fh:
++        fh.write("text\tpinyin\tasset\tduration_ms\tbytes\n")
++        for r in low:
++            fh.write("\t".join(str(r[k]) for k in
++                               ["text", "pinyin", "asset", "duration_ms", "bytes"]) + "\n")
++
++    def file_sha(path):
++        try:
++            return sha256_file(path)
++        except OSError:
++            return None
++
++    model_dir = Path(args.model_dir)
++    meta = {
++        "version": 1,
++        "generated_at": datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),
++        "kind": "chars",
++        "model": {
++            "name": "MeloTTS Chinese+English (ONNX)",
++            "package": "vits-melo-tts-zh_en",
++            "source": "https://github.com/k2-fsa/sherpa-onnx/releases/download/tts-models/vits-melo-tts-zh_en.tar.bz2",
++            "license": "MIT (MyShell.ai)",
++            "tar_sha256": file_sha(args.model_archive),
++            "onnx_sha256": file_sha(model_dir / "model.onnx"),
++            "lexicon_sha256": file_sha(model_dir / "lexicon.txt"),
++            "tokens_sha256": file_sha(model_dir / "tokens.txt"),
++            "runtime": _runtime_version(),
++            "noise_scale": 0.2,
++            "length_scale": 1.0,
++            "carriers": [{"template": t, "speed": s} for t, s, _b in CARRIERS],
++        },
++        "format": {
++            "container": args.codec,
++            "codec": "aac-lc" if args.codec == "m4a" else "opus",
++            "sample_rate": args.sample_rate,
++            "channels": 1,
++            "bitrate": args.bitrate,
++        },
++        "script_sha256": file_sha(Path(__file__)),
++        "items": rows,
++    }
++    manifest = out_dir / "manifest.json"
++    manifest.write_text(json.dumps(meta, ensure_ascii=False, indent=1) + "\n",
++                        encoding="utf-8")
++    (out_dir / "manifest.sha256").write_text(
++        sha256_file(manifest) + "\n", encoding="utf-8")
++
++    total = sum(r["bytes"] for r in rows)
++    count = max(1, len(rows))
++    print()
++    print(f"完成 {len(rows)} 条，总体积 {total / 1024 / 1024:.2f} MB，"
++          f"平均 {total / count:.0f} B/条")
++    print(f"3500 字估算：约 {total / count * 3500 / 1024 / 1024:.1f} MB"
++          f"（音频不压缩进 APK，增量约等于该值）")
++    print(f"低质量待复核 {len(low)} 条，见 {out_dir / 'low_quality.tsv'}")
++    print(f"索引 {out_dir / 'index.tsv'}")
++    print(f"清单 {manifest}（SHA-256 见 manifest.sha256）")
++    return 0
++
++
++def _runtime_version():
++    try:
++        import sherpa_onnx
++        return "sherpa-onnx " + sherpa_onnx.__version__
++    except Exception:
++        return "sherpa-onnx unknown"
++
++
++if __name__ == "__main__":
++    sys.exit(main())
+diff --git a/tools/patch_melotts.py b/tools/patch_melotts.py
+new file mode 100755
+index 0000000..a41eff2
+--- /dev/null
++++ b/tools/patch_melotts.py
+@@ -0,0 +1,134 @@
++#!/usr/bin/env python3
++"""给 MeloTTS 打一个“只加载中文”的小补丁，便于在构建机离线生成单字音频。
++
++MeloTTS 上游的 melo/text/cleaner.py 会在 import 时把中、日、英、法、韩、西
++六个语言模块全部加载，其中日语需要 MeCab，英语/法语/西语还会在 import 时
++下载 BERT 词表。中文单字合成完全用不到这些依赖，所以这里改成按需 import。
++
++用法:
++    python3 tools/patch_melotts.py /path/to/MeloTTS
++
++脚本是幂等的：检测到 easy-word 标记就跳过。
++"""
++
++import sys
++from pathlib import Path
++
++CLEANER_IMPORTS = """from . import chinese, japanese, english, chinese_mix, korean, french, spanish
++from . import cleaned_text_to_sequence
++import copy
++
++language_module_map = {"ZH": chinese, "JP": japanese, "EN": english, 'ZH_MIX_EN': chinese_mix, 'KR': korean,
++                    'FR': french, 'SP': spanish, 'ES': spanish}"""
++
++CLEANER_LAZY = """from . import cleaned_text_to_sequence
++import copy
++
++# easy-word lazy patch: 只加载当前语言，中文推理不再被日/英/法/西依赖拖住
++_LOADED_LANGUAGE_MODULES = {}
++
++
++def _language_module(language):
++    module = _LOADED_LANGUAGE_MODULES.get(language)
++    if module is not None:
++        return module
++    if language == "ZH":
++        from . import chinese as module
++    elif language == "JP":
++        from . import japanese as module
++    elif language == "EN":
++        from . import english as module
++    elif language == "ZH_MIX_EN":
++        from . import chinese_mix as module
++    elif language == "KR":
++        from . import korean as module
++    elif language == "FR":
++        from . import french as module
++    elif language in ("SP", "ES"):
++        from . import spanish as module
++    else:
++        raise ValueError("unsupported language: " + language)
++    _LOADED_LANGUAGE_MODULES[language] = module
++    return module"""
++
++BERT_OLD = """def get_bert(norm_text, word2ph, language, device):
++    from .chinese_bert import get_bert_feature as zh_bert
++    from .english_bert import get_bert_feature as en_bert
++    from .japanese_bert import get_bert_feature as jp_bert
++    from .chinese_mix import get_bert_feature as zh_mix_en_bert
++    from .spanish_bert import get_bert_feature as sp_bert
++    from .french_bert import get_bert_feature as fr_bert
++    from .korean import get_bert_feature as kr_bert
++
++    lang_bert_func_map = {"ZH": zh_bert, "EN": en_bert, "JP": jp_bert, 'ZH_MIX_EN': zh_mix_en_bert, 
++                          'FR': fr_bert, 'SP': sp_bert, 'ES': sp_bert, "KR": kr_bert}
++    bert = lang_bert_func_map[language](norm_text, word2ph, device)
++    return bert"""
++
++BERT_LAZY = """def get_bert(norm_text, word2ph, language, device):
++    # easy-word lazy patch: 只加载当前语言的 BERT 模块
++    if language == "ZH":
++        from .chinese_bert import get_bert_feature
++    elif language == "EN":
++        from .english_bert import get_bert_feature
++    elif language == "JP":
++        from .japanese_bert import get_bert_feature
++    elif language == "ZH_MIX_EN":
++        from .chinese_mix import get_bert_feature
++    elif language in ("SP", "ES"):
++        from .spanish_bert import get_bert_feature
++    elif language == "FR":
++        from .french_bert import get_bert_feature
++    elif language == "KR":
++        from .korean import get_bert_feature
++    else:
++        raise ValueError("unsupported language: " + language)
++    return get_bert_feature(norm_text, word2ph, device)"""
++
++
++def patch_cleaner(path):
++    text = path.read_text(encoding="utf-8")
++    if "easy-word lazy patch" in text:
++        print("已打过补丁，跳过", path)
++        return
++    if CLEANER_IMPORTS not in text:
++        raise SystemExit(f"{path} 的 import 段与预期不一致，请先确认 MeloTTS 版本")
++    text = text.replace(CLEANER_IMPORTS, CLEANER_LAZY)
++    text = text.replace("language_module_map[language]", "_language_module(language)")
++    path.write_text(text, encoding="utf-8")
++    print("已修改", path)
++
++
++def patch_bert(path):
++    text = path.read_text(encoding="utf-8")
++    if "easy-word lazy patch" in text:
++        print("已打过补丁，跳过", path)
++        return
++    if BERT_OLD not in text:
++        raise SystemExit(f"{path} 的 get_bert 与预期不一致，请先确认 MeloTTS 版本")
++    path.write_text(text.replace(BERT_OLD, BERT_LAZY), encoding="utf-8")
++    print("已修改", path)
++
++
++def patch_chinese(path):
++    text = path.read_text(encoding="utf-8")
++    old = "    from text import chinese_bert"
++    new = "    from . import chinese_bert  # easy-word lazy patch"
++    if old in text:
++        path.write_text(text.replace(old, new), encoding="utf-8")
++        print("已修改", path)
++
++
++def main():
++    if len(sys.argv) != 2:
++        raise SystemExit("用法: python3 tools/patch_melotts.py /path/to/MeloTTS")
++    root = Path(sys.argv[1])
++    if not (root / "melo/text/cleaner.py").is_file():
++        raise SystemExit(f"{root} 不像 MeloTTS 仓库")
++    patch_cleaner(root / "melo/text/cleaner.py")
++    patch_bert(root / "melo/text/__init__.py")
++    patch_chinese(root / "melo/text/chinese.py")
++
++
++if __name__ == "__main__":
++    main()
+diff --git a/tools/setup_melotts_onnx.sh b/tools/setup_melotts_onnx.sh
+new file mode 100755
+index 0000000..a9af160
+--- /dev/null
++++ b/tools/setup_melotts_onnx.sh
+@@ -0,0 +1,51 @@
++#!/usr/bin/env bash
++# 准备 MeloTTS ONNX 生成环境（一次性）。
++# 依赖：Python 3.10、ffmpeg、curl；有 uv 时用 uv，没有就用 python3.10 -m venv。
++set -euo pipefail
++
++VENV=${VENV:-/tmp/melo-tts-venv}
++MODEL_DIR=${MODEL_DIR:-/tmp/vits-melo-tts-zh_en}
++MODEL_TAR=${MODEL_TAR:-/tmp/vits-melo-tts-zh_en.tar.bz2}
++MODEL_URL="https://github.com/k2-fsa/sherpa-onnx/releases/download/tts-models/vits-melo-tts-zh_en.tar.bz2"
++MODEL_SHA256="e58351ed7149f290a54534538badd4077cdbe6fddc964b24d0bee870415d1514"
++
++command -v ffmpeg >/dev/null || { echo "缺少 ffmpeg，请先安装" >&2; exit 1; }
++
++if command -v uv >/dev/null 2>&1; then
++  uv venv --python 3.10 "$VENV"
++  uv pip install --python "$VENV/bin/python" \
++    sherpa-onnx==2.0.3 numpy==1.26.4 soundfile==0.14.0 pypinyin==0.50.0
++else
++  python3.10 -m venv "$VENV"
++  "$VENV/bin/pip" install -U pip
++  "$VENV/bin/pip" install \
++    sherpa-onnx==2.0.3 numpy==1.26.4 soundfile==0.14.0 pypinyin==0.50.0
++fi
++
++if [ ! -d "$MODEL_DIR" ]; then
++  echo "下载 MeloTTS 中文 ONNX 模型（约 160 MB）..."
++  curl -L --retry 2 -o "$MODEL_TAR" "$MODEL_URL"
++  python3 - "$MODEL_TAR" "$MODEL_DIR" <<'PY'
++import sys, tarfile
++archive, target = sys.argv[1], sys.argv[2]
++with tarfile.open(archive, "r:bz2") as tar:
++    tar.extractall(target.rsplit("/", 1)[0] or ".")
++print("已解压到", target)
++PY
++fi
++
++ACTUAL=$(sha256sum "$MODEL_TAR" | awk '{print $1}')
++if [ "$ACTUAL" != "$MODEL_SHA256" ]; then
++  echo "模型校验和不一致：$ACTUAL（期望 $MODEL_SHA256）" >&2
++  exit 1
++fi
++
++echo
++echo "环境就绪："
++echo "  VENV=$VENV"
++echo "  MODEL_DIR=$MODEL_DIR"
++echo
++echo "生成样音："
++echo "  $VENV/bin/python tools/generate_char_audio.py --only \"一二人好大女绿去单善\" --out /tmp/audio-sample"
++echo "生成 3500 字："
++echo "  $VENV/bin/python tools/generate_char_audio.py --resume"

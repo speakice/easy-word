@@ -4,8 +4,10 @@ import android.content.Context;
 
 import com.easyword.learn.adapter.WordPagerAdapter;
 import com.easyword.learn.data.Word;
-import com.easyword.learn.utils.TTSManager;
 import com.easyword.learn.utils.VibrateUtil;
+import com.easyword.learn.utils.speech.SpeechCallback;
+import com.easyword.learn.utils.speech.SpeechRequest;
+import com.easyword.learn.utils.speech.SpeechRouter;
 import com.easyword.learn.viewmodel.WordViewModel;
 
 /**
@@ -15,18 +17,19 @@ import com.easyword.learn.viewmodel.WordViewModel;
 public class CardActions implements WordPagerAdapter.CardListener {
 
     private final WordViewModel viewModel;
-    private final TTSManager tts;
     private final Context context;
 
-    public CardActions(WordViewModel viewModel, TTSManager tts, Context context) {
+    public CardActions(WordViewModel viewModel, Context context) {
         this.viewModel = viewModel;
-        this.tts = tts;
         this.context = context;
     }
 
     @Override
     public void onWordTap(Word word) {
-        tts.speak(word.getWord());
+        // 单字优先播预置音频；没有就自动回退系统 TTS
+        SpeechRouter.get(context).speak(
+                SpeechRequest.charOf(word.getWord(), word.getPinyin()),
+                SpeechCallback.NONE);
     }
 
     @Override
@@ -53,7 +56,8 @@ public class CardActions implements WordPagerAdapter.CardListener {
         if (text == null || text.trim().isEmpty()) {
             return;
         }
-        // 引擎没就绪 / 缺语音包时的提示由 TTSManager 统一处理
-        tts.speak(text);
+        // 词组 / 整句没有预置音频时，整段交给系统 TTS，不逐字拆读
+        SpeechRouter.get(context).speak(
+                SpeechRequest.sentenceOf(text), SpeechCallback.NONE);
     }
 }

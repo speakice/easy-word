@@ -30,6 +30,7 @@ import com.easyword.learn.utils.EmphasisText;
 import com.easyword.learn.utils.KaraokeHighlighter;
 import com.easyword.learn.utils.PinyinHelper;
 import com.easyword.learn.utils.TTSManager;
+import com.easyword.learn.utils.speech.SpeechRouter;
 import com.easyword.learn.view.DrawingView;
 import com.easyword.learn.view.StrokeAnimationView;
 
@@ -71,6 +72,8 @@ public class WordPagerAdapter extends ListAdapter<Word, RecyclerView.ViewHolder>
 
     private final CardListener cardListener;
     private final TTSManager ttsManager;
+    /** 单字点击可能走预置音频；翻页时要把这条链路一起停掉。 */
+    private SpeechRouter speechRouter;
 
     /** 朗读时的跟读高亮色：跟描红笔迹同一个红（= {@code R.color.stroke_red}）。 */
     private static final int READ_HIGHLIGHT = 0xFFFF3B30;
@@ -153,6 +156,7 @@ public class WordPagerAdapter extends ListAdapter<Word, RecyclerView.ViewHolder>
         if (binding == null || word == null) {
             return;
         }
+        speechRouter = SpeechRouter.get(binding.getRoot().getContext());
         if (!ttsManager.isReady()) {
             // 引擎不可用（没装语音包 / 没引擎）时说清楚原因，别让长辈对着没声的手机干等
             ttsManager.warnIfUnavailable();
@@ -171,6 +175,9 @@ public class WordPagerAdapter extends ListAdapter<Word, RecyclerView.ViewHolder>
     public void stopReading() {
         readingToken++;
         ttsManager.stop();
+        if (speechRouter != null) {
+            speechRouter.stop();
+        }
         resetHighlights(readingBinding);
         readingBinding = null;
         readingWord = null;

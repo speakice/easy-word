@@ -1,0 +1,547 @@
+{
+ "version": 1,
+ "generated_at": "2026-12-17T15:50:30Z",
+ "kind": "chars",
+ "model": {
+  "name": "MeloTTS Chinese+English (ONNX)",
+  "package": "vits-melo-tts-zh_en",
+  "source": "https://github.com/k2-fsa/sherpa-onnx/releases/download/tts-models/vits-melo-tts-zh_en.tar.bz2",
+  "license": "MIT (MyShell.ai)",
+  "tar_sha256": "e58351ed7149f290a54534538badd4077cdbe6fddc964b24d0bee870415d1514",
+  "onnx_sha256": "bf30582eb1b012250a35b1a4a80e7dfbcf8485e7bb9de0d95efbbeef0e4ad86d",
+  "lexicon_sha256": "7236884b02435ac5d10cf69b4be40a61b45aa676b5300f0e412f185748fee528",
+  "tokens_sha256": "d18664a7e12bd7ea1022ddaf951e534e136815016c5a809d6b64156bffb4369d",
+  "runtime": "sherpa-onnx 2.0.3",
+  "noise_scale": 0.2,
+  "length_scale": 1.0,
+  "carriers": [
+   {
+    "template": "{}。这是一个字。",
+    "speed": 0.9
+   },
+   {
+    "template": "{}。这是一个字。",
+    "speed": 0.7
+   },
+   {
+    "template": "{}！这是一个字。",
+    "speed": 0.9
+   },
+   {
+    "template": "{}。这是字。",
+    "speed": 0.9
+   },
+   {
+    "template": "{}。这是字。",
+    "speed": 0.7
+   },
+   {
+    "template": "{}。这个字。",
+    "speed": 0.9
+   },
+   {
+    "template": "{}，这是一个字。",
+    "speed": 0.9
+   },
+   {
+    "template": "{}。读这个字。",
+    "speed": 0.9
+   },
+   {
+    "template": "{}。字。",
+    "speed": 0.7
+   },
+   {
+    "template": "{}。这是一个字。",
+    "speed": 0.6
+   },
+   {
+    "template": "{}。这是一个字。",
+    "speed": 1.1
+   }
+  ]
+ },
+ "format": {
+  "container": "m4a",
+  "codec": "aac-lc",
+  "sample_rate": 24000,
+  "channels": 1,
+  "bitrate": "32k"
+ },
+ "script_sha256": "a192112599e56f3d7a7f8165bab553fd419535d2169333e2e2bb5d8040559ba1",
+ "items": [
+  {
+   "text": "一",
+   "pinyin": "yī",
+   "variant": "default",
+   "synth_text": "一",
+   "asset": "chars/4E00__yi1.m4a",
+   "duration_ms": 470,
+   "bytes": 3089,
+   "sha256": "33aa4f44525c6a7d542a00208cff1e26dba3aa48e40ccf26068cf1d89ee0f6a2",
+   "quality": "ok"
+  },
+  {
+   "text": "二",
+   "pinyin": "èr",
+   "variant": "default",
+   "synth_text": "二",
+   "asset": "chars/4E8C__er4.m4a",
+   "duration_ms": 460,
+   "bytes": 3053,
+   "sha256": "446ff84cdf04628fd94930a9f56a87bb523a6026d59ed7b909a9e3925b735ed7",
+   "quality": "ok"
+  },
+  {
+   "text": "人",
+   "pinyin": "rén",
+   "variant": "default",
+   "synth_text": "人",
+   "asset": "chars/4EBA__ren2.m4a",
+   "duration_ms": 390,
+   "bytes": 2891,
+   "sha256": "adc80fbe4d2f88d29aca928b2ecb665ee57f77d32afc8b44ce2810dacd18ea8a",
+   "quality": "ok"
+  },
+  {
+   "text": "好",
+   "pinyin": "hǎo",
+   "variant": "default",
+   "synth_text": "好",
+   "asset": "chars/597D__hao3.m4a",
+   "duration_ms": 380,
+   "bytes": 2688,
+   "sha256": "edea7a22e572d380462d3b44243ab6d19b2cc08376b5770ec2802ebd16e14764",
+   "quality": "ok"
+  },
+  {
+   "text": "大",
+   "pinyin": "dà",
+   "variant": "default",
+   "synth_text": "大",
+   "asset": "chars/5927__da4.m4a",
+   "duration_ms": 370,
+   "bytes": 2706,
+   "sha256": "f0ebe52b92c1b3658fdb4b442685524449e6e148415848b1917a27c1ded45ec5",
+   "quality": "ok"
+  },
+  {
+   "text": "女",
+   "pinyin": "nǚ",
+   "variant": "default",
+   "synth_text": "女",
+   "asset": "chars/5973__nv3.m4a",
+   "duration_ms": 360,
+   "bytes": 2683,
+   "sha256": "9acf641e5d3849b50c2527dd400b158d5a3efd58687ef430c0bbe8232fc8f3f6",
+   "quality": "ok"
+  },
+  {
+   "text": "绿",
+   "pinyin": "lǜ",
+   "variant": "default",
+   "synth_text": "绿",
+   "asset": "chars/7EFF__lv4.m4a",
+   "duration_ms": 390,
+   "bytes": 2915,
+   "sha256": "ceb176788e6978d7cd076154839f0d970e4f600a9f75ec64e98aa038bc2158bb",
+   "quality": "ok"
+  },
+  {
+   "text": "去",
+   "pinyin": "qù",
+   "variant": "default",
+   "synth_text": "去",
+   "asset": "chars/53BB__qu4.m4a",
+   "duration_ms": 300,
+   "bytes": 2376,
+   "sha256": "97e49c69d53da6ef70462426d8095c64429b55c3cfb210af38ff5595c7674638",
+   "quality": "ok"
+  },
+  {
+   "text": "妈",
+   "pinyin": "mā",
+   "variant": "default",
+   "synth_text": "妈",
+   "asset": "chars/5988__ma1.m4a",
+   "duration_ms": 480,
+   "bytes": 3254,
+   "sha256": "2ed09216a320cbbfb64728e665141bde3bbb25eed65818421efcf71b3d1287c5",
+   "quality": "ok"
+  },
+  {
+   "text": "麻",
+   "pinyin": "má",
+   "variant": "default",
+   "synth_text": "麻",
+   "asset": "chars/9EBB__ma2.m4a",
+   "duration_ms": 470,
+   "bytes": 3085,
+   "sha256": "8c7f4b24f69a4b22c99f585c92f322f75636007ec46ea79ebd7e7166de56f882",
+   "quality": "ok"
+  },
+  {
+   "text": "马",
+   "pinyin": "mǎ",
+   "variant": "default",
+   "synth_text": "马",
+   "asset": "chars/9A6C__ma3.m4a",
+   "duration_ms": 300,
+   "bytes": 2322,
+   "sha256": "3e98d8e293c7cdcbc96bd7df8a2d5f7d31ad1fd30050c74c6dd826c0ad048640",
+   "quality": "ok"
+  },
+  {
+   "text": "骂",
+   "pinyin": "mà",
+   "variant": "default",
+   "synth_text": "骂",
+   "asset": "chars/9A82__ma4.m4a",
+   "duration_ms": 460,
+   "bytes": 3020,
+   "sha256": "d7f06aff2c8100109649bc8aaafb06b3beb5179eef69709212eab4e2bedc795c",
+   "quality": "ok"
+  },
+  {
+   "text": "知",
+   "pinyin": "zhī",
+   "variant": "default",
+   "synth_text": "知",
+   "asset": "chars/77E5__zhi1.m4a",
+   "duration_ms": 360,
+   "bytes": 2693,
+   "sha256": "88ebea2bb4ebcaabf4ec2303fba82d4f10efc5079cf96afc91038a282e5d8faa",
+   "quality": "ok"
+  },
+  {
+   "text": "吃",
+   "pinyin": "chī",
+   "variant": "default",
+   "synth_text": "吃",
+   "asset": "chars/5403__chi1.m4a",
+   "duration_ms": 380,
+   "bytes": 2683,
+   "sha256": "2011ef7fe5f658b17fa37b4da6421bf471deb4eb32a7dde12e5dc546197981d3",
+   "quality": "ok"
+  },
+  {
+   "text": "是",
+   "pinyin": "shì",
+   "variant": "default",
+   "synth_text": "是",
+   "asset": "chars/662F__shi4.m4a",
+   "duration_ms": 240,
+   "bytes": 2170,
+   "sha256": "850e2e4d372a8bbaf8bf8ed8f2f9cab8c80833efdfad3def56ee908a9259aadc",
+   "quality": "ok"
+  },
+  {
+   "text": "儿",
+   "pinyin": "ér",
+   "variant": "default",
+   "synth_text": "儿",
+   "asset": "chars/513F__er2.m4a",
+   "duration_ms": 460,
+   "bytes": 3015,
+   "sha256": "efa3762d4ad4cdbb0b45c4770ca2f1538cc4081361f7c61b0caf506e7e6cb801",
+   "quality": "ok"
+  },
+  {
+   "text": "安",
+   "pinyin": "ān",
+   "variant": "default",
+   "synth_text": "安",
+   "asset": "chars/5B89__an1.m4a",
+   "duration_ms": 380,
+   "bytes": 2677,
+   "sha256": "a4494604ef939e75bd406ca3f7491c8db776da30c8738137715255e4316e313c",
+   "quality": "ok"
+  },
+  {
+   "text": "我",
+   "pinyin": "wǒ",
+   "variant": "default",
+   "synth_text": "我",
+   "asset": "chars/6211__wo3.m4a",
+   "duration_ms": 290,
+   "bytes": 2370,
+   "sha256": "2226ee00aad6bdf9d6b9d5f230099a9334413a9ee06a3c873cad0cc37904a506",
+   "quality": "ok"
+  },
+  {
+   "text": "会",
+   "pinyin": "huì",
+   "variant": "default",
+   "synth_text": "会",
+   "asset": "chars/4F1A__hui4.m4a",
+   "duration_ms": 380,
+   "bytes": 2676,
+   "sha256": "07023316c5f2c8eccdab3da94d7f7cb719bf45f8771519f999bfb2a0fb78a6e4",
+   "quality": "ok"
+  },
+  {
+   "text": "学",
+   "pinyin": "xué",
+   "variant": "default",
+   "synth_text": "学",
+   "asset": "chars/5B66__xue2.m4a",
+   "duration_ms": 380,
+   "bytes": 2703,
+   "sha256": "f4182754ef497b895eba9e0b5190bc817cfdaaf791756c362f81e621a96635bc",
+   "quality": "ok"
+  },
+  {
+   "text": "写",
+   "pinyin": "xiě",
+   "variant": "default",
+   "synth_text": "写",
+   "asset": "chars/5199__xie3.m4a",
+   "duration_ms": 480,
+   "bytes": 3246,
+   "sha256": "7e6fbbb6709dee77db0e2a7b15e07a409e59bbbbaa07324556cb57320d7ea1b5",
+   "quality": "ok"
+  },
+  {
+   "text": "家",
+   "pinyin": "jiā",
+   "variant": "default",
+   "synth_text": "家",
+   "asset": "chars/5BB6__jia1.m4a",
+   "duration_ms": 300,
+   "bytes": 2433,
+   "sha256": "c85e54eabaf93f82fcfb2c664ebe5c3b68736e4d566b379552939b4b45d54eee",
+   "quality": "ok"
+  },
+  {
+   "text": "你",
+   "pinyin": "nǐ",
+   "variant": "default",
+   "synth_text": "你",
+   "asset": "chars/4F60__ni3.m4a",
+   "duration_ms": 370,
+   "bytes": 2668,
+   "sha256": "77e032421c9fe22b35ddaabf33125d5075fb84573fca7d31491b8535dcfb8d46",
+   "quality": "ok"
+  },
+  {
+   "text": "薄",
+   "pinyin": "bó",
+   "variant": "default",
+   "synth_text": "博",
+   "asset": "chars/8584__bo2.m4a",
+   "duration_ms": 480,
+   "bytes": 3272,
+   "sha256": "f3b92d210c2fa71a4e3c4b28cb8057dc9498c98174498be7a8ec54cbdf41e849",
+   "quality": "ok"
+  },
+  {
+   "text": "呢",
+   "pinyin": "ní",
+   "variant": "default",
+   "synth_text": "尼",
+   "asset": "chars/5462__ni2.m4a",
+   "duration_ms": 380,
+   "bytes": 2675,
+   "sha256": "0f7d95e19b68f16f83d4f65d062d6f028d7056d25eca246fc83d0f6fb81accbd",
+   "quality": "ok"
+  },
+  {
+   "text": "罗",
+   "pinyin": "luó",
+   "variant": "default",
+   "synth_text": "罗",
+   "asset": "chars/7F57__luo2.m4a",
+   "duration_ms": 360,
+   "bytes": 2683,
+   "sha256": "3e68ae8cd416521e56e71a4d76fe5941247beb1f3f57206d4d6fb05aa783e07e",
+   "quality": "ok"
+  },
+  {
+   "text": "只",
+   "pinyin": "zhǐ",
+   "variant": "default",
+   "synth_text": "只",
+   "asset": "chars/53EA__zhi3.m4a",
+   "duration_ms": 460,
+   "bytes": 3027,
+   "sha256": "e6f73ea6c091d0da8a12a4bef6d43621a5d9945e8a1eb687d700cd4eb86bdc32",
+   "quality": "ok"
+  },
+  {
+   "text": "地",
+   "pinyin": "dì",
+   "variant": "default",
+   "synth_text": "地",
+   "asset": "chars/5730__di4.m4a",
+   "duration_ms": 260,
+   "bytes": 2252,
+   "sha256": "a34415a0974e1df7c9491222e3ec027f3b582ebfd44cfda788eebd0150c31063",
+   "quality": "ok"
+  },
+  {
+   "text": "佛",
+   "pinyin": "fó",
+   "variant": "default",
+   "synth_text": "佛",
+   "asset": "chars/4F5B__fo2.m4a",
+   "duration_ms": 470,
+   "bytes": 3081,
+   "sha256": "bc07505620717394a1d7b52093383e2bc43d7667797b0e1a14c2511ee6b4e618",
+   "quality": "ok"
+  },
+  {
+   "text": "单",
+   "pinyin": "dān",
+   "variant": "default",
+   "synth_text": "单",
+   "asset": "chars/5355__dan1.m4a",
+   "duration_ms": 290,
+   "bytes": 2392,
+   "sha256": "9fb92c1d336d81557793f6b7e7b70ef048319b6157075ac7ceadfa17d3945ff6",
+   "quality": "ok"
+  },
+  {
+   "text": "解",
+   "pinyin": "jiě",
+   "variant": "default",
+   "synth_text": "解",
+   "asset": "chars/89E3__jie3.m4a",
+   "duration_ms": 300,
+   "bytes": 2393,
+   "sha256": "436971c6e0cbf02d8b6ff2932ed347e0b11b7e5df87d18f1bd2dfb26865ebd4e",
+   "quality": "ok"
+  },
+  {
+   "text": "查",
+   "pinyin": "chá",
+   "variant": "default",
+   "synth_text": "查",
+   "asset": "chars/67E5__cha2.m4a",
+   "duration_ms": 480,
+   "bytes": 3228,
+   "sha256": "c2b544460affd1f6fd6e9db798f1011d2c932c91a073118648f0598ab6a564e9",
+   "quality": "ok"
+  },
+  {
+   "text": "曾",
+   "pinyin": "céng",
+   "variant": "default",
+   "synth_text": "曾",
+   "asset": "chars/66FE__ceng2.m4a",
+   "duration_ms": 370,
+   "bytes": 2664,
+   "sha256": "2eec8248a0821e5248b3bb2e98eb160a16a9def96d209c2dd915c6fde56ec9fe",
+   "quality": "ok"
+  },
+  {
+   "text": "乐",
+   "pinyin": "lè",
+   "variant": "default",
+   "synth_text": "乐",
+   "asset": "chars/4E50__le4.m4a",
+   "duration_ms": 490,
+   "bytes": 3206,
+   "sha256": "90aa2c07dd4babf1786bc11b5af7abb3db4ef0c8d0d254a659659dc2e2a5a82e",
+   "quality": "ok"
+  },
+  {
+   "text": "长",
+   "pinyin": "zhǎng",
+   "variant": "default",
+   "synth_text": "长",
+   "asset": "chars/957F__zhang3.m4a",
+   "duration_ms": 480,
+   "bytes": 3249,
+   "sha256": "6b5ed84bb08b6e407d34d1ab2e4a5ebc468d391491c85a7295ba82fc0f5d9daf",
+   "quality": "ok"
+  },
+  {
+   "text": "重",
+   "pinyin": "zhòng",
+   "variant": "default",
+   "synth_text": "重",
+   "asset": "chars/91CD__zhong4.m4a",
+   "duration_ms": 460,
+   "bytes": 3034,
+   "sha256": "9fc5c4868b8f4900a9f111cf9b016f2bb11658125aa9919f71bcc9e8d6d81fa1",
+   "quality": "ok"
+  },
+  {
+   "text": "行",
+   "pinyin": "xíng",
+   "variant": "default",
+   "synth_text": "行",
+   "asset": "chars/884C__xing2.m4a",
+   "duration_ms": 370,
+   "bytes": 2680,
+   "sha256": "f92155ce04870a20066be8554e9b5981d269700f3f1c265dddbd6d50783005bc",
+   "quality": "ok"
+  },
+  {
+   "text": "率",
+   "pinyin": "lǜ",
+   "variant": "default",
+   "synth_text": "率",
+   "asset": "chars/7387__lv4.m4a",
+   "duration_ms": 380,
+   "bytes": 2678,
+   "sha256": "186ff2c2953e3c581f07f80b6714b7dadf78fc1462ac886a42c9ceaaae67c925",
+   "quality": "ok"
+  },
+  {
+   "text": "单",
+   "pinyin": "shàn",
+   "variant": "surname",
+   "synth_text": "善",
+   "asset": "chars/5355__shan4.m4a",
+   "duration_ms": 460,
+   "bytes": 3040,
+   "sha256": "4ce9a6c789bf6c6f1a83e96015b2611baa40d4cc22774b49b8888044af215500",
+   "quality": "ok"
+  },
+  {
+   "text": "解",
+   "pinyin": "xiè",
+   "variant": "surname",
+   "synth_text": "谢",
+   "asset": "chars/89E3__xie4.m4a",
+   "duration_ms": 370,
+   "bytes": 2661,
+   "sha256": "e5458a27560ccbf487f1ad21eb031163e5a7d392d6fc98d47844d3158b7abdce",
+   "quality": "ok"
+  },
+  {
+   "text": "查",
+   "pinyin": "zhā",
+   "variant": "surname",
+   "synth_text": "渣",
+   "asset": "chars/67E5__zha1.m4a",
+   "duration_ms": 290,
+   "bytes": 2249,
+   "sha256": "b3b2a58b4debe2631cb4af9e9366275a91ea5c21220e7aee375028c77e53a436",
+   "quality": "ok"
+  },
+  {
+   "text": "乐",
+   "pinyin": "yuè",
+   "variant": "surname",
+   "synth_text": "月",
+   "asset": "chars/4E50__yue4.m4a",
+   "duration_ms": 700,
+   "bytes": 3990,
+   "sha256": "f9abde371eea6dd69904d00bcc7519fe4e54fdc3a2a76c2ecb9d20aba4ffcedc",
+   "quality": "ok"
+  },
+  {
+   "text": "曾",
+   "pinyin": "zēng",
+   "variant": "surname",
+   "synth_text": "增",
+   "asset": "chars/66FE__zeng1.m4a",
+   "duration_ms": 360,
+   "bytes": 2682,
+   "sha256": "b83b5c5b2d304139be2513395a14c3b420be5e4ec48faa56b5c822f86316c338",
+   "quality": "ok"
+  }
+ ]
+}

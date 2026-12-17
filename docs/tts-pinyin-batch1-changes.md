@@ -1,9 +1,10 @@
-# 第一批落地说明：读音、拼音与 TTS 设置
+# 第一批落地说明：读音、拼音、TTS 设置与预置音频
 
 > 版本基线：easy-word v1.11（Java + View，纯离线）
 > 日期：2026-12-17
-> 范围：不依赖任何新增音源、用户可以立即应用的改动
-> 状态：工作区已改，**未提交 Git**；沙箱无 JDK / Android SDK，未编译
+> 范围：不依赖外部账号的改动；预置音频由沙箱内 MeloTTS 生成
+> 状态：拼音 / TTS 设置 / 多音字表已在 `e42e1a6`；SpeechRouter 与 43 条样音在工作区，未提交；沙箱无 JDK / Android SDK，未编译
+> 音频专题：[docs/tts-audio-melotts.md](tts-audio-melotts.md)
 
 ---
 
@@ -15,7 +16,7 @@
 | 2 | 提升系统 TTS 音质 | 设置页可选朗读引擎；自动优先本地 zh-CN 音色；语速 / 音调可调；新增“试听” |
 | 3 | 单字朗读不拆段、拼读不读拉丁字母 | 单字 + 拼读合并成一次 TTS；拼读提示改为“会，喝，威，会”全中文 |
 | 4 | 多音字基础表 | 新增姓氏 / 地名表，用于用户自己添加的姓名、籍贯等字 |
-| 5 | 自定义文本朗读 + SpeechRouter | 本批只出接口设计与改动方案，不接线、不加音频 |
+| 5 | 自定义文本朗读 + SpeechRouter | `SpeechRouter` 已实现并接入单字点击 / 逐行朗读；MeloTTS 43 条样音已生成，等确认后批量生成 3500 字 |
 
 ---
 
@@ -45,6 +46,8 @@
 | `app/src/main/res/layout/activity_settings.xml` | 新增“朗读设置”卡片 |
 | `app/src/main/res/values/strings.xml` | 新增朗读设置文案 |
 | `app/src/main/java/com/easyword/learn/viewmodel/WordViewModel.java` | 自定义字入库时优先使用姓氏 / 地名读音 |
+
+> 预置音频、生成脚本与 `SpeechRouter` 的文件清单见 [docs/tts-audio-melotts.md](tts-audio-melotts.md)。
 
 ---
 
@@ -153,7 +156,19 @@ python3 tools/build_word_pinyin.py
 
 ---
 
-## 5. 自定义文本朗读入口 + SpeechRouter：接口设计与改动方案
+## 5. 自定义文本朗读入口 + SpeechRouter（已落地部分）
+
+### 5.0 这一轮已经实现的内容
+
+- 新增 `utils/speech/` 六个类：`SpeechRouter`、`SpeechRequest`、`SpeechCallback`、`SpeechSource`、`SystemTtsSource`、`PrebakedAudioSource`、`AudioManifest`（共 7 个文件）。
+- `SpeechRouter` 的回退链：**预置音频 → 系统 TTS**；预置音频缺失 / 解码失败 / 700ms 没起播都会静默回退。
+- 单字点击（首页、字表学习页）已经走 `SpeechRequest.charOf(字, 拼音)`：命中了 43 条样音就播音频，没命中就系统 TTS。
+- 逐行朗读按钮已经走 `SpeechRequest.sentenceOf(text)`：目前没有预置词/句音频，等价于原来的系统 TTS。
+- 翻页时 `WordPagerAdapter.stopReading()` 会同时停掉系统 TTS 和预置音频，避免两路声音叠在一起。
+- `app/build.gradle` 增加 `noCompress += ['m4a', 'ogg']`，保证 `MediaPlayer` 能用 `AssetFileDescriptor` 直接读 assets。
+- 43 条样音与索引在 `app/src/main/assets/audio/`，试听页 [docs/audio-samples/index.html](audio-samples/index.html)。
+
+**还没迁移的路径**：字卡自动朗读（需要保留“会，喝，威，会”的拼读提示）、阅读页、听音选字、考试页。它们继续走 `TTSManager`，等 3500 字音频确认后再统一改成 `SpeechRouter`。
 
 > 本批**不实现**，等 3500 字音频 / 音源确认后再接线。下面是可以直接照着写的接口和文件清单。
 
@@ -224,7 +239,10 @@ SpeechRouter
 
 回退顺序统一为：**预置音频 → 系统 TTS → 引导装语音包**；神经 TTS 只作为可选最后一层，不改变这个顺序。
 
-### 5.5 具体改动清单（音源确认后实施）
+### 5.5 改动清单（本轮已实现 / 后续待迁移）
+
+**本轮已实现**：`utils/speech/` 下 7 个类、`CardActions`、`HomeFragment`、`StudyPagerActivity`、`WordPagerAdapter.stopReading()`、`app/build.gradle` 的 `noCompress`。
+**后续待迁移**：字卡自动朗读、阅读页、听音选字、考试页；等 3500 字音频确认后统一接入。
 
 | 文件 | 改动 |
 | --- | --- |
@@ -246,7 +264,7 @@ SpeechRouter
 | `tools/synthesize_audio.py` | 新增，生成 950/3500 字音频（MeloTTS 或商用云 TTS） |
 | `tools/build_audio_manifest.py` | 新增，生成 `assets/audio/manifest.json` 与校验和 |
 
-**本批不创建这些文件**，因此当前运行路径完全不变。
+`utils/speech/` 的 7 个类和单字点击路径已经落地；预置音频目前只有 43 条样音，没命中的字仍走系统 TTS，所以运行路径是“能命中就播音频，命中不了自动回退”，不会出现没声音。
 
 ### 5.6 自定义文本朗读入口（具体交互）
 
@@ -328,7 +346,15 @@ grep -n '"py": "[^"]*[v0-9 ]' app/src/main/assets/library/words.json
 7. **无语音包 / 无引擎**：在模拟器或一台没装中文语音包的手机上，点喇叭仍应弹出原有引导，不崩溃。
 8. **后台停止**：朗读中按 Home 或返回，声音应停止。
 
-### 6.4 回归风险清单
+### 6.4 预置音频样音（新增）
+
+1. 在电脑上打开 [docs/audio-samples/index.html](audio-samples/index.html)，逐条试听 43 条样音，确认音质、单音节完整性、多音字借音是否可接受。
+2. 装到真机后，点“会 / 女 / 绿 / 单（dān）”等已生成样音的字：应直接出声，不弹“安装中文语音包”。
+3. 点“的 / 是”等没有样音的字：应自动回退系统 TTS。
+4. 点“单”的自定义姓氏卡片（拼音 shàn）：应播 `5355__shan4.m4a`；如果只生成了 dān，则回退 TTS，不能播错读音。
+5. 临时把 `assets/audio/manifest.json` 改名后重新安装：所有字都应回退 TTS，不能崩溃。
+
+### 6.5 回归风险清单
 
 - `WordPagerAdapter` 的 `TYPE_CHAR_SPELL` 是新增分支，重点看：自动朗读结束后高亮是否全部恢复、翻页是否停止上一页朗读、点词组喇叭是否仍逐字高亮。
 - `TTSManager.reload()` 会重建引擎，重点看：切换引擎后立即点试听、连续快速切换引擎，不能崩溃或双声。
@@ -347,10 +373,10 @@ grep -n '"py": "[^"]*[v0-9 ]' app/src/main/assets/library/words.json
 
 ---
 
-## 8. 下一步（等音源确认）
+## 8. 下一步（等样音确认）
 
-1. 按第 5 节落地 `SpeechRouter` + `SystemTtsSource`，先不接预置音频，让所有朗读走同一条链路；
-2. 设置页“常用写字”加 🔊，验证自定义姓名 / 地名 / 住址的整词、整句朗读；
-3. 生成 950 字音频与 manifest，接 `PrebakedAudioSource`；
-4. 扩到 3500 字，按字频抽检 + 多音字表复核；
+1. 试听 [docs/audio-samples/index.html](audio-samples/index.html)，确认音质、M4A / OGG 格式与命名；
+2. 确认后运行 `python3 tools/generate_char_audio.py --resume` 批量生成 3500 字（命令与校验见 [docs/tts-audio-melotts.md](tts-audio-melotts.md)）；
+3. 把字卡自动朗读、阅读页、听音选字、考试页迁移到 `SpeechRouter`；
+4. 设置页“常用写字”每行加 🔊，验证自定义姓名 / 地名 / 住址的整词、整句朗读；
 5. 再评估是否给组词、22 篇短文做预置音频。

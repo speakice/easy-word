@@ -48,6 +48,11 @@ android {
         viewBinding true
     }
 
+    // 预置音频用 AssetFileDescriptor 直接播放，必须保持不压缩（m4a/ogg 本身已压缩）
+    androidResources {
+        noCompress += ['m4a', 'ogg']
+    }
+
     // 打正式包时跳过 lint 检查：本机 Android Studio 自带的是 JDK 25，
     // 而 AGP 8.7 捆绑的 lint 还不支持 JDK 25（会报 lintVitalAnalyzeRelease 失败）。
     // 想跑 lint 的话，用 JDK 17 执行 ./gradlew :app:lintDebug 即可。

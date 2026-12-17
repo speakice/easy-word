@@ -16,6 +16,9 @@ import com.easyword.learn.data.Word;
 import com.easyword.learn.databinding.ActivityStudyBinding;
 import com.easyword.learn.utils.TTSManager;
 import com.easyword.learn.utils.VibrateUtil;
+import com.easyword.learn.utils.speech.SpeechCallback;
+import com.easyword.learn.utils.speech.SpeechRequest;
+import com.easyword.learn.utils.speech.SpeechRouter;
 import com.easyword.learn.viewmodel.WordViewModel;
 
 import java.util.List;
@@ -139,7 +142,9 @@ public class StudyPagerActivity extends BaseActivity implements WordPagerAdapter
 
     @Override
     public void onWordTap(Word word) {
-        tts.speak(word.getWord());
+        SpeechRouter.get(this).speak(
+                SpeechRequest.charOf(word.getWord(), word.getPinyin()),
+                SpeechCallback.NONE);
     }
 
     @Override
@@ -160,7 +165,11 @@ public class StudyPagerActivity extends BaseActivity implements WordPagerAdapter
 
     @Override
     public void onSpeak(String text) {
-        tts.speak(text);
+        if (text == null || text.trim().isEmpty()) {
+            return;
+        }
+        SpeechRouter.get(this).speak(
+                SpeechRequest.sentenceOf(text), SpeechCallback.NONE);
     }
 
     @Override
