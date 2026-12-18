@@ -16,64 +16,65 @@ index e61e44e..6397344 100644
      // 想跑 lint 的话，用 JDK 17 执行 ./gradlew :app:lintDebug 即可。
 diff --git a/app/src/main/assets/audio/index.tsv b/app/src/main/assets/audio/index.tsv
 new file mode 100644
-index 0000000..e97af62
+index 0000000..7a306d3
 --- /dev/null
 +++ b/app/src/main/assets/audio/index.tsv
 @@ -0,0 +1,44 @@
-+text	pinyin	variant	synth_text	asset	duration_ms	bytes	sha256	quality
-+一	yī	default	一	chars/4E00__yi1.m4a	470	3089	33aa4f44525c6a7d542a00208cff1e26dba3aa48e40ccf26068cf1d89ee0f6a2	ok
-+二	èr	default	二	chars/4E8C__er4.m4a	460	3053	446ff84cdf04628fd94930a9f56a87bb523a6026d59ed7b909a9e3925b735ed7	ok
-+人	rén	default	人	chars/4EBA__ren2.m4a	390	2891	adc80fbe4d2f88d29aca928b2ecb665ee57f77d32afc8b44ce2810dacd18ea8a	ok
-+好	hǎo	default	好	chars/597D__hao3.m4a	380	2688	edea7a22e572d380462d3b44243ab6d19b2cc08376b5770ec2802ebd16e14764	ok
-+大	dà	default	大	chars/5927__da4.m4a	370	2706	f0ebe52b92c1b3658fdb4b442685524449e6e148415848b1917a27c1ded45ec5	ok
-+女	nǚ	default	女	chars/5973__nv3.m4a	360	2683	9acf641e5d3849b50c2527dd400b158d5a3efd58687ef430c0bbe8232fc8f3f6	ok
-+绿	lǜ	default	绿	chars/7EFF__lv4.m4a	390	2915	ceb176788e6978d7cd076154839f0d970e4f600a9f75ec64e98aa038bc2158bb	ok
-+去	qù	default	去	chars/53BB__qu4.m4a	300	2376	97e49c69d53da6ef70462426d8095c64429b55c3cfb210af38ff5595c7674638	ok
-+妈	mā	default	妈	chars/5988__ma1.m4a	480	3254	2ed09216a320cbbfb64728e665141bde3bbb25eed65818421efcf71b3d1287c5	ok
-+麻	má	default	麻	chars/9EBB__ma2.m4a	470	3085	8c7f4b24f69a4b22c99f585c92f322f75636007ec46ea79ebd7e7166de56f882	ok
-+马	mǎ	default	马	chars/9A6C__ma3.m4a	300	2322	3e98d8e293c7cdcbc96bd7df8a2d5f7d31ad1fd30050c74c6dd826c0ad048640	ok
-+骂	mà	default	骂	chars/9A82__ma4.m4a	460	3020	d7f06aff2c8100109649bc8aaafb06b3beb5179eef69709212eab4e2bedc795c	ok
-+知	zhī	default	知	chars/77E5__zhi1.m4a	360	2693	88ebea2bb4ebcaabf4ec2303fba82d4f10efc5079cf96afc91038a282e5d8faa	ok
-+吃	chī	default	吃	chars/5403__chi1.m4a	380	2683	2011ef7fe5f658b17fa37b4da6421bf471deb4eb32a7dde12e5dc546197981d3	ok
-+是	shì	default	是	chars/662F__shi4.m4a	240	2170	850e2e4d372a8bbaf8bf8ed8f2f9cab8c80833efdfad3def56ee908a9259aadc	ok
-+儿	ér	default	儿	chars/513F__er2.m4a	460	3015	efa3762d4ad4cdbb0b45c4770ca2f1538cc4081361f7c61b0caf506e7e6cb801	ok
-+安	ān	default	安	chars/5B89__an1.m4a	380	2677	a4494604ef939e75bd406ca3f7491c8db776da30c8738137715255e4316e313c	ok
-+我	wǒ	default	我	chars/6211__wo3.m4a	290	2370	2226ee00aad6bdf9d6b9d5f230099a9334413a9ee06a3c873cad0cc37904a506	ok
-+会	huì	default	会	chars/4F1A__hui4.m4a	380	2676	07023316c5f2c8eccdab3da94d7f7cb719bf45f8771519f999bfb2a0fb78a6e4	ok
-+学	xué	default	学	chars/5B66__xue2.m4a	380	2703	f4182754ef497b895eba9e0b5190bc817cfdaaf791756c362f81e621a96635bc	ok
-+写	xiě	default	写	chars/5199__xie3.m4a	480	3246	7e6fbbb6709dee77db0e2a7b15e07a409e59bbbbaa07324556cb57320d7ea1b5	ok
-+家	jiā	default	家	chars/5BB6__jia1.m4a	300	2433	c85e54eabaf93f82fcfb2c664ebe5c3b68736e4d566b379552939b4b45d54eee	ok
-+你	nǐ	default	你	chars/4F60__ni3.m4a	370	2668	77e032421c9fe22b35ddaabf33125d5075fb84573fca7d31491b8535dcfb8d46	ok
-+薄	bó	default	博	chars/8584__bo2.m4a	480	3272	f3b92d210c2fa71a4e3c4b28cb8057dc9498c98174498be7a8ec54cbdf41e849	ok
-+呢	ní	default	尼	chars/5462__ni2.m4a	380	2675	0f7d95e19b68f16f83d4f65d062d6f028d7056d25eca246fc83d0f6fb81accbd	ok
-+罗	luó	default	罗	chars/7F57__luo2.m4a	360	2683	3e68ae8cd416521e56e71a4d76fe5941247beb1f3f57206d4d6fb05aa783e07e	ok
-+只	zhǐ	default	只	chars/53EA__zhi3.m4a	460	3027	e6f73ea6c091d0da8a12a4bef6d43621a5d9945e8a1eb687d700cd4eb86bdc32	ok
-+地	dì	default	地	chars/5730__di4.m4a	260	2252	a34415a0974e1df7c9491222e3ec027f3b582ebfd44cfda788eebd0150c31063	ok
-+佛	fó	default	佛	chars/4F5B__fo2.m4a	470	3081	bc07505620717394a1d7b52093383e2bc43d7667797b0e1a14c2511ee6b4e618	ok
-+单	dān	default	单	chars/5355__dan1.m4a	290	2392	9fb92c1d336d81557793f6b7e7b70ef048319b6157075ac7ceadfa17d3945ff6	ok
-+解	jiě	default	解	chars/89E3__jie3.m4a	300	2393	436971c6e0cbf02d8b6ff2932ed347e0b11b7e5df87d18f1bd2dfb26865ebd4e	ok
-+查	chá	default	查	chars/67E5__cha2.m4a	480	3228	c2b544460affd1f6fd6e9db798f1011d2c932c91a073118648f0598ab6a564e9	ok
-+曾	céng	default	曾	chars/66FE__ceng2.m4a	370	2664	2eec8248a0821e5248b3bb2e98eb160a16a9def96d209c2dd915c6fde56ec9fe	ok
-+乐	lè	default	乐	chars/4E50__le4.m4a	490	3206	90aa2c07dd4babf1786bc11b5af7abb3db4ef0c8d0d254a659659dc2e2a5a82e	ok
-+长	zhǎng	default	长	chars/957F__zhang3.m4a	480	3249	6b5ed84bb08b6e407d34d1ab2e4a5ebc468d391491c85a7295ba82fc0f5d9daf	ok
-+重	zhòng	default	重	chars/91CD__zhong4.m4a	460	3034	9fc5c4868b8f4900a9f111cf9b016f2bb11658125aa9919f71bcc9e8d6d81fa1	ok
-+行	xíng	default	行	chars/884C__xing2.m4a	370	2680	f92155ce04870a20066be8554e9b5981d269700f3f1c265dddbd6d50783005bc	ok
-+率	lǜ	default	率	chars/7387__lv4.m4a	380	2678	186ff2c2953e3c581f07f80b6714b7dadf78fc1462ac886a42c9ceaaae67c925	ok
-+单	shàn	surname	善	chars/5355__shan4.m4a	460	3040	4ce9a6c789bf6c6f1a83e96015b2611baa40d4cc22774b49b8888044af215500	ok
-+解	xiè	surname	谢	chars/89E3__xie4.m4a	370	2661	e5458a27560ccbf487f1ad21eb031163e5a7d392d6fc98d47844d3158b7abdce	ok
-+查	zhā	surname	渣	chars/67E5__zha1.m4a	290	2249	b3b2a58b4debe2631cb4af9e9366275a91ea5c21220e7aee375028c77e53a436	ok
-+乐	yuè	surname	月	chars/4E50__yue4.m4a	700	3990	f9abde371eea6dd69904d00bcc7519fe4e54fdc3a2a76c2ecb9d20aba4ffcedc	ok
-+曾	zēng	surname	增	chars/66FE__zeng1.m4a	360	2682	b83b5c5b2d304139be2513395a14c3b420be5e4ec48faa56b5c822f86316c338	ok
++text	pinyin	variant	synth_text	asset	duration_ms	bytes	sha256	quality	carrier	segments	seg_cv	asr_pron	asr_ok
++一	yī	default	一	chars/4E00__yi1.m4a	220	2244	27444f19b93d1faab488059ad0717df506322f49d146bfc9534e4736dc95ce9d	ok	一、一、一、一、一。	5	0.087	请读一这是一个字	True
++二	èr	default	二	chars/4E8C__er4.m4a	300	2394	4234e232e1508445e6a195cb64fd9cd782644d076c404768e31573deb3016646	ok	二、二、二、二、二。	5	0.151	醒毒二这是一个字	True
++人	rén	default	人	chars/4EBA__ren2.m4a	430	2942	f373f522f80ac4d342bcd255a6718122e88dffa9466d713429e8e088bbc6bae6	ok	人、人、人、人、人。	5	0.083	引读人这是一个字	True
++好	hǎo	default	好	chars/597D__hao3.m4a	310	2421	964b755c2e7b35995c99cac495ff53a37a39f869b073536581afce9fd1ab50b0	ok	好，好，好，好，好。	5	0.032	仅读好这是一个字	True
++大	dà	default	大	chars/5927__da4.m4a	240	2127	0d6637364525e1b616483502d01c68665675302e18cc064df4a8bbbe07e2de35	ok	大、大、大、大、大。	5	0.025	你多大这是一个字	True
++女	nǚ	default	女	chars/5973__nv3.m4a	280	2334	95486a5da37f19a71b4ececd258338d09f61ec71d5ad314bbaa3952467962c50	asr_warn	女、女、女、女、女。	5	0.208	进多率这是一个字	False
++绿	lǜ	default	绿	chars/7EFF__lv4.m4a	360	2597	d2d5100a7b337f8e806a760181a2c57aba4868de5263dc1d24135189d83add7f	ok	绿、绿、绿、绿、绿。	5	0.165	仅读率这是一个字	True
++去	qù	default	去	chars/53BB__qu4.m4a	430	3061	7df1354a635c6e3e3f6ccce4088ecaec703ba13f6a3a882e46c9e76b953a008d	ok	去、去、去、去、去。	5	0.192	禁不区这是一个字	True
++妈	mā	default	妈	chars/5988__ma1.m4a	330	2505	9f178eb49963acd327c27a8c9bbc677553964cb34fbf99560b4ae7cd2e20f1a5	ok	妈、妈、妈、妈、妈。	5	0.133	你懂吗这是一个字	True
++麻	má	default	麻	chars/9EBB__ma2.m4a	280	2325	a5fc43efb926ac4d932cbef50cd96d9337c510805a9f17e70f89026e8c973b2f	ok	麻、麻、麻、麻、麻。	5	0.08	挺多嘛这是一个字	True
++马	mǎ	default	马	chars/9A6C__ma3.m4a	270	2344	15a79aa1847709754d1e607b2ac47737c3a891372b43b03106ef660244a2f437	asr_warn	马、马、马、马、马。	5	0.149	你懂吧这是一个字	False
++骂	mà	default	骂	chars/9A82__ma4.m4a	370	2676	a7ff2a905d72968e4b60330aa3e29e48bfcef0bbee085b56f7c51c4c048976ff	ok	骂、骂、骂、骂、骂。	5	0.078	你毒骂这是一个字	True
++知	zhī	default	知	chars/77E5__zhi1.m4a	260	2290	36e08516553481b327190a4e922b0067fd980e45cf00278918a4e724b0d55d1a	ok	知、知、知、知、知。	5	0.018	仅不知这是一个字	True
++吃	chī	default	吃	chars/5403__chi1.m4a	330	2557	d247114ded70d40cd02c98e1a9aeea439d75b823de80b235d0d530baab9df745	ok	吃、吃、吃、吃、吃。	5	0.063	醒都吃这是一个字	True
++是	shì	default	是	chars/662F__shi4.m4a	340	2515	0903382f94e97e6a929197f38e45f034d941c1ea35967fdca47dd4e7800355e5	ok	是，是，是，是，是。	5	0.027	影读士这是一个字	True
++儿	ér	default	儿	chars/513F__er2.m4a	310	2450	59d3b8b03c75741ce018ec8aa09c76b7160e5708992bd3aad2c464af6a1fdb8d	ok	儿、儿、儿、儿、儿。	5	0.152	醒独儿这是一个字	True
++安	ān	default	安	chars/5B89__an1.m4a	240	2169	8912df6b2f39460a15f72aad308b6522ea47152adabb053cec441f8afa562664	asr_warn	安、安、安、安、安。	5	0.043	醒读啊这是一个字	False
++我	wǒ	default	我	chars/6211__wo3.m4a	350	2694	92f8e051015bcd7de3ce359e080b1307fba8f07b0c63d5f39e227329eb8a8c06	ok	我、我、我、我、我。	5	0.057	醒的我这是一个字	True
++会	huì	default	会	chars/4F1A__hui4.m4a	390	2916	68fac6344093ca76a1998c1b293ce4f109c3858dbc9b9a12416b06e2c9a40e9a	ok	会、会、会、会、会。	5	0.132	你读会这是一个字	True
++学	xué	default	学	chars/5B66__xue2.m4a	260	2197	c99639f62608119a59efdcbcfa256e298930ab8239aa84abda381cd63e227179	ok	学，学，学，学，学。	5	0.079	品读学这是一个字	True
++写	xiě	default	写	chars/5199__xie3.m4a	310	2309	2a3a4c6c991b30e9a51ce1c09bd28bb8d84dc04801365afc2c66ded375be59dc	ok	写，写，写，写，写。	5	0.059	信读写这是一个字	True
++家	jiā	default	家	chars/5BB6__jia1.m4a	280	2356	39dce20aae4a7fd8aba1defc4eda074d5948c4d0807370e28d3aed69ea77ab7f	ok	家、家、家、家、家。	5	0.143	景读家这是一个字	True
++你	nǐ	default	你	chars/4F60__ni3.m4a	200	1940	f12dbd20b2779b2b4654537a03fbe4f43372f18ffa8c78852f9c27bf30288187	ok	你、你、你、你、你。	5	0.03	请读你这是一个字	True
++薄	bó	default	博	chars/8584__bo2.m4a	250	2143	9b75cb46ba053ea65f37533435ae611507f2009392b59fdf4bb94918e5f250d6	ok	博、博、博、博、博。	5	0.074	新多波这是一个字	True
++呢	ní	default	尼	chars/5462__ni2.m4a	250	2118	7d5fea9807416db1983a3c6c2dc0d333f801e2ec36f55a4b3a5b2360ad79c401	ok	尼、尼、尼、尼、尼。	5	0.133	请读你这是一个字	True
++罗	luó	default	罗	chars/7F57__luo2.m4a	280	2304	18962da2935dfa21658a3816d46a628895952749bf50469cdff0dc7391538ebb	asr_warn	罗，罗，罗，罗，罗。	5	0.069	金多多这是一个字	False
++只	zhǐ	default	只	chars/53EA__zhi3.m4a	320	2485	ebe46f068a334d0c65d7d98f1cff0c3aea698d2ebed1c78a11df6f207c278687	ok	只、只、只、只、只。	5	0.08	醒读纸这是一个字	True
++地	dì	default	地	chars/5730__di4.m4a	190	1890	e64757b49906a2fd944c45aac0eaf83082f65f6bc95b449cfd831414ec961e90	ok	地、地、地、地、地。	5	0.064	点读地这是一个字	True
++佛	fó	default	佛	chars/4F5B__fo2.m4a	320	2467	7735ef2b5d722a94a035e677140abb80dc5127144cc5dda91910fae2b76063a7	asr_warn	佛，佛，佛，佛，佛。	5	0.125	醒督福这是一个字	False
++单	dān	default	单	chars/5355__dan1.m4a	290	2313	049822fa1b1a6aaa6c64b51ec499a7fb2c16e58ce38d6dd14d89473cca2944a7	asr_warn	单、单、单、单、单。	5	0.061	你都带这是一个字	False
++解	jiě	default	解	chars/89E3__jie3.m4a	290	2327	621bbdbc5a96590bb553d9c8c7fc06b82a62b5da553cc135d68074554b6b7835	ok	解、解、解、解、解。	5	0.154	信毒解这是一个字	True
++查	chá	default	查	chars/67E5__cha2.m4a	350	2575	f4ea0179fbf995d97b429aca9b8ff6067c19ee5aef97cee567c149438b840254	ok	查、查、查、查、查。	5	0.041	你度差这是一个字	True
++曾	céng	default	曾	chars/66FE__ceng2.m4a	480	3108	9f5d7d39c0c43a717f80aac4fe57d3dd89044673ae671001cae0572f86c6699a	asr_warn	曾、曾、曾、曾、曾。	5	0.043	听都这是一个字	False
++乐	lè	default	乐	chars/4E50__le4.m4a	320	2405	4766311dcb5eb83b0d924ad7bde74822228dac6c3e3f0f598cdbc39d997d3e64	ok	乐、乐、乐、乐、乐。	5	0.067	醒独乐这是一个字	True
++长	zhǎng	default	长	chars/957F__zhang3.m4a	330	2377	d070902c7bde751c95356830a740f4156dd6b12cb6da7123ca3e0feccc57de37	ok	长、长、长、长、长。	5	0.089	请多掌这是一个字	True
++重	zhòng	default	重	chars/91CD__zhong4.m4a	340	2481	f4ff74aeaf8f098f42a0f6a3315d721d1ceee14663324b12438a40f058de6707	ok	重，重，重，重，重。	5	0.138	醒独重这是一个字	True
++行	xíng	default	行	chars/884C__xing2.m4a	310	2439	73b21580b626c0ee999ea66330626f7f1c2342af00c98535af531a83ab52b24c	ok	行，行，行，行，行。	5	0.024	仅独行这是一个字	True
++率	lǜ	default	率	chars/7387__lv4.m4a	380	2735	671b6bb60ab2e8eaca8d0143d3af214b78652db0ba4c00504d47f904de863717	ok	率、率、率、率、率。	5	0.195	仅读率这是一个字	True
++单	shàn	surname	善	chars/5355__shan4.m4a	270	2325	24be0ea38350a215c75a14eace03233593bc3f5b9c21897becbdc70115eaae2f	ok	善，善，善，善，善。	5	0.027	隐独善这是一个字	True
++解	xiè	surname	谢	chars/89E3__xie4.m4a	220	2188	eeabbd7d64444b92fa9a89107e44292ee899cb58813285aff99fa71d0f31b313	ok	谢、谢、谢、谢、谢。	5	0.132	醒毒屑这是一个字	True
++查	zhā	surname	渣	chars/67E5__zha1.m4a	270	2254	b780443936abbfef23f9d8e82020559660478080aeef3e962ec194c30942bc5e	ok	渣、渣、渣、渣、渣。	5	0.075	印度渣这是一个字	True
++乐	yuè	surname	月	chars/4E50__yue4.m4a	270	2171	7d34b9b81250a91fc54f4a87a408e7dc9c73d1c5b2054ce1763206074586c66f	ok	月、月、月、月、月。	5	0.061	仅读月这是一个字	True
++曾	zēng	surname	增	chars/66FE__zeng1.m4a	230	2065	f1ab4fdb8909db950c1dc741063c31928e1bc91ccbc1ddfc0971c06d58789eec	asr_warn	增、增、增、增、增。	5	0.087	喜嘟多这是一个字	False
 diff --git a/app/src/main/assets/audio/manifest.json b/app/src/main/assets/audio/manifest.json
 new file mode 100644
-index 0000000..0367cdc
+index 0000000..fc0c7c0
 --- /dev/null
 +++ b/app/src/main/assets/audio/manifest.json
-@@ -0,0 +1,547 @@
+@@ -0,0 +1,749 @@
 +{
-+ "version": 1,
-+ "generated_at": "2026-12-17T15:50:30Z",
++ "version": 2,
++ "generated_at": "2026-12-18T02:11:27Z",
 + "kind": "chars",
++ "method": "repeat-char-carrier",
 + "model": {
 +  "name": "MeloTTS Chinese+English (ONNX)",
 +  "package": "vits-melo-tts-zh_en",
@@ -88,50 +89,36 @@ index 0000000..0367cdc
 +  "length_scale": 1.0,
 +  "carriers": [
 +   {
-+    "template": "{}。这是一个字。",
++    "template": "{x}、{x}、{x}、{x}、{x}。",
 +    "speed": 0.9
 +   },
 +   {
-+    "template": "{}。这是一个字。",
++    "template": "{x}、{x}、{x}、{x}、{x}。",
++    "speed": 0.8
++   },
++   {
++    "template": "{x}、{x}、{x}、{x}、{x}。",
++    "speed": 1.0
++   },
++   {
++    "template": "{x}、{x}、{x}、{x}、{x}。",
 +    "speed": 0.7
 +   },
 +   {
-+    "template": "{}！这是一个字。",
-+    "speed": 0.9
++    "template": "{x}，{x}，{x}，{x}，{x}。",
++    "speed": 0.8
 +   },
 +   {
-+    "template": "{}。这是字。",
-+    "speed": 0.9
-+   },
-+   {
-+    "template": "{}。这是字。",
-+    "speed": 0.7
-+   },
-+   {
-+    "template": "{}。这个字。",
-+    "speed": 0.9
-+   },
-+   {
-+    "template": "{}，这是一个字。",
-+    "speed": 0.9
-+   },
-+   {
-+    "template": "{}。读这个字。",
-+    "speed": 0.9
-+   },
-+   {
-+    "template": "{}。字。",
-+    "speed": 0.7
-+   },
-+   {
-+    "template": "{}。这是一个字。",
-+    "speed": 0.6
-+   },
-+   {
-+    "template": "{}。这是一个字。",
-+    "speed": 1.1
++    "template": "{x}。{x}。{x}。{x}。{x}。",
++    "speed": 0.8
 +   }
 +  ]
++ },
++ "asr": {
++  "name": "sherpa-onnx-paraformer-zh-small-2024-03-09",
++  "model_sha256": "3ef6c19369b912f7caf3cef8e545c5ccd1a33d9d7ec792a46668dc41c4b229ec",
++  "tokens_sha256": "4b2d964e18b9cf139b473003b6698fb2ed9a2a5ec55b93daa677b28f578897aa",
++  "pron_template": "请读{x}。这是一个字。"
 + },
 + "format": {
 +  "container": "m4a",
@@ -140,7 +127,7 @@ index 0000000..0367cdc
 +  "channels": 1,
 +  "bitrate": "32k"
 + },
-+ "script_sha256": "a192112599e56f3d7a7f8165bab553fd419535d2169333e2e2bb5d8040559ba1",
++ "script_sha256": "c434e0bf20124ea26367348ca15a64accda538f394c5a25982fb9050ef799b41",
 + "items": [
 +  {
 +   "text": "一",
@@ -148,10 +135,15 @@ index 0000000..0367cdc
 +   "variant": "default",
 +   "synth_text": "一",
 +   "asset": "chars/4E00__yi1.m4a",
-+   "duration_ms": 470,
-+   "bytes": 3089,
-+   "sha256": "33aa4f44525c6a7d542a00208cff1e26dba3aa48e40ccf26068cf1d89ee0f6a2",
-+   "quality": "ok"
++   "duration_ms": 220,
++   "bytes": 2244,
++   "sha256": "27444f19b93d1faab488059ad0717df506322f49d146bfc9534e4736dc95ce9d",
++   "quality": "ok",
++   "carrier": "一、一、一、一、一。",
++   "segments": 5,
++   "seg_cv": 0.087,
++   "asr_pron": "请读一这是一个字",
++   "asr_ok": true
 +  },
 +  {
 +   "text": "二",
@@ -159,10 +151,15 @@ index 0000000..0367cdc
 +   "variant": "default",
 +   "synth_text": "二",
 +   "asset": "chars/4E8C__er4.m4a",
-+   "duration_ms": 460,
-+   "bytes": 3053,
-+   "sha256": "446ff84cdf04628fd94930a9f56a87bb523a6026d59ed7b909a9e3925b735ed7",
-+   "quality": "ok"
++   "duration_ms": 300,
++   "bytes": 2394,
++   "sha256": "4234e232e1508445e6a195cb64fd9cd782644d076c404768e31573deb3016646",
++   "quality": "ok",
++   "carrier": "二、二、二、二、二。",
++   "segments": 5,
++   "seg_cv": 0.151,
++   "asr_pron": "醒毒二这是一个字",
++   "asr_ok": true
 +  },
 +  {
 +   "text": "人",
@@ -170,10 +167,15 @@ index 0000000..0367cdc
 +   "variant": "default",
 +   "synth_text": "人",
 +   "asset": "chars/4EBA__ren2.m4a",
-+   "duration_ms": 390,
-+   "bytes": 2891,
-+   "sha256": "adc80fbe4d2f88d29aca928b2ecb665ee57f77d32afc8b44ce2810dacd18ea8a",
-+   "quality": "ok"
++   "duration_ms": 430,
++   "bytes": 2942,
++   "sha256": "f373f522f80ac4d342bcd255a6718122e88dffa9466d713429e8e088bbc6bae6",
++   "quality": "ok",
++   "carrier": "人、人、人、人、人。",
++   "segments": 5,
++   "seg_cv": 0.083,
++   "asr_pron": "引读人这是一个字",
++   "asr_ok": true
 +  },
 +  {
 +   "text": "好",
@@ -181,10 +183,15 @@ index 0000000..0367cdc
 +   "variant": "default",
 +   "synth_text": "好",
 +   "asset": "chars/597D__hao3.m4a",
-+   "duration_ms": 380,
-+   "bytes": 2688,
-+   "sha256": "edea7a22e572d380462d3b44243ab6d19b2cc08376b5770ec2802ebd16e14764",
-+   "quality": "ok"
++   "duration_ms": 310,
++   "bytes": 2421,
++   "sha256": "964b755c2e7b35995c99cac495ff53a37a39f869b073536581afce9fd1ab50b0",
++   "quality": "ok",
++   "carrier": "好，好，好，好，好。",
++   "segments": 5,
++   "seg_cv": 0.032,
++   "asr_pron": "仅读好这是一个字",
++   "asr_ok": true
 +  },
 +  {
 +   "text": "大",
@@ -192,10 +199,15 @@ index 0000000..0367cdc
 +   "variant": "default",
 +   "synth_text": "大",
 +   "asset": "chars/5927__da4.m4a",
-+   "duration_ms": 370,
-+   "bytes": 2706,
-+   "sha256": "f0ebe52b92c1b3658fdb4b442685524449e6e148415848b1917a27c1ded45ec5",
-+   "quality": "ok"
++   "duration_ms": 240,
++   "bytes": 2127,
++   "sha256": "0d6637364525e1b616483502d01c68665675302e18cc064df4a8bbbe07e2de35",
++   "quality": "ok",
++   "carrier": "大、大、大、大、大。",
++   "segments": 5,
++   "seg_cv": 0.025,
++   "asr_pron": "你多大这是一个字",
++   "asr_ok": true
 +  },
 +  {
 +   "text": "女",
@@ -203,10 +215,15 @@ index 0000000..0367cdc
 +   "variant": "default",
 +   "synth_text": "女",
 +   "asset": "chars/5973__nv3.m4a",
-+   "duration_ms": 360,
-+   "bytes": 2683,
-+   "sha256": "9acf641e5d3849b50c2527dd400b158d5a3efd58687ef430c0bbe8232fc8f3f6",
-+   "quality": "ok"
++   "duration_ms": 280,
++   "bytes": 2334,
++   "sha256": "95486a5da37f19a71b4ececd258338d09f61ec71d5ad314bbaa3952467962c50",
++   "quality": "asr_warn",
++   "carrier": "女、女、女、女、女。",
++   "segments": 5,
++   "seg_cv": 0.208,
++   "asr_pron": "进多率这是一个字",
++   "asr_ok": false
 +  },
 +  {
 +   "text": "绿",
@@ -214,10 +231,15 @@ index 0000000..0367cdc
 +   "variant": "default",
 +   "synth_text": "绿",
 +   "asset": "chars/7EFF__lv4.m4a",
-+   "duration_ms": 390,
-+   "bytes": 2915,
-+   "sha256": "ceb176788e6978d7cd076154839f0d970e4f600a9f75ec64e98aa038bc2158bb",
-+   "quality": "ok"
++   "duration_ms": 360,
++   "bytes": 2597,
++   "sha256": "d2d5100a7b337f8e806a760181a2c57aba4868de5263dc1d24135189d83add7f",
++   "quality": "ok",
++   "carrier": "绿、绿、绿、绿、绿。",
++   "segments": 5,
++   "seg_cv": 0.165,
++   "asr_pron": "仅读率这是一个字",
++   "asr_ok": true
 +  },
 +  {
 +   "text": "去",
@@ -225,10 +247,15 @@ index 0000000..0367cdc
 +   "variant": "default",
 +   "synth_text": "去",
 +   "asset": "chars/53BB__qu4.m4a",
-+   "duration_ms": 300,
-+   "bytes": 2376,
-+   "sha256": "97e49c69d53da6ef70462426d8095c64429b55c3cfb210af38ff5595c7674638",
-+   "quality": "ok"
++   "duration_ms": 430,
++   "bytes": 3061,
++   "sha256": "7df1354a635c6e3e3f6ccce4088ecaec703ba13f6a3a882e46c9e76b953a008d",
++   "quality": "ok",
++   "carrier": "去、去、去、去、去。",
++   "segments": 5,
++   "seg_cv": 0.192,
++   "asr_pron": "禁不区这是一个字",
++   "asr_ok": true
 +  },
 +  {
 +   "text": "妈",
@@ -236,10 +263,15 @@ index 0000000..0367cdc
 +   "variant": "default",
 +   "synth_text": "妈",
 +   "asset": "chars/5988__ma1.m4a",
-+   "duration_ms": 480,
-+   "bytes": 3254,
-+   "sha256": "2ed09216a320cbbfb64728e665141bde3bbb25eed65818421efcf71b3d1287c5",
-+   "quality": "ok"
++   "duration_ms": 330,
++   "bytes": 2505,
++   "sha256": "9f178eb49963acd327c27a8c9bbc677553964cb34fbf99560b4ae7cd2e20f1a5",
++   "quality": "ok",
++   "carrier": "妈、妈、妈、妈、妈。",
++   "segments": 5,
++   "seg_cv": 0.133,
++   "asr_pron": "你懂吗这是一个字",
++   "asr_ok": true
 +  },
 +  {
 +   "text": "麻",
@@ -247,10 +279,15 @@ index 0000000..0367cdc
 +   "variant": "default",
 +   "synth_text": "麻",
 +   "asset": "chars/9EBB__ma2.m4a",
-+   "duration_ms": 470,
-+   "bytes": 3085,
-+   "sha256": "8c7f4b24f69a4b22c99f585c92f322f75636007ec46ea79ebd7e7166de56f882",
-+   "quality": "ok"
++   "duration_ms": 280,
++   "bytes": 2325,
++   "sha256": "a5fc43efb926ac4d932cbef50cd96d9337c510805a9f17e70f89026e8c973b2f",
++   "quality": "ok",
++   "carrier": "麻、麻、麻、麻、麻。",
++   "segments": 5,
++   "seg_cv": 0.08,
++   "asr_pron": "挺多嘛这是一个字",
++   "asr_ok": true
 +  },
 +  {
 +   "text": "马",
@@ -258,10 +295,15 @@ index 0000000..0367cdc
 +   "variant": "default",
 +   "synth_text": "马",
 +   "asset": "chars/9A6C__ma3.m4a",
-+   "duration_ms": 300,
-+   "bytes": 2322,
-+   "sha256": "3e98d8e293c7cdcbc96bd7df8a2d5f7d31ad1fd30050c74c6dd826c0ad048640",
-+   "quality": "ok"
++   "duration_ms": 270,
++   "bytes": 2344,
++   "sha256": "15a79aa1847709754d1e607b2ac47737c3a891372b43b03106ef660244a2f437",
++   "quality": "asr_warn",
++   "carrier": "马、马、马、马、马。",
++   "segments": 5,
++   "seg_cv": 0.149,
++   "asr_pron": "你懂吧这是一个字",
++   "asr_ok": false
 +  },
 +  {
 +   "text": "骂",
@@ -269,10 +311,15 @@ index 0000000..0367cdc
 +   "variant": "default",
 +   "synth_text": "骂",
 +   "asset": "chars/9A82__ma4.m4a",
-+   "duration_ms": 460,
-+   "bytes": 3020,
-+   "sha256": "d7f06aff2c8100109649bc8aaafb06b3beb5179eef69709212eab4e2bedc795c",
-+   "quality": "ok"
++   "duration_ms": 370,
++   "bytes": 2676,
++   "sha256": "a7ff2a905d72968e4b60330aa3e29e48bfcef0bbee085b56f7c51c4c048976ff",
++   "quality": "ok",
++   "carrier": "骂、骂、骂、骂、骂。",
++   "segments": 5,
++   "seg_cv": 0.078,
++   "asr_pron": "你毒骂这是一个字",
++   "asr_ok": true
 +  },
 +  {
 +   "text": "知",
@@ -280,10 +327,15 @@ index 0000000..0367cdc
 +   "variant": "default",
 +   "synth_text": "知",
 +   "asset": "chars/77E5__zhi1.m4a",
-+   "duration_ms": 360,
-+   "bytes": 2693,
-+   "sha256": "88ebea2bb4ebcaabf4ec2303fba82d4f10efc5079cf96afc91038a282e5d8faa",
-+   "quality": "ok"
++   "duration_ms": 260,
++   "bytes": 2290,
++   "sha256": "36e08516553481b327190a4e922b0067fd980e45cf00278918a4e724b0d55d1a",
++   "quality": "ok",
++   "carrier": "知、知、知、知、知。",
++   "segments": 5,
++   "seg_cv": 0.018,
++   "asr_pron": "仅不知这是一个字",
++   "asr_ok": true
 +  },
 +  {
 +   "text": "吃",
@@ -291,10 +343,15 @@ index 0000000..0367cdc
 +   "variant": "default",
 +   "synth_text": "吃",
 +   "asset": "chars/5403__chi1.m4a",
-+   "duration_ms": 380,
-+   "bytes": 2683,
-+   "sha256": "2011ef7fe5f658b17fa37b4da6421bf471deb4eb32a7dde12e5dc546197981d3",
-+   "quality": "ok"
++   "duration_ms": 330,
++   "bytes": 2557,
++   "sha256": "d247114ded70d40cd02c98e1a9aeea439d75b823de80b235d0d530baab9df745",
++   "quality": "ok",
++   "carrier": "吃、吃、吃、吃、吃。",
++   "segments": 5,
++   "seg_cv": 0.063,
++   "asr_pron": "醒都吃这是一个字",
++   "asr_ok": true
 +  },
 +  {
 +   "text": "是",
@@ -302,10 +359,15 @@ index 0000000..0367cdc
 +   "variant": "default",
 +   "synth_text": "是",
 +   "asset": "chars/662F__shi4.m4a",
-+   "duration_ms": 240,
-+   "bytes": 2170,
-+   "sha256": "850e2e4d372a8bbaf8bf8ed8f2f9cab8c80833efdfad3def56ee908a9259aadc",
-+   "quality": "ok"
++   "duration_ms": 340,
++   "bytes": 2515,
++   "sha256": "0903382f94e97e6a929197f38e45f034d941c1ea35967fdca47dd4e7800355e5",
++   "quality": "ok",
++   "carrier": "是，是，是，是，是。",
++   "segments": 5,
++   "seg_cv": 0.027,
++   "asr_pron": "影读士这是一个字",
++   "asr_ok": true
 +  },
 +  {
 +   "text": "儿",
@@ -313,10 +375,15 @@ index 0000000..0367cdc
 +   "variant": "default",
 +   "synth_text": "儿",
 +   "asset": "chars/513F__er2.m4a",
-+   "duration_ms": 460,
-+   "bytes": 3015,
-+   "sha256": "efa3762d4ad4cdbb0b45c4770ca2f1538cc4081361f7c61b0caf506e7e6cb801",
-+   "quality": "ok"
++   "duration_ms": 310,
++   "bytes": 2450,
++   "sha256": "59d3b8b03c75741ce018ec8aa09c76b7160e5708992bd3aad2c464af6a1fdb8d",
++   "quality": "ok",
++   "carrier": "儿、儿、儿、儿、儿。",
++   "segments": 5,
++   "seg_cv": 0.152,
++   "asr_pron": "醒独儿这是一个字",
++   "asr_ok": true
 +  },
 +  {
 +   "text": "安",
@@ -324,10 +391,15 @@ index 0000000..0367cdc
 +   "variant": "default",
 +   "synth_text": "安",
 +   "asset": "chars/5B89__an1.m4a",
-+   "duration_ms": 380,
-+   "bytes": 2677,
-+   "sha256": "a4494604ef939e75bd406ca3f7491c8db776da30c8738137715255e4316e313c",
-+   "quality": "ok"
++   "duration_ms": 240,
++   "bytes": 2169,
++   "sha256": "8912df6b2f39460a15f72aad308b6522ea47152adabb053cec441f8afa562664",
++   "quality": "asr_warn",
++   "carrier": "安、安、安、安、安。",
++   "segments": 5,
++   "seg_cv": 0.043,
++   "asr_pron": "醒读啊这是一个字",
++   "asr_ok": false
 +  },
 +  {
 +   "text": "我",
@@ -335,10 +407,15 @@ index 0000000..0367cdc
 +   "variant": "default",
 +   "synth_text": "我",
 +   "asset": "chars/6211__wo3.m4a",
-+   "duration_ms": 290,
-+   "bytes": 2370,
-+   "sha256": "2226ee00aad6bdf9d6b9d5f230099a9334413a9ee06a3c873cad0cc37904a506",
-+   "quality": "ok"
++   "duration_ms": 350,
++   "bytes": 2694,
++   "sha256": "92f8e051015bcd7de3ce359e080b1307fba8f07b0c63d5f39e227329eb8a8c06",
++   "quality": "ok",
++   "carrier": "我、我、我、我、我。",
++   "segments": 5,
++   "seg_cv": 0.057,
++   "asr_pron": "醒的我这是一个字",
++   "asr_ok": true
 +  },
 +  {
 +   "text": "会",
@@ -346,10 +423,15 @@ index 0000000..0367cdc
 +   "variant": "default",
 +   "synth_text": "会",
 +   "asset": "chars/4F1A__hui4.m4a",
-+   "duration_ms": 380,
-+   "bytes": 2676,
-+   "sha256": "07023316c5f2c8eccdab3da94d7f7cb719bf45f8771519f999bfb2a0fb78a6e4",
-+   "quality": "ok"
++   "duration_ms": 390,
++   "bytes": 2916,
++   "sha256": "68fac6344093ca76a1998c1b293ce4f109c3858dbc9b9a12416b06e2c9a40e9a",
++   "quality": "ok",
++   "carrier": "会、会、会、会、会。",
++   "segments": 5,
++   "seg_cv": 0.132,
++   "asr_pron": "你读会这是一个字",
++   "asr_ok": true
 +  },
 +  {
 +   "text": "学",
@@ -357,10 +439,15 @@ index 0000000..0367cdc
 +   "variant": "default",
 +   "synth_text": "学",
 +   "asset": "chars/5B66__xue2.m4a",
-+   "duration_ms": 380,
-+   "bytes": 2703,
-+   "sha256": "f4182754ef497b895eba9e0b5190bc817cfdaaf791756c362f81e621a96635bc",
-+   "quality": "ok"
++   "duration_ms": 260,
++   "bytes": 2197,
++   "sha256": "c99639f62608119a59efdcbcfa256e298930ab8239aa84abda381cd63e227179",
++   "quality": "ok",
++   "carrier": "学，学，学，学，学。",
++   "segments": 5,
++   "seg_cv": 0.079,
++   "asr_pron": "品读学这是一个字",
++   "asr_ok": true
 +  },
 +  {
 +   "text": "写",
@@ -368,10 +455,15 @@ index 0000000..0367cdc
 +   "variant": "default",
 +   "synth_text": "写",
 +   "asset": "chars/5199__xie3.m4a",
-+   "duration_ms": 480,
-+   "bytes": 3246,
-+   "sha256": "7e6fbbb6709dee77db0e2a7b15e07a409e59bbbbaa07324556cb57320d7ea1b5",
-+   "quality": "ok"
++   "duration_ms": 310,
++   "bytes": 2309,
++   "sha256": "2a3a4c6c991b30e9a51ce1c09bd28bb8d84dc04801365afc2c66ded375be59dc",
++   "quality": "ok",
++   "carrier": "写，写，写，写，写。",
++   "segments": 5,
++   "seg_cv": 0.059,
++   "asr_pron": "信读写这是一个字",
++   "asr_ok": true
 +  },
 +  {
 +   "text": "家",
@@ -379,10 +471,15 @@ index 0000000..0367cdc
 +   "variant": "default",
 +   "synth_text": "家",
 +   "asset": "chars/5BB6__jia1.m4a",
-+   "duration_ms": 300,
-+   "bytes": 2433,
-+   "sha256": "c85e54eabaf93f82fcfb2c664ebe5c3b68736e4d566b379552939b4b45d54eee",
-+   "quality": "ok"
++   "duration_ms": 280,
++   "bytes": 2356,
++   "sha256": "39dce20aae4a7fd8aba1defc4eda074d5948c4d0807370e28d3aed69ea77ab7f",
++   "quality": "ok",
++   "carrier": "家、家、家、家、家。",
++   "segments": 5,
++   "seg_cv": 0.143,
++   "asr_pron": "景读家这是一个字",
++   "asr_ok": true
 +  },
 +  {
 +   "text": "你",
@@ -390,10 +487,15 @@ index 0000000..0367cdc
 +   "variant": "default",
 +   "synth_text": "你",
 +   "asset": "chars/4F60__ni3.m4a",
-+   "duration_ms": 370,
-+   "bytes": 2668,
-+   "sha256": "77e032421c9fe22b35ddaabf33125d5075fb84573fca7d31491b8535dcfb8d46",
-+   "quality": "ok"
++   "duration_ms": 200,
++   "bytes": 1940,
++   "sha256": "f12dbd20b2779b2b4654537a03fbe4f43372f18ffa8c78852f9c27bf30288187",
++   "quality": "ok",
++   "carrier": "你、你、你、你、你。",
++   "segments": 5,
++   "seg_cv": 0.03,
++   "asr_pron": "请读你这是一个字",
++   "asr_ok": true
 +  },
 +  {
 +   "text": "薄",
@@ -401,10 +503,15 @@ index 0000000..0367cdc
 +   "variant": "default",
 +   "synth_text": "博",
 +   "asset": "chars/8584__bo2.m4a",
-+   "duration_ms": 480,
-+   "bytes": 3272,
-+   "sha256": "f3b92d210c2fa71a4e3c4b28cb8057dc9498c98174498be7a8ec54cbdf41e849",
-+   "quality": "ok"
++   "duration_ms": 250,
++   "bytes": 2143,
++   "sha256": "9b75cb46ba053ea65f37533435ae611507f2009392b59fdf4bb94918e5f250d6",
++   "quality": "ok",
++   "carrier": "博、博、博、博、博。",
++   "segments": 5,
++   "seg_cv": 0.074,
++   "asr_pron": "新多波这是一个字",
++   "asr_ok": true
 +  },
 +  {
 +   "text": "呢",
@@ -412,10 +519,15 @@ index 0000000..0367cdc
 +   "variant": "default",
 +   "synth_text": "尼",
 +   "asset": "chars/5462__ni2.m4a",
-+   "duration_ms": 380,
-+   "bytes": 2675,
-+   "sha256": "0f7d95e19b68f16f83d4f65d062d6f028d7056d25eca246fc83d0f6fb81accbd",
-+   "quality": "ok"
++   "duration_ms": 250,
++   "bytes": 2118,
++   "sha256": "7d5fea9807416db1983a3c6c2dc0d333f801e2ec36f55a4b3a5b2360ad79c401",
++   "quality": "ok",
++   "carrier": "尼、尼、尼、尼、尼。",
++   "segments": 5,
++   "seg_cv": 0.133,
++   "asr_pron": "请读你这是一个字",
++   "asr_ok": true
 +  },
 +  {
 +   "text": "罗",
@@ -423,10 +535,15 @@ index 0000000..0367cdc
 +   "variant": "default",
 +   "synth_text": "罗",
 +   "asset": "chars/7F57__luo2.m4a",
-+   "duration_ms": 360,
-+   "bytes": 2683,
-+   "sha256": "3e68ae8cd416521e56e71a4d76fe5941247beb1f3f57206d4d6fb05aa783e07e",
-+   "quality": "ok"
++   "duration_ms": 280,
++   "bytes": 2304,
++   "sha256": "18962da2935dfa21658a3816d46a628895952749bf50469cdff0dc7391538ebb",
++   "quality": "asr_warn",
++   "carrier": "罗，罗，罗，罗，罗。",
++   "segments": 5,
++   "seg_cv": 0.069,
++   "asr_pron": "金多多这是一个字",
++   "asr_ok": false
 +  },
 +  {
 +   "text": "只",
@@ -434,10 +551,15 @@ index 0000000..0367cdc
 +   "variant": "default",
 +   "synth_text": "只",
 +   "asset": "chars/53EA__zhi3.m4a",
-+   "duration_ms": 460,
-+   "bytes": 3027,
-+   "sha256": "e6f73ea6c091d0da8a12a4bef6d43621a5d9945e8a1eb687d700cd4eb86bdc32",
-+   "quality": "ok"
++   "duration_ms": 320,
++   "bytes": 2485,
++   "sha256": "ebe46f068a334d0c65d7d98f1cff0c3aea698d2ebed1c78a11df6f207c278687",
++   "quality": "ok",
++   "carrier": "只、只、只、只、只。",
++   "segments": 5,
++   "seg_cv": 0.08,
++   "asr_pron": "醒读纸这是一个字",
++   "asr_ok": true
 +  },
 +  {
 +   "text": "地",
@@ -445,10 +567,15 @@ index 0000000..0367cdc
 +   "variant": "default",
 +   "synth_text": "地",
 +   "asset": "chars/5730__di4.m4a",
-+   "duration_ms": 260,
-+   "bytes": 2252,
-+   "sha256": "a34415a0974e1df7c9491222e3ec027f3b582ebfd44cfda788eebd0150c31063",
-+   "quality": "ok"
++   "duration_ms": 190,
++   "bytes": 1890,
++   "sha256": "e64757b49906a2fd944c45aac0eaf83082f65f6bc95b449cfd831414ec961e90",
++   "quality": "ok",
++   "carrier": "地、地、地、地、地。",
++   "segments": 5,
++   "seg_cv": 0.064,
++   "asr_pron": "点读地这是一个字",
++   "asr_ok": true
 +  },
 +  {
 +   "text": "佛",
@@ -456,10 +583,15 @@ index 0000000..0367cdc
 +   "variant": "default",
 +   "synth_text": "佛",
 +   "asset": "chars/4F5B__fo2.m4a",
-+   "duration_ms": 470,
-+   "bytes": 3081,
-+   "sha256": "bc07505620717394a1d7b52093383e2bc43d7667797b0e1a14c2511ee6b4e618",
-+   "quality": "ok"
++   "duration_ms": 320,
++   "bytes": 2467,
++   "sha256": "7735ef2b5d722a94a035e677140abb80dc5127144cc5dda91910fae2b76063a7",
++   "quality": "asr_warn",
++   "carrier": "佛，佛，佛，佛，佛。",
++   "segments": 5,
++   "seg_cv": 0.125,
++   "asr_pron": "醒督福这是一个字",
++   "asr_ok": false
 +  },
 +  {
 +   "text": "单",
@@ -468,9 +600,14 @@ index 0000000..0367cdc
 +   "synth_text": "单",
 +   "asset": "chars/5355__dan1.m4a",
 +   "duration_ms": 290,
-+   "bytes": 2392,
-+   "sha256": "9fb92c1d336d81557793f6b7e7b70ef048319b6157075ac7ceadfa17d3945ff6",
-+   "quality": "ok"
++   "bytes": 2313,
++   "sha256": "049822fa1b1a6aaa6c64b51ec499a7fb2c16e58ce38d6dd14d89473cca2944a7",
++   "quality": "asr_warn",
++   "carrier": "单、单、单、单、单。",
++   "segments": 5,
++   "seg_cv": 0.061,
++   "asr_pron": "你都带这是一个字",
++   "asr_ok": false
 +  },
 +  {
 +   "text": "解",
@@ -478,10 +615,15 @@ index 0000000..0367cdc
 +   "variant": "default",
 +   "synth_text": "解",
 +   "asset": "chars/89E3__jie3.m4a",
-+   "duration_ms": 300,
-+   "bytes": 2393,
-+   "sha256": "436971c6e0cbf02d8b6ff2932ed347e0b11b7e5df87d18f1bd2dfb26865ebd4e",
-+   "quality": "ok"
++   "duration_ms": 290,
++   "bytes": 2327,
++   "sha256": "621bbdbc5a96590bb553d9c8c7fc06b82a62b5da553cc135d68074554b6b7835",
++   "quality": "ok",
++   "carrier": "解、解、解、解、解。",
++   "segments": 5,
++   "seg_cv": 0.154,
++   "asr_pron": "信毒解这是一个字",
++   "asr_ok": true
 +  },
 +  {
 +   "text": "查",
@@ -489,10 +631,15 @@ index 0000000..0367cdc
 +   "variant": "default",
 +   "synth_text": "查",
 +   "asset": "chars/67E5__cha2.m4a",
-+   "duration_ms": 480,
-+   "bytes": 3228,
-+   "sha256": "c2b544460affd1f6fd6e9db798f1011d2c932c91a073118648f0598ab6a564e9",
-+   "quality": "ok"
++   "duration_ms": 350,
++   "bytes": 2575,
++   "sha256": "f4ea0179fbf995d97b429aca9b8ff6067c19ee5aef97cee567c149438b840254",
++   "quality": "ok",
++   "carrier": "查、查、查、查、查。",
++   "segments": 5,
++   "seg_cv": 0.041,
++   "asr_pron": "你度差这是一个字",
++   "asr_ok": true
 +  },
 +  {
 +   "text": "曾",
@@ -500,10 +647,15 @@ index 0000000..0367cdc
 +   "variant": "default",
 +   "synth_text": "曾",
 +   "asset": "chars/66FE__ceng2.m4a",
-+   "duration_ms": 370,
-+   "bytes": 2664,
-+   "sha256": "2eec8248a0821e5248b3bb2e98eb160a16a9def96d209c2dd915c6fde56ec9fe",
-+   "quality": "ok"
++   "duration_ms": 480,
++   "bytes": 3108,
++   "sha256": "9f5d7d39c0c43a717f80aac4fe57d3dd89044673ae671001cae0572f86c6699a",
++   "quality": "asr_warn",
++   "carrier": "曾、曾、曾、曾、曾。",
++   "segments": 5,
++   "seg_cv": 0.043,
++   "asr_pron": "听都这是一个字",
++   "asr_ok": false
 +  },
 +  {
 +   "text": "乐",
@@ -511,10 +663,15 @@ index 0000000..0367cdc
 +   "variant": "default",
 +   "synth_text": "乐",
 +   "asset": "chars/4E50__le4.m4a",
-+   "duration_ms": 490,
-+   "bytes": 3206,
-+   "sha256": "90aa2c07dd4babf1786bc11b5af7abb3db4ef0c8d0d254a659659dc2e2a5a82e",
-+   "quality": "ok"
++   "duration_ms": 320,
++   "bytes": 2405,
++   "sha256": "4766311dcb5eb83b0d924ad7bde74822228dac6c3e3f0f598cdbc39d997d3e64",
++   "quality": "ok",
++   "carrier": "乐、乐、乐、乐、乐。",
++   "segments": 5,
++   "seg_cv": 0.067,
++   "asr_pron": "醒独乐这是一个字",
++   "asr_ok": true
 +  },
 +  {
 +   "text": "长",
@@ -522,10 +679,15 @@ index 0000000..0367cdc
 +   "variant": "default",
 +   "synth_text": "长",
 +   "asset": "chars/957F__zhang3.m4a",
-+   "duration_ms": 480,
-+   "bytes": 3249,
-+   "sha256": "6b5ed84bb08b6e407d34d1ab2e4a5ebc468d391491c85a7295ba82fc0f5d9daf",
-+   "quality": "ok"
++   "duration_ms": 330,
++   "bytes": 2377,
++   "sha256": "d070902c7bde751c95356830a740f4156dd6b12cb6da7123ca3e0feccc57de37",
++   "quality": "ok",
++   "carrier": "长、长、长、长、长。",
++   "segments": 5,
++   "seg_cv": 0.089,
++   "asr_pron": "请多掌这是一个字",
++   "asr_ok": true
 +  },
 +  {
 +   "text": "重",
@@ -533,10 +695,15 @@ index 0000000..0367cdc
 +   "variant": "default",
 +   "synth_text": "重",
 +   "asset": "chars/91CD__zhong4.m4a",
-+   "duration_ms": 460,
-+   "bytes": 3034,
-+   "sha256": "9fc5c4868b8f4900a9f111cf9b016f2bb11658125aa9919f71bcc9e8d6d81fa1",
-+   "quality": "ok"
++   "duration_ms": 340,
++   "bytes": 2481,
++   "sha256": "f4ff74aeaf8f098f42a0f6a3315d721d1ceee14663324b12438a40f058de6707",
++   "quality": "ok",
++   "carrier": "重，重，重，重，重。",
++   "segments": 5,
++   "seg_cv": 0.138,
++   "asr_pron": "醒独重这是一个字",
++   "asr_ok": true
 +  },
 +  {
 +   "text": "行",
@@ -544,10 +711,15 @@ index 0000000..0367cdc
 +   "variant": "default",
 +   "synth_text": "行",
 +   "asset": "chars/884C__xing2.m4a",
-+   "duration_ms": 370,
-+   "bytes": 2680,
-+   "sha256": "f92155ce04870a20066be8554e9b5981d269700f3f1c265dddbd6d50783005bc",
-+   "quality": "ok"
++   "duration_ms": 310,
++   "bytes": 2439,
++   "sha256": "73b21580b626c0ee999ea66330626f7f1c2342af00c98535af531a83ab52b24c",
++   "quality": "ok",
++   "carrier": "行，行，行，行，行。",
++   "segments": 5,
++   "seg_cv": 0.024,
++   "asr_pron": "仅独行这是一个字",
++   "asr_ok": true
 +  },
 +  {
 +   "text": "率",
@@ -556,9 +728,14 @@ index 0000000..0367cdc
 +   "synth_text": "率",
 +   "asset": "chars/7387__lv4.m4a",
 +   "duration_ms": 380,
-+   "bytes": 2678,
-+   "sha256": "186ff2c2953e3c581f07f80b6714b7dadf78fc1462ac886a42c9ceaaae67c925",
-+   "quality": "ok"
++   "bytes": 2735,
++   "sha256": "671b6bb60ab2e8eaca8d0143d3af214b78652db0ba4c00504d47f904de863717",
++   "quality": "ok",
++   "carrier": "率、率、率、率、率。",
++   "segments": 5,
++   "seg_cv": 0.195,
++   "asr_pron": "仅读率这是一个字",
++   "asr_ok": true
 +  },
 +  {
 +   "text": "单",
@@ -566,10 +743,15 @@ index 0000000..0367cdc
 +   "variant": "surname",
 +   "synth_text": "善",
 +   "asset": "chars/5355__shan4.m4a",
-+   "duration_ms": 460,
-+   "bytes": 3040,
-+   "sha256": "4ce9a6c789bf6c6f1a83e96015b2611baa40d4cc22774b49b8888044af215500",
-+   "quality": "ok"
++   "duration_ms": 270,
++   "bytes": 2325,
++   "sha256": "24be0ea38350a215c75a14eace03233593bc3f5b9c21897becbdc70115eaae2f",
++   "quality": "ok",
++   "carrier": "善，善，善，善，善。",
++   "segments": 5,
++   "seg_cv": 0.027,
++   "asr_pron": "隐独善这是一个字",
++   "asr_ok": true
 +  },
 +  {
 +   "text": "解",
@@ -577,10 +759,15 @@ index 0000000..0367cdc
 +   "variant": "surname",
 +   "synth_text": "谢",
 +   "asset": "chars/89E3__xie4.m4a",
-+   "duration_ms": 370,
-+   "bytes": 2661,
-+   "sha256": "e5458a27560ccbf487f1ad21eb031163e5a7d392d6fc98d47844d3158b7abdce",
-+   "quality": "ok"
++   "duration_ms": 220,
++   "bytes": 2188,
++   "sha256": "eeabbd7d64444b92fa9a89107e44292ee899cb58813285aff99fa71d0f31b313",
++   "quality": "ok",
++   "carrier": "谢、谢、谢、谢、谢。",
++   "segments": 5,
++   "seg_cv": 0.132,
++   "asr_pron": "醒毒屑这是一个字",
++   "asr_ok": true
 +  },
 +  {
 +   "text": "查",
@@ -588,10 +775,15 @@ index 0000000..0367cdc
 +   "variant": "surname",
 +   "synth_text": "渣",
 +   "asset": "chars/67E5__zha1.m4a",
-+   "duration_ms": 290,
-+   "bytes": 2249,
-+   "sha256": "b3b2a58b4debe2631cb4af9e9366275a91ea5c21220e7aee375028c77e53a436",
-+   "quality": "ok"
++   "duration_ms": 270,
++   "bytes": 2254,
++   "sha256": "b780443936abbfef23f9d8e82020559660478080aeef3e962ec194c30942bc5e",
++   "quality": "ok",
++   "carrier": "渣、渣、渣、渣、渣。",
++   "segments": 5,
++   "seg_cv": 0.075,
++   "asr_pron": "印度渣这是一个字",
++   "asr_ok": true
 +  },
 +  {
 +   "text": "乐",
@@ -599,10 +791,15 @@ index 0000000..0367cdc
 +   "variant": "surname",
 +   "synth_text": "月",
 +   "asset": "chars/4E50__yue4.m4a",
-+   "duration_ms": 700,
-+   "bytes": 3990,
-+   "sha256": "f9abde371eea6dd69904d00bcc7519fe4e54fdc3a2a76c2ecb9d20aba4ffcedc",
-+   "quality": "ok"
++   "duration_ms": 270,
++   "bytes": 2171,
++   "sha256": "7d34b9b81250a91fc54f4a87a408e7dc9c73d1c5b2054ce1763206074586c66f",
++   "quality": "ok",
++   "carrier": "月、月、月、月、月。",
++   "segments": 5,
++   "seg_cv": 0.061,
++   "asr_pron": "仅读月这是一个字",
++   "asr_ok": true
 +  },
 +  {
 +   "text": "曾",
@@ -610,20 +807,25 @@ index 0000000..0367cdc
 +   "variant": "surname",
 +   "synth_text": "增",
 +   "asset": "chars/66FE__zeng1.m4a",
-+   "duration_ms": 360,
-+   "bytes": 2682,
-+   "sha256": "b83b5c5b2d304139be2513395a14c3b420be5e4ec48faa56b5c822f86316c338",
-+   "quality": "ok"
++   "duration_ms": 230,
++   "bytes": 2065,
++   "sha256": "f1ab4fdb8909db950c1dc741063c31928e1bc91ccbc1ddfc0971c06d58789eec",
++   "quality": "asr_warn",
++   "carrier": "增、增、增、增、增。",
++   "segments": 5,
++   "seg_cv": 0.087,
++   "asr_pron": "喜嘟多这是一个字",
++   "asr_ok": false
 +  }
 + ]
 +}
 diff --git a/app/src/main/assets/audio/manifest.sha256 b/app/src/main/assets/audio/manifest.sha256
 new file mode 100644
-index 0000000..ad71a72
+index 0000000..e116734
 --- /dev/null
 +++ b/app/src/main/assets/audio/manifest.sha256
 @@ -0,0 +1 @@
-+d17b56f9b258472b8b82b0157200c64e2ec3efcce6aa05b6ec8ef7cfc1589ec3
++7404edb3c8dd2ab85d2945a12d805cf346575fc8b038947fb4ad22a9386e8d4b
 diff --git a/app/src/main/assets/library/polyphones.tsv b/app/src/main/assets/library/polyphones.tsv
 new file mode 100644
 index 0000000..62e268d
@@ -10848,16 +11050,16 @@ index ffd2ea0..a527256 100644
      <string name="settings_pick_failed">读取图片失败，换一张试试</string>
 diff --git a/docs/audio-samples/index.html b/docs/audio-samples/index.html
 new file mode 100644
-index 0000000..7fa1a38
+index 0000000..25dcfc3
 --- /dev/null
 +++ b/docs/audio-samples/index.html
-@@ -0,0 +1,471 @@
+@@ -0,0 +1,515 @@
 +<!doctype html><html lang="zh-CN"><head><meta charset="utf-8">
 +<meta name="viewport" content="width=device-width,initial-scale=1">
 +<title>MeloTTS 样音试听 · easy-word</title>
 +<style>
 +body{font-family:-apple-system,"Noto Sans SC","Microsoft YaHei",sans-serif;margin:0;background:#f6f7f9;color:#222}
-+.wrap{max-width:1100px;margin:0 auto;padding:24px}
++.wrap{max-width:1180px;margin:0 auto;padding:24px}
 +h1{font-size:24px;margin:0 0 6px}
 +.sub{color:#666;font-size:14px;line-height:1.7}
 +.card{background:#fff;border-radius:10px;padding:16px;margin:16px 0;box-shadow:0 1px 3px rgba(0,0,0,.06)}
@@ -10873,468 +11075,511 @@ index 0000000..7fa1a38
 +.tag.place{background:#e8f5e9;color:#2e7d32}
 +audio{height:32px;max-width:220px}
 +.note{background:#fff8e1;border-left:4px solid #f0b429;padding:10px 14px;border-radius:6px;color:#5d4a00;font-size:13px;line-height:1.7}
++.ok{color:#2e7d32;font-weight:600}.warn{color:#c62828;font-weight:600}.muted{color:#999}
 +code{background:#f1f3f5;padding:1px 5px;border-radius:4px}
 +</style></head><body><div class="wrap">
 +<h1>MeloTTS 样音试听</h1>
-+<div class="sub">43 条单字样音，用于确认音质、格式与命名。多音字用同音字借音生成（例：单 shàn 用“善”），音频里只包含目标音节。</div>
++<div class="sub">43 条单字样音。每条音频只包含目标字本身：载体是“字、字、字、字、字。”，取中间一次发音，不会混进其他字。</div>
 +<div class="grid">
 +<div class="card"><div class="k">样音数量</div><div class="v">43 条</div></div>
-+<div class="card"><div class="k">M4A（AAC 32k）</div><div class="v">118 KB，平均 2804 B/条</div></div>
-+<div class="card"><div class="k">OGG（Opus 24k）</div><div class="v">61 KB，平均 1452 B/条</div></div>
-+<div class="card"><div class="k">3500 字估算（M4A）</div><div class="v">约 9.4 MB</div></div>
-+<div class="card"><div class="k">3500 字估算（OGG）</div><div class="v">约 4.8 MB</div></div>
++<div class="card"><div class="k">M4A（AAC 32k）</div><div class="v">101 KB，平均 2408 B/条</div></div>
++<div class="card"><div class="k">OGG（Opus 32k）</div><div class="v">61 KB，平均 1459 B/条</div></div>
++<div class="card"><div class="k">3500 字估算（M4A）</div><div class="v">约 8.0 MB</div></div>
++<div class="card"><div class="k">ASR 读音校验</div><div class="v">通过 35 · 待人工听 8</div></div>
 +</div>
 +<div class="note">
-+<b>估算口径：</b>M4A 平均 2804 字节/条 × 3500 ≈ 9.4 MB，加上多音字变体约 30 条，整体约 9.4 MB。音频本身已是压缩格式，且会以 <code>noCompress</code> 方式原样进 APK，压缩后增量预计约 10 MB。
-+<br><b>模型：</b>MeloTTS Chinese+English (ONNX)，MIT (MyShell.ai)，运行时 sherpa-onnx 2.0.3；校验和与生成参数见 <code>app/src/main/assets/audio/manifest.json</code>。
-+<br><b>文件：</b>音频全部在压缩包内 <code>audio/</code> 目录（M4A 与 OGG 同名、扩展名不同），本页用相对路径引用，解压后直接双击 <code>index.html</code> 即可离线试听，无需起服务。
++<b>这一版怎么切的：</b>旧版用“字。这是一个字。”做载体，所有样音都读成了“这是一”。原因是句首孤立单字被读得极短甚至吞掉，旧规则又把后面的“这是”当成目标字。现在载体改成“字、字、字、字、字。”，整段只有目标字，取中间一次发音；要求至少 4 段、段长离散度 CV ≤ 0.4。
++<br><b>内容校验：</b>“载体段数 / CV”是结构校验；ASR 列是用 paraformer 识别“请读X。这是一个字。”后核对声韵母，通过=读音对得上，待人工听=ASR 没听准（不代表读错，听一下更稳）。
++<br><b>格式：</b>M4A 单声道 24000 Hz AAC-LC，OGG 为 Opus 对比版；解压后直接双击 <code>index.html</code> 即可离线试听。
 +</div>
-+<table><thead><tr><th>字</th><th>拼音</th><th>变体</th><th>合成用字</th><th>时长</th><th>M4A 试听</th><th>OGG 试听</th><th>大小</th></tr></thead><tbody>
++<table><thead><tr><th>字</th><th>拼音</th><th>变体</th><th>合成用字</th><th>时长</th><th>结构校验</th><th>ASR</th><th>M4A 试听</th><th>OGG 试听</th><th>大小</th></tr></thead><tbody>
 +<tr>
 +<td class="ch">一</td>
 +<td class="pin">yī</td>
 +<td><span class="tag">默认</span></td>
 +<td class="pin">一</td>
-+<td>470 ms</td>
++<td>220 ms</td>
++<td>5 段 / CV 0.087</td>
++<td><span class="ok">通过</span></td>
 +<td><audio controls preload="none" src="audio/4E00__yi1.m4a"></audio></td>
 +<td><audio controls preload="none" src="audio/4E00__yi1.ogg"></audio></td>
-+<td>3089 B</td>
-+</tr>
-+<tr>
++<td>2244 B</td>
++</tr><tr>
 +<td class="ch">二</td>
 +<td class="pin">èr</td>
 +<td><span class="tag">默认</span></td>
 +<td class="pin">二</td>
-+<td>460 ms</td>
++<td>300 ms</td>
++<td>5 段 / CV 0.151</td>
++<td><span class="ok">通过</span></td>
 +<td><audio controls preload="none" src="audio/4E8C__er4.m4a"></audio></td>
 +<td><audio controls preload="none" src="audio/4E8C__er4.ogg"></audio></td>
-+<td>3053 B</td>
-+</tr>
-+<tr>
++<td>2394 B</td>
++</tr><tr>
 +<td class="ch">人</td>
 +<td class="pin">rén</td>
 +<td><span class="tag">默认</span></td>
 +<td class="pin">人</td>
-+<td>390 ms</td>
++<td>430 ms</td>
++<td>5 段 / CV 0.083</td>
++<td><span class="ok">通过</span></td>
 +<td><audio controls preload="none" src="audio/4EBA__ren2.m4a"></audio></td>
 +<td><audio controls preload="none" src="audio/4EBA__ren2.ogg"></audio></td>
-+<td>2891 B</td>
-+</tr>
-+<tr>
++<td>2942 B</td>
++</tr><tr>
 +<td class="ch">好</td>
 +<td class="pin">hǎo</td>
 +<td><span class="tag">默认</span></td>
 +<td class="pin">好</td>
-+<td>380 ms</td>
++<td>310 ms</td>
++<td>5 段 / CV 0.032</td>
++<td><span class="ok">通过</span></td>
 +<td><audio controls preload="none" src="audio/597D__hao3.m4a"></audio></td>
 +<td><audio controls preload="none" src="audio/597D__hao3.ogg"></audio></td>
-+<td>2688 B</td>
-+</tr>
-+<tr>
++<td>2421 B</td>
++</tr><tr>
 +<td class="ch">大</td>
 +<td class="pin">dà</td>
 +<td><span class="tag">默认</span></td>
 +<td class="pin">大</td>
-+<td>370 ms</td>
++<td>240 ms</td>
++<td>5 段 / CV 0.025</td>
++<td><span class="ok">通过</span></td>
 +<td><audio controls preload="none" src="audio/5927__da4.m4a"></audio></td>
 +<td><audio controls preload="none" src="audio/5927__da4.ogg"></audio></td>
-+<td>2706 B</td>
-+</tr>
-+<tr>
++<td>2127 B</td>
++</tr><tr>
 +<td class="ch">女</td>
 +<td class="pin">nǚ</td>
 +<td><span class="tag">默认</span></td>
 +<td class="pin">女</td>
-+<td>360 ms</td>
++<td>280 ms</td>
++<td>5 段 / CV 0.208</td>
++<td><span class="warn">待人工听</span></td>
 +<td><audio controls preload="none" src="audio/5973__nv3.m4a"></audio></td>
 +<td><audio controls preload="none" src="audio/5973__nv3.ogg"></audio></td>
-+<td>2683 B</td>
-+</tr>
-+<tr>
++<td>2334 B</td>
++</tr><tr>
 +<td class="ch">绿</td>
 +<td class="pin">lǜ</td>
 +<td><span class="tag">默认</span></td>
 +<td class="pin">绿</td>
-+<td>390 ms</td>
++<td>360 ms</td>
++<td>5 段 / CV 0.165</td>
++<td><span class="ok">通过</span></td>
 +<td><audio controls preload="none" src="audio/7EFF__lv4.m4a"></audio></td>
 +<td><audio controls preload="none" src="audio/7EFF__lv4.ogg"></audio></td>
-+<td>2915 B</td>
-+</tr>
-+<tr>
++<td>2597 B</td>
++</tr><tr>
 +<td class="ch">去</td>
 +<td class="pin">qù</td>
 +<td><span class="tag">默认</span></td>
 +<td class="pin">去</td>
-+<td>300 ms</td>
++<td>430 ms</td>
++<td>5 段 / CV 0.192</td>
++<td><span class="ok">通过</span></td>
 +<td><audio controls preload="none" src="audio/53BB__qu4.m4a"></audio></td>
 +<td><audio controls preload="none" src="audio/53BB__qu4.ogg"></audio></td>
-+<td>2376 B</td>
-+</tr>
-+<tr>
++<td>3061 B</td>
++</tr><tr>
 +<td class="ch">妈</td>
 +<td class="pin">mā</td>
 +<td><span class="tag">默认</span></td>
 +<td class="pin">妈</td>
-+<td>480 ms</td>
++<td>330 ms</td>
++<td>5 段 / CV 0.133</td>
++<td><span class="ok">通过</span></td>
 +<td><audio controls preload="none" src="audio/5988__ma1.m4a"></audio></td>
 +<td><audio controls preload="none" src="audio/5988__ma1.ogg"></audio></td>
-+<td>3254 B</td>
-+</tr>
-+<tr>
++<td>2505 B</td>
++</tr><tr>
 +<td class="ch">麻</td>
 +<td class="pin">má</td>
 +<td><span class="tag">默认</span></td>
 +<td class="pin">麻</td>
-+<td>470 ms</td>
++<td>280 ms</td>
++<td>5 段 / CV 0.08</td>
++<td><span class="ok">通过</span></td>
 +<td><audio controls preload="none" src="audio/9EBB__ma2.m4a"></audio></td>
 +<td><audio controls preload="none" src="audio/9EBB__ma2.ogg"></audio></td>
-+<td>3085 B</td>
-+</tr>
-+<tr>
++<td>2325 B</td>
++</tr><tr>
 +<td class="ch">马</td>
 +<td class="pin">mǎ</td>
 +<td><span class="tag">默认</span></td>
 +<td class="pin">马</td>
-+<td>300 ms</td>
++<td>270 ms</td>
++<td>5 段 / CV 0.149</td>
++<td><span class="warn">待人工听</span></td>
 +<td><audio controls preload="none" src="audio/9A6C__ma3.m4a"></audio></td>
 +<td><audio controls preload="none" src="audio/9A6C__ma3.ogg"></audio></td>
-+<td>2322 B</td>
-+</tr>
-+<tr>
++<td>2344 B</td>
++</tr><tr>
 +<td class="ch">骂</td>
 +<td class="pin">mà</td>
 +<td><span class="tag">默认</span></td>
 +<td class="pin">骂</td>
-+<td>460 ms</td>
++<td>370 ms</td>
++<td>5 段 / CV 0.078</td>
++<td><span class="ok">通过</span></td>
 +<td><audio controls preload="none" src="audio/9A82__ma4.m4a"></audio></td>
 +<td><audio controls preload="none" src="audio/9A82__ma4.ogg"></audio></td>
-+<td>3020 B</td>
-+</tr>
-+<tr>
++<td>2676 B</td>
++</tr><tr>
 +<td class="ch">知</td>
 +<td class="pin">zhī</td>
 +<td><span class="tag">默认</span></td>
 +<td class="pin">知</td>
-+<td>360 ms</td>
++<td>260 ms</td>
++<td>5 段 / CV 0.018</td>
++<td><span class="ok">通过</span></td>
 +<td><audio controls preload="none" src="audio/77E5__zhi1.m4a"></audio></td>
 +<td><audio controls preload="none" src="audio/77E5__zhi1.ogg"></audio></td>
-+<td>2693 B</td>
-+</tr>
-+<tr>
++<td>2290 B</td>
++</tr><tr>
 +<td class="ch">吃</td>
 +<td class="pin">chī</td>
 +<td><span class="tag">默认</span></td>
 +<td class="pin">吃</td>
-+<td>380 ms</td>
++<td>330 ms</td>
++<td>5 段 / CV 0.063</td>
++<td><span class="ok">通过</span></td>
 +<td><audio controls preload="none" src="audio/5403__chi1.m4a"></audio></td>
 +<td><audio controls preload="none" src="audio/5403__chi1.ogg"></audio></td>
-+<td>2683 B</td>
-+</tr>
-+<tr>
++<td>2557 B</td>
++</tr><tr>
 +<td class="ch">是</td>
 +<td class="pin">shì</td>
 +<td><span class="tag">默认</span></td>
 +<td class="pin">是</td>
-+<td>240 ms</td>
++<td>340 ms</td>
++<td>5 段 / CV 0.027</td>
++<td><span class="ok">通过</span></td>
 +<td><audio controls preload="none" src="audio/662F__shi4.m4a"></audio></td>
 +<td><audio controls preload="none" src="audio/662F__shi4.ogg"></audio></td>
-+<td>2170 B</td>
-+</tr>
-+<tr>
++<td>2515 B</td>
++</tr><tr>
 +<td class="ch">儿</td>
 +<td class="pin">ér</td>
 +<td><span class="tag">默认</span></td>
 +<td class="pin">儿</td>
-+<td>460 ms</td>
++<td>310 ms</td>
++<td>5 段 / CV 0.152</td>
++<td><span class="ok">通过</span></td>
 +<td><audio controls preload="none" src="audio/513F__er2.m4a"></audio></td>
 +<td><audio controls preload="none" src="audio/513F__er2.ogg"></audio></td>
-+<td>3015 B</td>
-+</tr>
-+<tr>
++<td>2450 B</td>
++</tr><tr>
 +<td class="ch">安</td>
 +<td class="pin">ān</td>
 +<td><span class="tag">默认</span></td>
 +<td class="pin">安</td>
-+<td>380 ms</td>
++<td>240 ms</td>
++<td>5 段 / CV 0.043</td>
++<td><span class="warn">待人工听</span></td>
 +<td><audio controls preload="none" src="audio/5B89__an1.m4a"></audio></td>
 +<td><audio controls preload="none" src="audio/5B89__an1.ogg"></audio></td>
-+<td>2677 B</td>
-+</tr>
-+<tr>
++<td>2169 B</td>
++</tr><tr>
 +<td class="ch">我</td>
 +<td class="pin">wǒ</td>
 +<td><span class="tag">默认</span></td>
 +<td class="pin">我</td>
-+<td>290 ms</td>
++<td>350 ms</td>
++<td>5 段 / CV 0.057</td>
++<td><span class="ok">通过</span></td>
 +<td><audio controls preload="none" src="audio/6211__wo3.m4a"></audio></td>
 +<td><audio controls preload="none" src="audio/6211__wo3.ogg"></audio></td>
-+<td>2370 B</td>
-+</tr>
-+<tr>
++<td>2694 B</td>
++</tr><tr>
 +<td class="ch">会</td>
 +<td class="pin">huì</td>
 +<td><span class="tag">默认</span></td>
 +<td class="pin">会</td>
-+<td>380 ms</td>
++<td>390 ms</td>
++<td>5 段 / CV 0.132</td>
++<td><span class="ok">通过</span></td>
 +<td><audio controls preload="none" src="audio/4F1A__hui4.m4a"></audio></td>
 +<td><audio controls preload="none" src="audio/4F1A__hui4.ogg"></audio></td>
-+<td>2676 B</td>
-+</tr>
-+<tr>
++<td>2916 B</td>
++</tr><tr>
 +<td class="ch">学</td>
 +<td class="pin">xué</td>
 +<td><span class="tag">默认</span></td>
 +<td class="pin">学</td>
-+<td>380 ms</td>
++<td>260 ms</td>
++<td>5 段 / CV 0.079</td>
++<td><span class="ok">通过</span></td>
 +<td><audio controls preload="none" src="audio/5B66__xue2.m4a"></audio></td>
 +<td><audio controls preload="none" src="audio/5B66__xue2.ogg"></audio></td>
-+<td>2703 B</td>
-+</tr>
-+<tr>
++<td>2197 B</td>
++</tr><tr>
 +<td class="ch">写</td>
 +<td class="pin">xiě</td>
 +<td><span class="tag">默认</span></td>
 +<td class="pin">写</td>
-+<td>480 ms</td>
++<td>310 ms</td>
++<td>5 段 / CV 0.059</td>
++<td><span class="ok">通过</span></td>
 +<td><audio controls preload="none" src="audio/5199__xie3.m4a"></audio></td>
 +<td><audio controls preload="none" src="audio/5199__xie3.ogg"></audio></td>
-+<td>3246 B</td>
-+</tr>
-+<tr>
++<td>2309 B</td>
++</tr><tr>
 +<td class="ch">家</td>
 +<td class="pin">jiā</td>
 +<td><span class="tag">默认</span></td>
 +<td class="pin">家</td>
-+<td>300 ms</td>
++<td>280 ms</td>
++<td>5 段 / CV 0.143</td>
++<td><span class="ok">通过</span></td>
 +<td><audio controls preload="none" src="audio/5BB6__jia1.m4a"></audio></td>
 +<td><audio controls preload="none" src="audio/5BB6__jia1.ogg"></audio></td>
-+<td>2433 B</td>
-+</tr>
-+<tr>
++<td>2356 B</td>
++</tr><tr>
 +<td class="ch">你</td>
 +<td class="pin">nǐ</td>
 +<td><span class="tag">默认</span></td>
 +<td class="pin">你</td>
-+<td>370 ms</td>
++<td>200 ms</td>
++<td>5 段 / CV 0.03</td>
++<td><span class="ok">通过</span></td>
 +<td><audio controls preload="none" src="audio/4F60__ni3.m4a"></audio></td>
 +<td><audio controls preload="none" src="audio/4F60__ni3.ogg"></audio></td>
-+<td>2668 B</td>
-+</tr>
-+<tr>
++<td>1940 B</td>
++</tr><tr>
 +<td class="ch">薄</td>
 +<td class="pin">bó</td>
 +<td><span class="tag">默认</span></td>
 +<td class="pin">博</td>
-+<td>480 ms</td>
++<td>250 ms</td>
++<td>5 段 / CV 0.074</td>
++<td><span class="ok">通过</span></td>
 +<td><audio controls preload="none" src="audio/8584__bo2.m4a"></audio></td>
 +<td><audio controls preload="none" src="audio/8584__bo2.ogg"></audio></td>
-+<td>3272 B</td>
-+</tr>
-+<tr>
++<td>2143 B</td>
++</tr><tr>
 +<td class="ch">呢</td>
 +<td class="pin">ní</td>
 +<td><span class="tag">默认</span></td>
 +<td class="pin">尼</td>
-+<td>380 ms</td>
++<td>250 ms</td>
++<td>5 段 / CV 0.133</td>
++<td><span class="ok">通过</span></td>
 +<td><audio controls preload="none" src="audio/5462__ni2.m4a"></audio></td>
 +<td><audio controls preload="none" src="audio/5462__ni2.ogg"></audio></td>
-+<td>2675 B</td>
-+</tr>
-+<tr>
++<td>2118 B</td>
++</tr><tr>
 +<td class="ch">罗</td>
 +<td class="pin">luó</td>
 +<td><span class="tag">默认</span></td>
 +<td class="pin">罗</td>
-+<td>360 ms</td>
++<td>280 ms</td>
++<td>5 段 / CV 0.069</td>
++<td><span class="warn">待人工听</span></td>
 +<td><audio controls preload="none" src="audio/7F57__luo2.m4a"></audio></td>
 +<td><audio controls preload="none" src="audio/7F57__luo2.ogg"></audio></td>
-+<td>2683 B</td>
-+</tr>
-+<tr>
++<td>2304 B</td>
++</tr><tr>
 +<td class="ch">只</td>
 +<td class="pin">zhǐ</td>
 +<td><span class="tag">默认</span></td>
 +<td class="pin">只</td>
-+<td>460 ms</td>
++<td>320 ms</td>
++<td>5 段 / CV 0.08</td>
++<td><span class="ok">通过</span></td>
 +<td><audio controls preload="none" src="audio/53EA__zhi3.m4a"></audio></td>
 +<td><audio controls preload="none" src="audio/53EA__zhi3.ogg"></audio></td>
-+<td>3027 B</td>
-+</tr>
-+<tr>
++<td>2485 B</td>
++</tr><tr>
 +<td class="ch">地</td>
 +<td class="pin">dì</td>
 +<td><span class="tag">默认</span></td>
 +<td class="pin">地</td>
-+<td>260 ms</td>
++<td>190 ms</td>
++<td>5 段 / CV 0.064</td>
++<td><span class="ok">通过</span></td>
 +<td><audio controls preload="none" src="audio/5730__di4.m4a"></audio></td>
 +<td><audio controls preload="none" src="audio/5730__di4.ogg"></audio></td>
-+<td>2252 B</td>
-+</tr>
-+<tr>
++<td>1890 B</td>
++</tr><tr>
 +<td class="ch">佛</td>
 +<td class="pin">fó</td>
 +<td><span class="tag">默认</span></td>
 +<td class="pin">佛</td>
-+<td>470 ms</td>
++<td>320 ms</td>
++<td>5 段 / CV 0.125</td>
++<td><span class="warn">待人工听</span></td>
 +<td><audio controls preload="none" src="audio/4F5B__fo2.m4a"></audio></td>
 +<td><audio controls preload="none" src="audio/4F5B__fo2.ogg"></audio></td>
-+<td>3081 B</td>
-+</tr>
-+<tr>
++<td>2467 B</td>
++</tr><tr>
 +<td class="ch">单</td>
 +<td class="pin">dān</td>
 +<td><span class="tag">默认</span></td>
 +<td class="pin">单</td>
 +<td>290 ms</td>
++<td>5 段 / CV 0.061</td>
++<td><span class="warn">待人工听</span></td>
 +<td><audio controls preload="none" src="audio/5355__dan1.m4a"></audio></td>
 +<td><audio controls preload="none" src="audio/5355__dan1.ogg"></audio></td>
-+<td>2392 B</td>
-+</tr>
-+<tr>
++<td>2313 B</td>
++</tr><tr>
 +<td class="ch">解</td>
 +<td class="pin">jiě</td>
 +<td><span class="tag">默认</span></td>
 +<td class="pin">解</td>
-+<td>300 ms</td>
++<td>290 ms</td>
++<td>5 段 / CV 0.154</td>
++<td><span class="ok">通过</span></td>
 +<td><audio controls preload="none" src="audio/89E3__jie3.m4a"></audio></td>
 +<td><audio controls preload="none" src="audio/89E3__jie3.ogg"></audio></td>
-+<td>2393 B</td>
-+</tr>
-+<tr>
++<td>2327 B</td>
++</tr><tr>
 +<td class="ch">查</td>
 +<td class="pin">chá</td>
 +<td><span class="tag">默认</span></td>
 +<td class="pin">查</td>
-+<td>480 ms</td>
++<td>350 ms</td>
++<td>5 段 / CV 0.041</td>
++<td><span class="ok">通过</span></td>
 +<td><audio controls preload="none" src="audio/67E5__cha2.m4a"></audio></td>
 +<td><audio controls preload="none" src="audio/67E5__cha2.ogg"></audio></td>
-+<td>3228 B</td>
-+</tr>
-+<tr>
++<td>2575 B</td>
++</tr><tr>
 +<td class="ch">曾</td>
 +<td class="pin">céng</td>
 +<td><span class="tag">默认</span></td>
 +<td class="pin">曾</td>
-+<td>370 ms</td>
++<td>480 ms</td>
++<td>5 段 / CV 0.043</td>
++<td><span class="warn">待人工听</span></td>
 +<td><audio controls preload="none" src="audio/66FE__ceng2.m4a"></audio></td>
 +<td><audio controls preload="none" src="audio/66FE__ceng2.ogg"></audio></td>
-+<td>2664 B</td>
-+</tr>
-+<tr>
++<td>3108 B</td>
++</tr><tr>
 +<td class="ch">乐</td>
 +<td class="pin">lè</td>
 +<td><span class="tag">默认</span></td>
 +<td class="pin">乐</td>
-+<td>490 ms</td>
++<td>320 ms</td>
++<td>5 段 / CV 0.067</td>
++<td><span class="ok">通过</span></td>
 +<td><audio controls preload="none" src="audio/4E50__le4.m4a"></audio></td>
 +<td><audio controls preload="none" src="audio/4E50__le4.ogg"></audio></td>
-+<td>3206 B</td>
-+</tr>
-+<tr>
++<td>2405 B</td>
++</tr><tr>
 +<td class="ch">长</td>
 +<td class="pin">zhǎng</td>
 +<td><span class="tag">默认</span></td>
 +<td class="pin">长</td>
-+<td>480 ms</td>
++<td>330 ms</td>
++<td>5 段 / CV 0.089</td>
++<td><span class="ok">通过</span></td>
 +<td><audio controls preload="none" src="audio/957F__zhang3.m4a"></audio></td>
 +<td><audio controls preload="none" src="audio/957F__zhang3.ogg"></audio></td>
-+<td>3249 B</td>
-+</tr>
-+<tr>
++<td>2377 B</td>
++</tr><tr>
 +<td class="ch">重</td>
 +<td class="pin">zhòng</td>
 +<td><span class="tag">默认</span></td>
 +<td class="pin">重</td>
-+<td>460 ms</td>
++<td>340 ms</td>
++<td>5 段 / CV 0.138</td>
++<td><span class="ok">通过</span></td>
 +<td><audio controls preload="none" src="audio/91CD__zhong4.m4a"></audio></td>
 +<td><audio controls preload="none" src="audio/91CD__zhong4.ogg"></audio></td>
-+<td>3034 B</td>
-+</tr>
-+<tr>
++<td>2481 B</td>
++</tr><tr>
 +<td class="ch">行</td>
 +<td class="pin">xíng</td>
 +<td><span class="tag">默认</span></td>
 +<td class="pin">行</td>
-+<td>370 ms</td>
++<td>310 ms</td>
++<td>5 段 / CV 0.024</td>
++<td><span class="ok">通过</span></td>
 +<td><audio controls preload="none" src="audio/884C__xing2.m4a"></audio></td>
 +<td><audio controls preload="none" src="audio/884C__xing2.ogg"></audio></td>
-+<td>2680 B</td>
-+</tr>
-+<tr>
++<td>2439 B</td>
++</tr><tr>
 +<td class="ch">率</td>
 +<td class="pin">lǜ</td>
 +<td><span class="tag">默认</span></td>
 +<td class="pin">率</td>
 +<td>380 ms</td>
++<td>5 段 / CV 0.195</td>
++<td><span class="ok">通过</span></td>
 +<td><audio controls preload="none" src="audio/7387__lv4.m4a"></audio></td>
 +<td><audio controls preload="none" src="audio/7387__lv4.ogg"></audio></td>
-+<td>2678 B</td>
-+</tr>
-+<tr>
++<td>2735 B</td>
++</tr><tr>
 +<td class="ch">单</td>
 +<td class="pin">shàn</td>
-+<td><span class="tag surname">姓氏/多音</span></td>
++<td><span class="tag surname">姓氏</span></td>
 +<td class="pin">善</td>
-+<td>460 ms</td>
++<td>270 ms</td>
++<td>5 段 / CV 0.027</td>
++<td><span class="ok">通过</span></td>
 +<td><audio controls preload="none" src="audio/5355__shan4.m4a"></audio></td>
 +<td><audio controls preload="none" src="audio/5355__shan4.ogg"></audio></td>
-+<td>3040 B</td>
-+</tr>
-+<tr>
++<td>2325 B</td>
++</tr><tr>
 +<td class="ch">解</td>
 +<td class="pin">xiè</td>
-+<td><span class="tag surname">姓氏/多音</span></td>
++<td><span class="tag surname">姓氏</span></td>
 +<td class="pin">谢</td>
-+<td>370 ms</td>
++<td>220 ms</td>
++<td>5 段 / CV 0.132</td>
++<td><span class="ok">通过</span></td>
 +<td><audio controls preload="none" src="audio/89E3__xie4.m4a"></audio></td>
 +<td><audio controls preload="none" src="audio/89E3__xie4.ogg"></audio></td>
-+<td>2661 B</td>
-+</tr>
-+<tr>
++<td>2188 B</td>
++</tr><tr>
 +<td class="ch">查</td>
 +<td class="pin">zhā</td>
-+<td><span class="tag surname">姓氏/多音</span></td>
++<td><span class="tag surname">姓氏</span></td>
 +<td class="pin">渣</td>
-+<td>290 ms</td>
++<td>270 ms</td>
++<td>5 段 / CV 0.075</td>
++<td><span class="ok">通过</span></td>
 +<td><audio controls preload="none" src="audio/67E5__zha1.m4a"></audio></td>
 +<td><audio controls preload="none" src="audio/67E5__zha1.ogg"></audio></td>
-+<td>2249 B</td>
-+</tr>
-+<tr>
++<td>2254 B</td>
++</tr><tr>
 +<td class="ch">乐</td>
 +<td class="pin">yuè</td>
-+<td><span class="tag surname">姓氏/多音</span></td>
++<td><span class="tag surname">姓氏</span></td>
 +<td class="pin">月</td>
-+<td>700 ms</td>
++<td>270 ms</td>
++<td>5 段 / CV 0.061</td>
++<td><span class="ok">通过</span></td>
 +<td><audio controls preload="none" src="audio/4E50__yue4.m4a"></audio></td>
 +<td><audio controls preload="none" src="audio/4E50__yue4.ogg"></audio></td>
-+<td>3990 B</td>
-+</tr>
-+<tr>
++<td>2171 B</td>
++</tr><tr>
 +<td class="ch">曾</td>
 +<td class="pin">zēng</td>
-+<td><span class="tag surname">姓氏/多音</span></td>
++<td><span class="tag surname">姓氏</span></td>
 +<td class="pin">增</td>
-+<td>360 ms</td>
++<td>230 ms</td>
++<td>5 段 / CV 0.087</td>
++<td><span class="warn">待人工听</span></td>
 +<td><audio controls preload="none" src="audio/66FE__zeng1.m4a"></audio></td>
 +<td><audio controls preload="none" src="audio/66FE__zeng1.ogg"></audio></td>
-+<td>2682 B</td>
++<td>2065 B</td>
 +</tr>
 +</tbody></table>
-+<p class="sub">听完后确认：1) 音质是否自然；2) 单音节是否完整；3) 选 M4A 还是 OGG；4) 是否按此命名批量生成 3500 字。</p>
 +</div></body></html>
-\ No newline at end of file
 diff --git a/docs/tts-audio-melotts.md b/docs/tts-audio-melotts.md
 new file mode 100644
-index 0000000..405686b
+index 0000000..7b9e11f
 --- /dev/null
 +++ b/docs/tts-audio-melotts.md
-@@ -0,0 +1,345 @@
-+# MeloTTS 预置音频方案（样音已生成）
+@@ -0,0 +1,383 @@
++# MeloTTS 预置音频方案（样音已按新方法重做）
 +
-+> 日期：2026-12-17
-+> 状态：43 条样音已生成，等试听确认后批量生成 3500 字
-+> 试听页：[docs/audio-samples/index.html](audio-samples/index.html)
++> 日期：2026-12-18
++> 状态：第一版样音切片有误（全部读成“这是一”），已改为“重复单字载体”并重出 43 条，等试听确认后批量生成 3500 字
++> 试听包：[docs/audio-samples.zip](audio-samples.zip)（解压后双击 `index.html`）
 +
 +---
 +
@@ -11345,14 +11590,14 @@ index 0000000..405686b
 +| 模型 | MeloTTS 中文+英文模型 `vits-melo-tts-zh_en` 的 ONNX 版（MyShell.ai，MIT） |
 +| 运行时 | sherpa-onnx 2.0.3，CPU 4 线程，单条约 0.1~0.2 秒 |
 +| 音频格式 | **M4A / AAC-LC，单声道 24 kHz，32 kbps**（Android 兼容性最好） |
-+| 备选格式 | OGG / Opus，单声道 24 kbps，体积约为 M4A 的 50%，但老机型兼容性略差 |
++| 备选格式 | OGG / Opus，单声道 24 kbps，体积约为 M4A 的 60% |
 +| 命名 | `chars/<Unicode 码点>__<数字声调>.m4a`，例如 `5355__shan4.m4a` |
 +| 资源目录 | `app/src/main/assets/audio/`（`chars/`、`manifest.json`、`index.tsv`） |
-+| 3500 字体积 | M4A 约 **9.4 MB**；OGG 约 **4.7 MB** |
-+| APK 增量 | 音频以 `noCompress` 原样进包，预计约 **10 MB**（M4A） |
++| 3500 字体积 | M4A 约 **8.0 MB**；OGG 约 **5.0 MB** |
++| APK 增量 | 音频以 `noCompress` 原样进包，预计约 **8.5 MB**（M4A） |
 +| 回退链 | 预置音频 → 系统 TTS；缺失 / 解码失败 / 700ms 未起播自动回退 |
 +
-+**推荐**：先按 M4A 批量生成 3500 字。M4A 比 OGG 多约 5 MB，但 Android 4.4+ 都能直接播，和现有 minSdk 24 完全匹配；OGG 作为备选，等确认音质后再决定是否换。
++**推荐**：先按 M4A 批量生成 3500 字。M4A 比 OGG 多约 3 MB，但 Android 4.4+ 都能直接播，和现有 minSdk 24 完全匹配；OGG 作为备选，等确认音质后再决定是否换。
 +
 +---
 +
@@ -11362,32 +11607,33 @@ index 0000000..405686b
 +
 +`sherpa-onnx` 提供的是 **MeloTTS 的 zh_en 模型导出的 ONNX 版**（不是官方 `MeloTTS-Chinese` 权重的逐字节复刻），模型包 160 MB，只依赖 onnxruntime，CPU 上单条 0.1~0.2 秒，内存占用低，适合一次生成 3500 条。模型包内附 MIT LICENSE（MyShell.ai），可以随 App 分发合成音频。
 +
-+代价：ONNX 版对“孤立单字”不稳定（有的字会静音、只剩爆破音），所以生成脚本用“载体句 + 首音节切片”解决，详见第 5 节。
++代价：ONNX 版对“孤立单字”不稳定（有的字会静音、只剩爆破音，句首单字还容易被读得极短），所以生成脚本用“重复单字载体 + 取中间一次发音”解决，详见第 5.3 节。
 +
 +---
 +
-+## 3. 样音结果
++## 3. 样音结果（第二版）
 +
 +- 样音数量：**43 条**（38 个目标字 + 5 个多音字变体）
-+- M4A 总体积：**121,706 B（约 119 KB）**，平均 **2,830 B/条**
-+- OGG 总体积：**60,852 B（约 59 KB）**，平均 **1,415 B/条**
-+- 时长：最短 230 ms，最长 700 ms，平均 403 ms
-+- 低质量待复核：**0 条**
++- M4A 总体积：**103,533 B（约 101 KB）**，平均 **2,408 B/条**
++- OGG 总体积：**62,743 B（约 61 KB）**，平均 **1,459 B/条**
++- 时长：最短 190 ms，最长 480 ms，平均 303 ms
++- 结构校验：43 条全部为 5 段载体，段长离散度 CV ≤ 0.21（要求 ≤ 0.4）
++- ASR 读音校验：通过 **35** 条，待人工听 **8** 条（女、马、安、罗、佛、单 dān、曾 céng、曾 zēng）
 +- 多音字变体：单 shàn、解 xiè、查 zhā、曾 zēng、乐 yuè（默认读音也各有一条）
 +
 +按平均大小外推 3500 字：
 +
 +| 格式 | 3500 条估算 | 说明 |
 +| --- | --- | --- |
-+| M4A 32k | **9.4 MB** | 推荐，Android 原生支持 |
-+| OGG 24k | **4.7 MB** | 体积小，但部分老 ROM 的 MediaPlayer 对 Ogg Opus 支持不完整 |
-+| 加上约 30 条多音字变体 | +0.08 MB | 可忽略 |
++| M4A 32k | **8.0 MB** | 推荐，Android 原生支持 |
++| OGG 24k | **5.0 MB** | 体积小，但部分老 ROM 的 MediaPlayer 对 Ogg Opus 支持不完整 |
++| 加上约 30 条多音字变体 | +0.07 MB | 可忽略 |
 +
 +试听文件：
 +
 +- M4A：`app/src/main/assets/audio/chars/`
-+- OGG：`docs/audio-samples/ogg/`（仅试听，不随包发布）
-+- 试听页：`docs/audio-samples/index.html`
++- OGG：`docs/audio-samples/audio/`（与 M4A 同名，仅试听，不随包发布）
++- 试听包：`docs/audio-samples.zip`（解压后双击 `index.html`）
 +
 +---
 +
@@ -11422,9 +11668,10 @@ index 0000000..405686b
 +
 +```json
 +{
-+  "version": 1,
-+  "generated_at": "2026-12-17T...Z",
++  "version": 2,
++  "generated_at": "2026-12-18T...Z",
 +  "kind": "chars",
++  "method": "repeat-char-carrier",
 +  "model": {
 +    "name": "MeloTTS Chinese+English (ONNX)",
 +    "package": "vits-melo-tts-zh_en",
@@ -11434,15 +11681,24 @@ index 0000000..405686b
 +    "lexicon_sha256": "723688...",
 +    "tokens_sha256": "d18664...",
 +    "runtime": "sherpa-onnx 2.0.3",
-+    "noise_scale": 0.2
++    "noise_scale": 0.2,
++    "carriers": [{"template": "{x}、{x}、{x}、{x}、{x}。", "speed": 0.9}]
++  },
++  "asr": {
++    "name": "sherpa-onnx-paraformer-zh-small-2024-03-09",
++    "model_sha256": "...", "tokens_sha256": "...",
++    "pron_template": "请读{x}。这是一个字。"
 +  },
 +  "format": {"container": "m4a", "codec": "aac-lc", "sample_rate": 24000,
 +             "channels": 1, "bitrate": "32k"},
-+  "script_sha256": "06704a...",
++  "script_sha256": "...",
 +  "items": [
 +    {"text": "会", "pinyin": "huì", "variant": "default",
 +     "synth_text": "会", "asset": "chars/4F1A__hui4.m4a",
-+     "duration_ms": 280, "bytes": 2250, "sha256": "..."}
++     "duration_ms": 390, "bytes": 2700, "sha256": "...",
++     "quality": "ok", "carrier": "会、会、会、会、会。",
++     "segments": 5, "seg_cv": 0.132,
++     "asr_pron": "你读会这是一个字", "asr_ok": true}
 +  ]
 +}
 +```
@@ -11471,42 +11727,64 @@ index 0000000..405686b
 +### 5.2 样音 / 批量命令
 +
 +```bash
-+# 只生成指定字（试听 / 抽检）
++# 43 条样音：M4A 进 assets，OGG 进试听目录，同时生成试听页
 +python3 tools/generate_char_audio.py \
-+  --only "一二人好大女绿去单善" \
-+  --out /tmp/audio-sample
++  --only "一二人好大女绿去妈麻马骂知吃是儿安我会学写家你薄呢罗只地佛单解查曾乐长重行率" \
++  --out app/src/main/assets/audio \
++  --ogg-dir docs/audio-samples/audio \
++  --page docs/audio-samples/index.html
 +
 +# 3500 字全量（可断点续跑）
 +python3 tools/generate_char_audio.py --resume
-+
-+# 只重建索引，不重新合成
-+python3 tools/generate_char_audio.py --resume --limit 0
 +```
 +
 +脚本参数：
 +
 +- `--out` 默认 `app/src/main/assets/audio`；
++- `--ogg-dir` 同时输出 OGG 对比版到指定目录（可选）；
++- `--page` 生成自包含试听页（音频用相对路径 `audio/`）；
++- `--asr-dir` ASR 模型目录，默认 `/tmp/asr/sherpa-onnx-paraformer-zh-small-2024-03-09`，不存在时只做结构校验；
 +- `--chars` 默认 `tools/data/cn3500.txt`（《通用规范汉字表》一级字表 3500 字）；
 +- `--polyphones` 默认 `app/src/main/assets/library/polyphones.tsv`；
 +- `--codec m4a|ogg`、`--bitrate 32k`、`--sample-rate 24000`；
-+- `--resume` 已有文件直接复用并重新计算校验和；
++- `--resume` 已有文件直接复用并重新计算校验和（复用条目标 `existing`，不重做 ASR）；
 +- `--dry-run` 只打印计划。
 +
-+### 5.3 单字为什么需要“载体句”
++### 5.3 单字切片：重复载体 + 内容校验
 +
-+MeloTTS 是句子级模型，直接输入一个孤字时，部分字会输出静音或只剩一个爆破音。脚本用固定载体：
++**第一版为什么全错**：载体是“字。这是一个字。”，脚本取第一个有声段，且规定“首段 < 0.22s 就并到下一段”。MeloTTS 把句首孤立单字读得极短（一只有 110ms 左右，还会被切成两小段），于是规则跳到后面的“这是”，而成品仍然是 0.4s 左右、能量正常的一整段。质量判定只检查时长/峰值/RMS，没有任何内容校验，所以 43 条全部 `quality=ok`，人耳一听却都是“这是一”。
++
++**第二版做法**：
 +
 +```
-+字。这是一个字。
++字、字、字、字、字。
 +```
 +
-+1. 用 TTS 生成整句；
-+2. 按 10ms 能量包络找第一段非静音；
-+3. 如果第一段很短（爆破 / 送气），自动并到下一段；
-+4. 截出第一个音节，做去直流、峰值归一化（0.8）、10ms 淡入淡出；
++1. 载体里**只有目标字**，没有任何其他词，取中间一次发音不可能取到别的字；
++2. 按 10ms 能量包络切段，只把“很短的前导段”（< 0.12s，送气/爆破碎片）并到下一段，**不跨字间停顿**；
++3. 要求至少 4 段，取中间一段，做去直流、峰值归一化（0.8）、10ms 淡入淡出；
++4. 结构门槛：段数 ≥ 4 且段长离散度 CV ≤ 0.4 才算 `ok`，否则换模板 / 语速重试；
 +5. ffmpeg 转 24 kHz 单声道 AAC 32k。
 +
-+这样每个字都有上下文，音质比裸单字稳定；代价是合成时每条多读了一句载体，但截掉后不影响成品。
++载体模板优先用顿号（停顿最稳），备选逗号、句号，语速在 0.7~1.0 之间挑。
++
++**内容校验（两道）**：
++
++| 校验 | 做法 | 判定 |
++| --- | --- | --- |
++| 结构校验 | 载体段数、段长 CV、中间段时长 | 段数 ≥ 4、CV ≤ 0.4 才记 `ok` |
++| ASR 读音校验 | 合成“请读X。这是一个字。”，用 paraformer 识别后核对 X 的声韵母 | 对得上记 `通过`；对不上记 `asr_warn`，列入人工复听 |
++
++ASR 模型：`sherpa-onnx-paraformer-zh-small-2024-03-09`（约 78 MB，只用于生成阶段，不进 APK），下载地址 `https://github.com/k2-fsa/sherpa-onnx/releases/download/asr-models/sherpa-onnx-paraformer-zh-small-2024-03-09.tar.bz2`，其 `model.int8.onnx` 与 `tokens.txt` 的 SHA-256 已写进 manifest。
++
++**ASR 的边界**：小模型对孤立音节本来就容易听错（“女”听成“率”、“佛”听成“福”），所以 `asr_warn` 只代表“机器没听准”，不等于读错。真正兜底的是“载体里只有目标字”这个结构约束；ASR 用来发现“整条读成别的词”这类硬错误。批量生成后仍建议人工抽听 20~50 条，重点是 8 条 `asr_warn`。
++
++**质量字段的含义**（`index.tsv` / `manifest.json`）：
++
++- `ok`：结构合格 + ASR 读音通过；
++- `asr_warn`：结构合格，但 ASR 没对上，需人工听；
++- `low`：结构不合格（段数不足或 CV 过大），必须重生成；
++- `existing`：`--resume` 复用的旧文件，未重新校验。
 +
 +### 5.4 多音字 / 姓氏怎么读对
 +
@@ -11541,9 +11819,10 @@ index 0000000..405686b
 +manifest 记录：
 +
 +- 模型包 URL、tar SHA-256、`model.onnx` / `lexicon.txt` / `tokens.txt` 的 SHA-256；
-+- 模型许可证、运行时版本、`noise_scale`、`length_scale`、载体模板；
++- 模型许可证、运行时版本、`noise_scale`、`length_scale`、全部载体模板与语速；
++- ASR 模型名与 `model.int8.onnx` / `tokens.txt` 的 SHA-256、读音校验句式；
 +- 生成脚本自身的 SHA-256；
-+- 每条音频的时长、字节数、SHA-256；
++- 每条音频的载体文本、段数、段长 CV、时长、字节数、SHA-256、ASR 识别文本与结论；
 +- `manifest.sha256` 记录 manifest 自身的 SHA-256。
 +
 +注意：`sherpa-onnx` 的 VITS 有随机噪声（`noise_scale=0.2`），**两次生成不会逐字节完全一致**，但模型、参数、脚本、索引都可追溯。要完全确定，可把 `noise_scale` 设为 0，但部分字会退化，不推荐。
@@ -11613,29 +11892,31 @@ index 0000000..405686b
 +| --- | --- |
 +| 单字音频 | 3500 条 |
 +| 多音字变体 | 约 25~30 条（单/解/查/曾/乐/六/厦/蚌/铅等） |
-+| M4A 总体积 | 约 9.4 MB |
-+| OGG 总体积 | 约 4.7 MB |
-+| APK 增量（M4A） | 约 10 MB |
-+| 单条生成耗时 | 约 0.1~0.2 秒（CPU 4 线程，不含 ffmpeg） |
++| M4A 总体积 | 约 8.0 MB |
++| OGG 总体积 | 约 5.0 MB |
++| APK 增量（M4A） | 约 8.5 MB |
++| 单条生成耗时 | 约 0.3~0.6 秒（CPU 4 线程，含 ASR 校验，不含 ffmpeg） |
 +
 +### 7.4 验收
 +
 +1. `index.tsv` 行数 = 3500 + 变体数；
 +2. `low_quality.tsv` 为空，或逐条人工复听；
-+3. 随机抽 50 字，用系统 TTS / 人耳对比声调；
-+4. 多音字 14 条全部试听（单 shàn、解 xiè、查 zhā、曾 zēng、乐 yuè、长 zhǎng、重 zhòng、行 xíng、率 lǜ、薄 bó、呢 ní、罗 luó、只 zhǐ、地 dì）；
-+5. 安装到真机，点读命中率 = 已生成字 / 总字数；未生成字应自动回退 TTS。
++3. 结构校验全部 5 段、CV ≤ 0.4；`asr_warn` 条目逐条人工听；
++4. 随机抽 50 字，用系统 TTS / 人耳对比声调；
++5. 多音字 14 条全部试听（单 shàn、解 xiè、查 zhā、曾 zēng、乐 yuè、长 zhǎng、重 zhòng、行 xíng、率 lǜ、薄 bó、呢 ní、罗 luó、只 zhǐ、地 dì）；
++6. 安装到真机，点读命中率 = 已生成字 / 总字数；未生成字应自动回退 TTS。
 +
 +---
 +
 +## 8. 风险与待确认
 +
-+1. **单字音质**：载体句切片能解决大部分静音/爆破问题，但不同字的语调可能不完全一致；需要试听后确认。
-+2. **借音字的音色**：多音字用同音字生成，音色和原字可能有细微差异；如果不可接受，需要按“词”生成（如“单雄信”）再切片。
-+3. **`noise_scale=0.2` 非确定性**：同一字两次生成不会逐字节一致；manifest 记录的是实际产物校验和。
-+4. **OGG 兼容性**：Ogg Opus 在部分老 ROM 的 MediaPlayer 上可能不支持；M4A 更稳。
-+5. **APK 体积**：3500 字 M4A 约 9.4 MB，加上现有 46 MB 笔顺资源，安装包会到约 56 MB；用户已表示不介意体积。
-+6. **自动朗读未迁移**：字卡自动朗读仍走系统 TTS，因为预置单字音频不含“喝，威，会”的拼读提示；需要决定是否为拼读也生成短句音频。
++1. **单字音质**：重复载体能保证“切出来的一定是目标字”，但 5 次发音的语调仍会受模型随机性影响；需要试听后确认。
++2. **ASR 误判**：paraformer 小模型对孤立音节识别率有限，`asr_warn` 不代表读错，但也不能当成“已确认”；8 条待人工听。
++3. **借音字的音色**：多音字用同音字生成，音色和原字可能有细微差异；如果不可接受，需要按“词”生成（如“单雄信”）再切片。
++4. **`noise_scale=0.2` 非确定性**：同一字两次生成不会逐字节一致；manifest 记录的是实际产物校验和。
++5. **OGG 兼容性**：Ogg Opus 在部分老 ROM 的 MediaPlayer 上可能不支持；M4A 更稳。
++6. **APK 体积**：3500 字 M4A 约 8.0 MB，加上现有 46 MB 笔顺资源，安装包会到约 54 MB；用户已表示不介意体积。
++7. **自动朗读未迁移**：字卡自动朗读仍走系统 TTS，因为预置单字音频不含“喝，威，会”的拼读提示；需要决定是否为拼读也生成短句音频。
 +
 +---
 +
@@ -11646,11 +11927,13 @@ index 0000000..405686b
 +| 路径 | 说明 |
 +| --- | --- |
 +| `app/src/main/assets/audio/chars/*.m4a` | 43 条样音（3500 字批量后会扩到 3500+ 条） |
-+| `app/src/main/assets/audio/manifest.json` | 索引 + 模型信息 + 每条音频的校验和 |
-+| `app/src/main/assets/audio/index.tsv` | 人工可读索引 |
++| `app/src/main/assets/audio/manifest.json` | 索引 + 模型信息 + 每条音频的校验和与 ASR 结论 |
++| `app/src/main/assets/audio/index.tsv` | 人工可读索引（含载体、段数、CV、ASR 结果） |
++| `app/src/main/assets/audio/low_quality.tsv` | 结构或 ASR 待复核清单 |
 +| `app/src/main/assets/audio/manifest.sha256` | manifest 自身校验和 |
-+| `docs/audio-samples/index.html` | 试听页 |
-+| `docs/audio-samples/ogg/*.ogg` | 43 条 OGG 对照样音（不随包发布） |
++| `docs/audio-samples/index.html` | 自包含试听页（相对路径 `audio/`） |
++| `docs/audio-samples/audio/*.m4a`、`*.ogg` | 43 组 M4A + OGG 对照样音（不随包发布） |
++| `docs/audio-samples.zip` | 打包好的试听包，解压后双击 `index.html` |
 +
 +### 9.2 生成工具
 +
@@ -11677,16 +11960,16 @@ index 0000000..405686b
 +| `adapter/WordPagerAdapter.java` | 翻页时停掉预置音频 |
 diff --git a/docs/tts-pinyin-batch1-changes.md b/docs/tts-pinyin-batch1-changes.md
 new file mode 100644
-index 0000000..00135e9
+index 0000000..a7384e2
 --- /dev/null
 +++ b/docs/tts-pinyin-batch1-changes.md
 @@ -0,0 +1,382 @@
 +# 第一批落地说明：读音、拼音、TTS 设置与预置音频
 +
 +> 版本基线：easy-word v1.11（Java + View，纯离线）
-+> 日期：2026-12-17
++> 日期：2026-12-18
 +> 范围：不依赖外部账号的改动；预置音频由沙箱内 MeloTTS 生成
-+> 状态：拼音 / TTS 设置 / 多音字表已在 `e42e1a6`；SpeechRouter 与 43 条样音在工作区，未提交；沙箱无 JDK / Android SDK，未编译
++> 状态：拼音 / TTS 设置 / 多音字表 / SpeechRouter 已提交（仓库根提交 `d79955c`）；43 条样音已按“重复单字载体 + ASR 校验”重做，试听包在工作区；沙箱无 JDK / Android SDK，未编译
 +> 音频专题：[docs/tts-audio-melotts.md](tts-audio-melotts.md)
 +
 +---
@@ -12031,7 +12314,7 @@ index 0000000..00135e9
 +
 +### 6.4 预置音频样音（新增）
 +
-+1. 在电脑上打开 [docs/audio-samples/index.html](audio-samples/index.html)，逐条试听 43 条样音，确认音质、单音节完整性、多音字借音是否可接受。
++1. 解压 `docs/audio-samples.zip`，双击 `index.html`，逐条试听 43 条样音（M4A 优先），重点确认：目标字是否就是读出来的字、声调是否对、多音字借音是否可接受；表中 ASR 列标“待人工听”的 8 条务必听。
 +2. 装到真机后，点“会 / 女 / 绿 / 单（dān）”等已生成样音的字：应直接出声，不弹“安装中文语音包”。
 +3. 点“的 / 是”等没有样音的字：应自动回退系统 TTS。
 +4. 点“单”的自定义姓氏卡片（拼音 shàn）：应播 `5355__shan4.m4a`；如果只生成了 dān，则回退 TTS，不能播错读音。
@@ -16877,10 +17160,10 @@ index 0000000..e178ef0
 +矗
 diff --git a/tools/generate_char_audio.py b/tools/generate_char_audio.py
 new file mode 100755
-index 0000000..2d879fb
+index 0000000..e4c47cc
 --- /dev/null
 +++ b/tools/generate_char_audio.py
-@@ -0,0 +1,528 @@
+@@ -0,0 +1,754 @@
 +#!/usr/bin/env python3
 +"""用 MeloTTS（ONNX 版，MIT）生成单字音频、索引和校验和。
 +
@@ -16888,27 +17171,39 @@ index 0000000..2d879fb
 +  * Python 3.10 + sherpa-onnx==2.0.3 + numpy + soundfile + pypinyin
 +  * MeloTTS 中文 ONNX 模型目录（vits-melo-tts-zh_en）
 +  * ffmpeg / ffprobe
++  * 可选：paraformer 中文 ASR 模型，用于内容校验
 +
 +用法：
-+  # 30 条样音
-+  python3 tools/generate_char_audio.py --only "一二人好大女绿去单善" --out /tmp/audio-sample
++  # 43 条样音（带 ASR 校验、OGG 对比、试听页）
++  python3 tools/generate_char_audio.py --only "一二人好大女绿去单善" \
++      --out app/src/main/assets/audio \
++      --ogg-dir docs/audio-samples/audio \
++      --page docs/audio-samples/index.html
 +
 +  # 3500 字全量（可断点续跑）
 +  python3 tools/generate_char_audio.py --resume
 +
-+设计说明：
-+  * MeloTTS 对“孤立单字”不稳定（有的字会静音或只剩爆破音），所以用
-+    “字。这是一个字。”做载体，取第一个音节；遇到爆破/送气段会自动并到下一段。
++为什么要用“重复单字”做载体：
++  * 第一版用“字。这是一个字。”做载体并取第一个有声段，结果所有样音都读成
++    “这是一”。原因是 MeloTTS 会把句首孤立单字读得很短甚至吞掉，而老的
++    切分规则（首段 <0.22s 就并到下一段）会把后面的“这是”当成目标字；同时
++    质量判定只看时长/能量，识别不了“读错内容”。
++  * 现在改成“字、字、字、字、字。”：整段音频里只有目标字，没有任何其他
++    词，取中间一次发音就不可能取到别的字；顿号比句号停顿更稳，5 次发音
++    时长相近（CV 很小）才认为合格。
++  * 再用 ASR 做两道内容校验：
++      1) 识别“请读X。这是一个字。”，确认模型确实把 X 读对（读音校验）；
++      2) 识别拼接样本“请读 + 切片 + 。这是一个字。”，若出现两个“这是”，
++         说明切片混进了载体句，直接判可疑。
 +  * 多音字/姓氏用同音字借音（单 shàn → 善），音频文件名仍按目标字命名。
 +  * 音频统一转成单声道 24kHz AAC-LC 32kbps 的 .m4a，Android MediaPlayer 直接可播。
-+  * manifest.json 记录模型、参数、每条音频的时长/大小/SHA-256，便于复现和校验。
++  * manifest.json 记录模型、载体、ASR 模型、每条音频的时长/大小/SHA-256。
 +"""
 +
 +import argparse
 +import hashlib
 +import json
 +import os
-+import shutil
 +import subprocess
 +import sys
 +import tempfile
@@ -16922,6 +17217,8 @@ index 0000000..2d879fb
 +sys.path.insert(0, str(TOOLS))
 +
 +import build_word_pinyin as pinyin_data  # noqa: E402
++
++DEFAULT_ASR_DIR = "/tmp/asr/sherpa-onnx-paraformer-zh-small-2024-03-09"
 +
 +# 带调字符 -> (无调字母, 声调)
 +TONE_TABLE = {}
@@ -16941,20 +17238,21 @@ index 0000000..2d879fb
 +    "shuài": "帅", "lè": "勒", "sàn": "散", "chǔ": "楚", "juàn": "倦",
 +}
 +
-+# 载体模板：{c} 会被替换成目标字或借音字
++# 载体模板：整段只出现目标字（或借音字），重复 5 次，取中间一次。
++# 顿号停顿最稳；逗号、句号作为备选。
 +CARRIERS = [
-+    ("{}。这是一个字。", 0.9, 3.0),
-+    ("{}。这是一个字。", 0.7, 2.8),
-+    ("{}！这是一个字。", 0.9, 2.5),
-+    ("{}。这是字。", 0.9, 2.2),
-+    ("{}。这是字。", 0.7, 2.0),
-+    ("{}。这个字。", 0.9, 1.8),
-+    ("{}，这是一个字。", 0.9, 1.6),
-+    ("{}。读这个字。", 0.9, 1.4),
-+    ("{}。字。", 0.7, 1.2),
-+    ("{}。这是一个字。", 0.6, 1.0),
-+    ("{}。这是一个字。", 1.1, 0.8),
++    ("{x}、{x}、{x}、{x}、{x}。", 0.9),
++    ("{x}、{x}、{x}、{x}、{x}。", 0.8),
++    ("{x}、{x}、{x}、{x}、{x}。", 1.0),
++    ("{x}、{x}、{x}、{x}、{x}。", 0.7),
++    ("{x}，{x}，{x}，{x}，{x}。", 0.8),
++    ("{x}。{x}。{x}。{x}。{x}。", 0.8),
 +]
++
++# 读音校验句式：目标字夹在“请读”和“这是一个字”之间，ASR 更容易听清
++PRON_TEMPLATE = "请读{x}。这是一个字。"
++PRON_TAIL = "。这是一个字。"
++PRON_LEAD = "请读"
 +
 +
 +def pinyin_to_number(pinyin):
@@ -16970,6 +17268,11 @@ index 0000000..2d879fb
 +        else:
 +            out.append(c)
 +    return "".join(out) + str(tone)
++
++
++def syllable_base(pinyin):
++    """只看声韵母，不看声调：lǜ -> lv，shàn -> shan，de -> de。"""
++    return pinyin_to_number(pinyin)[:-1]
 +
 +
 +def same_reading(a, b):
@@ -17046,7 +17349,6 @@ index 0000000..2d879fb
 +        return 2
 +
 +    for key in groups:
-+        # 去重并按优先级、码点排序
 +        groups[key] = sorted(set(groups[key]), key=lambda c: (rank(c), ord(c)))
 +    return groups
 +
@@ -17070,37 +17372,109 @@ index 0000000..2d879fb
 +    return sherpa_onnx.OfflineTts(cfg)
 +
 +
-+def first_segment(x, sr, threshold_ratio=0.06, min_len=0.02):
-+    """取第一个音节；遇到很短的爆破/送气段就并到下一段。"""
++def load_asr(asr_dir, threads):
++    """加载 paraformer 中文 ASR；目录不存在时返回 None（只做结构校验）。"""
++    if not asr_dir or not Path(asr_dir).is_dir():
++        return None
++    import sherpa_onnx
++    model = Path(asr_dir) / "model.int8.onnx"
++    if not model.exists():
++        model = Path(asr_dir) / "model.onnx"
++    if not model.exists():
++        return None
++    return sherpa_onnx.OfflineRecognizer.from_paraformer(
++        paraformer=str(model),
++        tokens=str(Path(asr_dir) / "tokens.txt"),
++        num_threads=max(1, threads // 2),
++    )
++
++
++def transcribe(rec, samples, sample_rate):
++    """ASR 固定 16k 输入；这里做一次线性重采样。"""
++    if rec is None or len(samples) == 0:
++        return ""
++    n = int(len(samples) * 16000 / sample_rate)
++    y = np.interp(np.arange(n) * sample_rate / 16000,
++                  np.arange(len(samples)), samples).astype(np.float32)
++    stream = rec.create_stream()
++    stream.accept_waveform(16000, y)
++    rec.decode_stream(stream)
++    return (stream.result.text or "").strip()
++
++
++def voiced_segments(x, sr, threshold_ratio=0.06, min_len=0.05,
++                    tiny=0.12, gap=0.12):
++    """按能量切出有声段。
++
++    只把“很短的前导段”（<tiny 秒，例如送气/爆破碎片）并到下一段，
++    不会跨过字与字之间的正常停顿 —— 第一版就是因为跨停顿去找“更像音节”
++    的段，才把后面的“这是”当成了目标字。
++    """
 +    hop = max(1, int(sr * 0.01))
 +    if len(x) < hop:
-+        return None
++        return []
 +    env = np.array([np.sqrt(np.mean(x[i:i + hop] ** 2))
 +                    for i in range(0, len(x) - hop, hop)])
 +    if not len(env) or env.max() <= 0:
-+        return None
++        return []
 +    on = env > env.max() * threshold_ratio
++    runs = []
 +    start = None
-+    segs = []
 +    for i, v in enumerate(on):
 +        if v and start is None:
 +            start = i
 +        elif not v and start is not None:
-+            if (i - start) * 0.01 >= min_len:
-+                segs.append((start, i))
++            runs.append([start * hop, i * hop])
 +            start = None
 +    if start is not None:
-+        segs.append((start, len(env)))
-+    if not segs:
-+        return None
-+    a, b = segs[0]
-+    if (b - a) * 0.01 < 0.22 and len(segs) > 1:
-+        na, nb = segs[1]
-+        gap = (na - b) * 0.01
-+        ndur = (nb - na) * 0.01
-+        if gap <= 0.3 and 0.22 <= ndur <= 0.75:
-+            a, b = na, nb
-+    return a * hop, min(len(x), b * hop)
++        runs.append([start * hop, len(x)])
++
++    merged = []
++    for a, b in runs:
++        if merged:
++            gap_s = (a - merged[-1][1]) / sr
++            prev_dur = (merged[-1][1] - merged[-1][0]) / sr
++            if gap_s < gap and prev_dur < tiny:
++                merged[-1][1] = b
++                continue
++        merged.append([a, b])
++    return [(a, b) for a, b in merged if (b - a) / sr >= min_len]
++
++
++def pick_clip(tts, synth):
++    """在“重复单字”载体里挑中间一次发音。
++
++    返回 (clip, sr, info) 或 (None, 0, None)。info 含载体文本、段数、CV。
++    """
++    best = None
++    for template, speed in CARRIERS:
++        text = template.format(x=synth)
++        audio = tts.generate(text, sid=0, speed=speed)
++        x = np.array(audio.samples, dtype=np.float32)
++        sr = audio.sample_rate
++        segs = voiced_segments(x, sr)
++        if len(segs) < 3:
++            continue
++        durs = np.array([(b - a) / sr for a, b in segs], dtype=np.float32)
++        mid = segs[len(segs) // 2]
++        chosen = float(durs[len(durs) // 2])
++        cv = float(durs.std() / max(1e-6, durs.mean()))
++        if not (0.08 <= chosen <= 0.8):
++            continue
++        score = len(segs) * 2 - cv * 6 - abs(chosen - 0.3) * 3
++        if best is None or score > best[0]:
++            best = (score, x, sr, mid, {
++                "carrier": text, "speed": speed, "segments": len(segs),
++                "seg_cv": round(cv, 3), "clip_duration": round(chosen, 3),
++            })
++        if len(segs) >= 4 and cv <= 0.2 and 0.15 <= chosen <= 0.45:
++            break
++    if best is None:
++        return None, 0, None
++    _score, x, sr, mid, info = best
++    pad = int(0.02 * sr)
++    clip = x[max(0, mid[0] - pad):min(len(x), mid[1] + pad)]
++    return clip, sr, info
 +
 +
 +def trim_fade_normalize(y, sr):
@@ -17118,6 +17492,7 @@ index 0000000..2d879fb
 +
 +
 +def encode(wav_path, out_path, codec, sample_rate, bitrate):
++    Path(out_path).parent.mkdir(parents=True, exist_ok=True)
 +    if codec == "m4a":
 +        args = ["ffmpeg", "-y", "-loglevel", "error", "-i", str(wav_path),
 +                "-ar", str(sample_rate), "-ac", "1", "-c:a", "aac",
@@ -17160,82 +17535,197 @@ index 0000000..2d879fb
 +    return target
 +
 +
-+def synthesise_item(tts, target, reading, synth, codec, sample_rate, bitrate,
-+                    out_dir, resume):
-+    """生成一条音频，返回 (asset 相对路径, duration_ms, quality, bytes, sha)。"""
++def pronunciation_check(tts, asr, synth, reading, to_pinyin):
++    """让模型读“请读X。这是一个字。”，确认 X 的声韵母读对。
++
++    返回 (是否通过, ASR 文本)。ASR 不可用时返回 (None, "")。
++    """
++    if asr is None or to_pinyin is None:
++        return None, ""
++    text = PRON_TEMPLATE.format(x=synth)
++    audio = tts.generate(text, sid=0, speed=0.9)
++    heard = transcribe(asr, np.array(audio.samples, dtype=np.float32),
++                       audio.sample_rate)
++    body = heard.replace("请", "").replace("读", "")
++    # 去掉尾部的“这是一个字”，剩下的第一个字就是目标字
++    tail_idx = body.find("这是")
++    head = body if tail_idx < 0 else body[:tail_idx]
++    want = syllable_base(reading)
++    for ch in head:
++        if "\u4e00" <= ch <= "\u9fff":
++            try:
++                if syllable_base(to_pinyin(ch)) == want:
++                    return True, heard
++            except Exception:
++                continue
++    return False, heard
++
++
++def synthesise_item(tts, asr, to_pinyin, target, reading, synth, codec,
++                    sample_rate, bitrate, out_dir, ogg_dir, resume):
++    """生成一条音频，返回 item dict（含结构指标与 ASR 校验结果）。"""
 +    stem = f"{ord(target):04X}__{pinyin_to_number(reading)}"
 +    ext = ".m4a" if codec == "m4a" else ".ogg"
 +    asset = f"chars/{stem}{ext}"
 +    out_path = out_dir / asset
++    base = {
++        "text": target, "pinyin": reading, "variant": "default",
++        "synth_text": synth, "asset": asset,
++    }
 +    if resume and out_path.exists() and out_path.stat().st_size > 0:
-+        return asset, probe_duration_ms(out_path), "existing", \
-+            out_path.stat().st_size, sha256_file(out_path)
++        base.update({
++            "duration_ms": probe_duration_ms(out_path),
++            "bytes": out_path.stat().st_size,
++            "sha256": sha256_file(out_path),
++            "quality": "existing", "carrier": "", "segments": 0,
++            "seg_cv": 0, "asr_pron": "", "asr_ok": None,
++        })
++        return base
 +
-+    out_path.parent.mkdir(parents=True, exist_ok=True)
-+    best = None
-+    for template, speed, bonus in CARRIERS:
-+        text = template.format(synth)
-+        audio = tts.generate(text, sid=0, speed=speed)
-+        x = np.array(audio.samples, dtype=np.float32)
-+        sr = audio.sample_rate
-+        seg = first_segment(x, sr)
-+        if not seg:
-+            continue
-+        s, e = seg
-+        y = x[s:e]
-+        dur = len(y) / sr
-+        peak = float(np.max(np.abs(y))) if len(y) else 0.0
-+        rms = float(np.sqrt(np.mean(y * y))) if len(y) else 0.0
-+        if not (0.22 <= dur <= 0.72 and s / sr <= 0.5
-+                and peak >= 0.008 and rms >= 0.0015):
-+            continue
-+        score = bonus * 2 - abs(dur - 0.38) * 200 + peak * 800 + rms * 2000
-+        if best is None or score > best[0]:
-+            best = (score, y, sr, dur, peak, rms, text)
-+
-+    if best is None:
-+        # 没有合格片段：再放宽一次，取最长且非静音的一段，标记 low
-+        for template, speed, _bonus in CARRIERS[:4]:
-+            text = template.format(synth)
-+            audio = tts.generate(text, sid=0, speed=speed)
-+            x = np.array(audio.samples, dtype=np.float32)
-+            sr = audio.sample_rate
-+            seg = first_segment(x, sr)
-+            if not seg:
-+                continue
-+            s, e = seg
-+            y = x[s:e]
-+            dur = len(y) / sr
-+            peak = float(np.max(np.abs(y))) if len(y) else 0.0
-+            if peak < 0.003:
-+                continue
-+            if best is None or dur > best[3]:
-+                best = (0.0, y, sr, dur, peak, 0.0, text)
-+    if best is None:
++    clip, sr, info = pick_clip(tts, synth)
++    if clip is None:
 +        raise RuntimeError(f"{target} {reading} 没有生成出可用音频")
 +
-+    _score, y, sr, dur, _peak, _rms, _text = best
-+    y = trim_fade_normalize(y, sr)
-+    quality = "ok" if 0.22 <= dur <= 0.72 else "low"
++    y = trim_fade_normalize(clip, sr)
 +    tmp = Path(tempfile.mkstemp(suffix=".wav")[1])
 +    try:
 +        import soundfile as sf
 +        sf.write(tmp, y, sr)
 +        encode(tmp, out_path, codec, sample_rate, bitrate)
++        if ogg_dir:
++            ogg_path = Path(ogg_dir) / f"{stem}.ogg"
++            encode(tmp, ogg_path, "ogg", sample_rate, bitrate)
 +    finally:
 +        try:
 +            tmp.unlink()
 +        except OSError:
 +            pass
-+    return asset, probe_duration_ms(out_path), quality, \
-+        out_path.stat().st_size, sha256_file(out_path)
++
++    dur = len(y) / sr
++    cv = info["seg_cv"]
++    if info["segments"] >= 4 and cv <= 0.4:
++        quality = "ok"
++    else:
++        quality = "low"
++
++    pron_ok, pron_text = pronunciation_check(tts, asr, synth, reading, to_pinyin)
++    if pron_ok is False:
++        quality = "asr_warn"
++
++    base.update({
++        "duration_ms": probe_duration_ms(out_path),
++        "bytes": out_path.stat().st_size,
++        "sha256": sha256_file(out_path),
++        "quality": quality,
++        "carrier": info["carrier"],
++        "segments": info["segments"],
++        "seg_cv": cv,
++        "asr_pron": pron_text,
++        "asr_ok": pron_ok,
++    })
++    return base
++
++
++def write_page(path, rows, ogg_dir, sample_rate, bitrate):
++    """生成自包含试听页：音频全部用 audio/<文件名> 相对路径。"""
++    m4a = [r for r in rows if r["bytes"]]
++    total = sum(r["bytes"] for r in m4a)
++    avg = total / max(1, len(m4a))
++    ogg_bytes = 0
++    if ogg_dir:
++        for r in m4a:
++            p = Path(ogg_dir) / (Path(r["asset"]).stem + ".ogg")
++            if p.exists():
++                ogg_bytes += p.stat().st_size
++    passed = sum(1 for r in rows if r.get("asr_ok") is True)
++    failed = sum(1 for r in rows if r.get("asr_ok") is False)
++
++    def tag(variant):
++        if variant == "surname":
++            return '<span class="tag surname">姓氏</span>'
++        if variant == "place":
++            return '<span class="tag place">地名</span>'
++        return '<span class="tag">默认</span>'
++
++    def asr_cell(r):
++        if r.get("asr_ok") is True:
++            return '<span class="ok">通过</span>'
++        if r.get("asr_ok") is False:
++            return '<span class="warn">待人工听</span>'
++        return '<span class="muted">未校验</span>'
++
++    trs = []
++    for r in rows:
++        stem = Path(r["asset"]).stem
++        trs.append(f"""<tr>
++<td class="ch">{r['text']}</td>
++<td class="pin">{r['pinyin']}</td>
++<td>{tag(r['variant'])}</td>
++<td class="pin">{r['synth_text']}</td>
++<td>{r['duration_ms']} ms</td>
++<td>{r.get('segments', 0)} 段 / CV {r.get('seg_cv', 0)}</td>
++<td>{asr_cell(r)}</td>
++<td><audio controls preload="none" src="audio/{stem}.m4a"></audio></td>
++<td><audio controls preload="none" src="audio/{stem}.ogg"></audio></td>
++<td>{r['bytes']} B</td>
++</tr>""")
++
++    html = f"""<!doctype html><html lang="zh-CN"><head><meta charset="utf-8">
++<meta name="viewport" content="width=device-width,initial-scale=1">
++<title>MeloTTS 样音试听 · easy-word</title>
++<style>
++body{{font-family:-apple-system,"Noto Sans SC","Microsoft YaHei",sans-serif;margin:0;background:#f6f7f9;color:#222}}
++.wrap{{max-width:1180px;margin:0 auto;padding:24px}}
++h1{{font-size:24px;margin:0 0 6px}}
++.sub{{color:#666;font-size:14px;line-height:1.7}}
++.card{{background:#fff;border-radius:10px;padding:16px;margin:16px 0;box-shadow:0 1px 3px rgba(0,0,0,.06)}}
++.grid{{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:12px}}
++.k{{color:#888;font-size:12px}}.v{{font-size:18px;font-weight:600;margin-top:2px}}
++table{{width:100%;border-collapse:collapse;background:#fff;border-radius:10px;overflow:hidden;box-shadow:0 1px 3px rgba(0,0,0,.06)}}
++th,td{{padding:10px 8px;border-bottom:1px solid #eee;font-size:14px;text-align:left;vertical-align:middle}}
++th{{background:#fafafa;color:#555;font-weight:600;position:sticky;top:0}}
++td.ch{{font-size:22px;font-weight:700;text-align:center}}
++.pin{{font-family:"DejaVu Sans",sans-serif;color:#555}}
++.tag{{display:inline-block;font-size:11px;padding:1px 6px;border-radius:999px;background:#eef2ff;color:#4455aa}}
++.tag.surname{{background:#fff1e6;color:#a45a00}}
++.tag.place{{background:#e8f5e9;color:#2e7d32}}
++audio{{height:32px;max-width:220px}}
++.note{{background:#fff8e1;border-left:4px solid #f0b429;padding:10px 14px;border-radius:6px;color:#5d4a00;font-size:13px;line-height:1.7}}
++.ok{{color:#2e7d32;font-weight:600}}.warn{{color:#c62828;font-weight:600}}.muted{{color:#999}}
++code{{background:#f1f3f5;padding:1px 5px;border-radius:4px}}
++</style></head><body><div class="wrap">
++<h1>MeloTTS 样音试听</h1>
++<div class="sub">{len(rows)} 条单字样音。每条音频只包含目标字本身：载体是“字、字、字、字、字。”，取中间一次发音，不会混进其他字。</div>
++<div class="grid">
++<div class="card"><div class="k">样音数量</div><div class="v">{len(rows)} 条</div></div>
++<div class="card"><div class="k">M4A（AAC {bitrate}）</div><div class="v">{total/1024:.0f} KB，平均 {avg:.0f} B/条</div></div>
++<div class="card"><div class="k">OGG（Opus {bitrate}）</div><div class="v">{ogg_bytes/1024:.0f} KB，平均 {ogg_bytes/max(1,len(rows)):.0f} B/条</div></div>
++<div class="card"><div class="k">3500 字估算（M4A）</div><div class="v">约 {avg*3500/1024/1024:.1f} MB</div></div>
++<div class="card"><div class="k">ASR 读音校验</div><div class="v">通过 {passed} · 待人工听 {failed}</div></div>
++</div>
++<div class="note">
++<b>这一版怎么切的：</b>旧版用“字。这是一个字。”做载体，所有样音都读成了“这是一”。原因是句首孤立单字被读得极短甚至吞掉，旧规则又把后面的“这是”当成目标字。现在载体改成“字、字、字、字、字。”，整段只有目标字，取中间一次发音；要求至少 4 段、段长离散度 CV ≤ 0.4。
++<br><b>内容校验：</b>“载体段数 / CV”是结构校验；ASR 列是用 paraformer 识别“请读X。这是一个字。”后核对声韵母，通过=读音对得上，待人工听=ASR 没听准（不代表读错，听一下更稳）。
++<br><b>格式：</b>M4A 单声道 {sample_rate} Hz AAC-LC，OGG 为 Opus 对比版；解压后直接双击 <code>index.html</code> 即可离线试听。
++</div>
++<table><thead><tr><th>字</th><th>拼音</th><th>变体</th><th>合成用字</th><th>时长</th><th>结构校验</th><th>ASR</th><th>M4A 试听</th><th>OGG 试听</th><th>大小</th></tr></thead><tbody>
++{''.join(trs)}
++</tbody></table>
++</div></body></html>
++"""
++    p = Path(path)
++    p.parent.mkdir(parents=True, exist_ok=True)
++    p.write_text(html, encoding="utf-8")
 +
 +
 +def main():
 +    ap = argparse.ArgumentParser()
 +    ap.add_argument("--model-dir", default="/tmp/vits-melo-tts-zh_en")
 +    ap.add_argument("--model-archive", default="/tmp/vits-melo-tts-zh_en.tar.bz2")
++    ap.add_argument("--asr-dir", default=DEFAULT_ASR_DIR)
 +    ap.add_argument("--out", default=str(ROOT / "app/src/main/assets/audio"))
++    ap.add_argument("--ogg-dir", default="", help="同时输出 OGG 对比版的目录")
++    ap.add_argument("--page", default="", help="生成自包含试听页 index.html")
 +    ap.add_argument("--chars", default=str(ROOT / "tools/data/cn3500.txt"))
 +    ap.add_argument("--pinyin", default=str(ROOT / "app/src/main/assets/library/pinyin.txt"))
 +    ap.add_argument("--overrides", default=str(ROOT / "tools/pinyin_overrides.tsv"))
@@ -17272,6 +17762,7 @@ index 0000000..2d879fb
 +
 +    try:
 +        from pypinyin import lazy_pinyin, Style
++
 +        def py(ch):
 +            return lazy_pinyin(ch, style=Style.TONE)[0]
 +    except Exception:
@@ -17312,38 +17803,41 @@ index 0000000..2d879fb
 +        return 0
 +
 +    tts = load_tts(args.model_dir, args.threads)
++    asr = load_asr(args.asr_dir, args.threads)
++    if asr is None:
++        print("未找到 ASR 模型，本轮只做结构校验", file=sys.stderr)
 +    out_dir = Path(args.out)
 +    rows = []
 +    try:
 +        for i, (ch, reading, variant, synth) in enumerate(items, 1):
-+            asset, dur, quality, size, digest = synthesise_item(
-+                tts, ch, reading, synth, args.codec, args.sample_rate,
-+                args.bitrate, out_dir, args.resume)
-+            rows.append({
-+                "text": ch, "pinyin": reading, "variant": variant,
-+                "synth_text": synth, "asset": asset, "duration_ms": dur,
-+                "bytes": size, "sha256": digest, "quality": quality,
-+            })
-+            if i % 25 == 0 or i == len(items):
-+                print(f"{i}/{len(items)} {ch} {reading} {quality}", flush=True)
++            row = synthesise_item(
++                tts, asr, py, ch, reading, synth, args.codec, args.sample_rate,
++                args.bitrate, out_dir, args.ogg_dir, args.resume)
++            row["variant"] = variant
++            rows.append(row)
++            if i % 10 == 0 or i == len(items):
++                print(f"{i}/{len(items)} {ch} {reading} {row['quality']} "
++                      f"段{row.get('segments', 0)} asr={row.get('asr_ok')}", flush=True)
 +    except KeyboardInterrupt:
 +        print("已中断；加 --resume 可以接着跑", file=sys.stderr)
 +
 +    # 写索引
 +    out_dir.mkdir(parents=True, exist_ok=True)
++    cols = ["text", "pinyin", "variant", "synth_text", "asset", "duration_ms",
++            "bytes", "sha256", "quality", "carrier", "segments", "seg_cv",
++            "asr_pron", "asr_ok"]
 +    with open(out_dir / "index.tsv", "w", encoding="utf-8") as fh:
-+        fh.write("text\tpinyin\tvariant\tsynth_text\tasset\tduration_ms\tbytes\tsha256\tquality\n")
++        fh.write("\t".join(cols) + "\n")
 +        for r in rows:
-+            fh.write("\t".join(str(r[k]) for k in
-+                               ["text", "pinyin", "variant", "synth_text", "asset",
-+                                "duration_ms", "bytes", "sha256", "quality"]) + "\n")
++            fh.write("\t".join(str(r.get(k, "")) for k in cols) + "\n")
 +
-+    low = [r for r in rows if r["quality"] == "low"]
++    bad = [r for r in rows if r["quality"] != "ok"]
 +    with open(out_dir / "low_quality.tsv", "w", encoding="utf-8") as fh:
-+        fh.write("text\tpinyin\tasset\tduration_ms\tbytes\n")
-+        for r in low:
-+            fh.write("\t".join(str(r[k]) for k in
-+                               ["text", "pinyin", "asset", "duration_ms", "bytes"]) + "\n")
++        fh.write("text\tpinyin\tasset\tduration_ms\tquality\tsegments\tseg_cv\tasr_pron\n")
++        for r in bad:
++            fh.write("\t".join(str(r.get(k, "")) for k in
++                               ["text", "pinyin", "asset", "duration_ms", "quality",
++                                "segments", "seg_cv", "asr_pron"]) + "\n")
 +
 +    def file_sha(path):
 +        try:
@@ -17352,10 +17846,12 @@ index 0000000..2d879fb
 +            return None
 +
 +    model_dir = Path(args.model_dir)
++    asr_dir = Path(args.asr_dir) if asr is not None else None
 +    meta = {
-+        "version": 1,
++        "version": 2,
 +        "generated_at": datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),
 +        "kind": "chars",
++        "method": "repeat-char-carrier",
 +        "model": {
 +            "name": "MeloTTS Chinese+English (ONNX)",
 +            "package": "vits-melo-tts-zh_en",
@@ -17368,7 +17864,13 @@ index 0000000..2d879fb
 +            "runtime": _runtime_version(),
 +            "noise_scale": 0.2,
 +            "length_scale": 1.0,
-+            "carriers": [{"template": t, "speed": s} for t, s, _b in CARRIERS],
++            "carriers": [{"template": t, "speed": s} for t, s in CARRIERS],
++        },
++        "asr": {
++            "name": "sherpa-onnx-paraformer-zh-small-2024-03-09",
++            "model_sha256": file_sha(asr_dir / "model.int8.onnx") if asr_dir else None,
++            "tokens_sha256": file_sha(asr_dir / "tokens.txt") if asr_dir else None,
++            "pron_template": PRON_TEMPLATE,
 +        },
 +        "format": {
 +            "container": args.codec,
@@ -17386,14 +17888,21 @@ index 0000000..2d879fb
 +    (out_dir / "manifest.sha256").write_text(
 +        sha256_file(manifest) + "\n", encoding="utf-8")
 +
++    if args.page:
++        write_page(args.page, rows, args.ogg_dir, args.sample_rate, args.bitrate)
++        print(f"试听页 {args.page}")
++
 +    total = sum(r["bytes"] for r in rows)
 +    count = max(1, len(rows))
++    passed = sum(1 for r in rows if r.get("asr_ok") is True)
++    failed = sum(1 for r in rows if r.get("asr_ok") is False)
 +    print()
 +    print(f"完成 {len(rows)} 条，总体积 {total / 1024 / 1024:.2f} MB，"
 +          f"平均 {total / count:.0f} B/条")
 +    print(f"3500 字估算：约 {total / count * 3500 / 1024 / 1024:.1f} MB"
 +          f"（音频不压缩进 APK，增量约等于该值）")
-+    print(f"低质量待复核 {len(low)} 条，见 {out_dir / 'low_quality.tsv'}")
++    print(f"ASR 读音校验：通过 {passed}，待人工听 {failed}")
++    print(f"待复核 {len(bad)} 条，见 {out_dir / 'low_quality.tsv'}")
 +    print(f"索引 {out_dir / 'index.tsv'}")
 +    print(f"清单 {manifest}（SHA-256 见 manifest.sha256）")
 +    return 0

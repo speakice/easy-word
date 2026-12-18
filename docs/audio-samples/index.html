@@ -3,7 +3,7 @@
 <title>MeloTTS 样音试听 · easy-word</title>
 <style>
 body{font-family:-apple-system,"Noto Sans SC","Microsoft YaHei",sans-serif;margin:0;background:#f6f7f9;color:#222}
-.wrap{max-width:1100px;margin:0 auto;padding:24px}
+.wrap{max-width:1180px;margin:0 auto;padding:24px}
 h1{font-size:24px;margin:0 0 6px}
 .sub{color:#666;font-size:14px;line-height:1.7}
 .card{background:#fff;border-radius:10px;padding:16px;margin:16px 0;box-shadow:0 1px 3px rgba(0,0,0,.06)}
@@ -19,453 +19,497 @@ td.ch{font-size:22px;font-weight:700;text-align:center}
 .tag.place{background:#e8f5e9;color:#2e7d32}
 audio{height:32px;max-width:220px}
 .note{background:#fff8e1;border-left:4px solid #f0b429;padding:10px 14px;border-radius:6px;color:#5d4a00;font-size:13px;line-height:1.7}
+.ok{color:#2e7d32;font-weight:600}.warn{color:#c62828;font-weight:600}.muted{color:#999}
 code{background:#f1f3f5;padding:1px 5px;border-radius:4px}
 </style></head><body><div class="wrap">
 <h1>MeloTTS 样音试听</h1>
-<div class="sub">43 条单字样音，用于确认音质、格式与命名。多音字用同音字借音生成（例：单 shàn 用“善”），音频里只包含目标音节。</div>
+<div class="sub">43 条单字样音。每条音频只包含目标字本身：载体是“字、字、字、字、字。”，取中间一次发音，不会混进其他字。</div>
 <div class="grid">
 <div class="card"><div class="k">样音数量</div><div class="v">43 条</div></div>
-<div class="card"><div class="k">M4A（AAC 32k）</div><div class="v">118 KB，平均 2804 B/条</div></div>
-<div class="card"><div class="k">OGG（Opus 24k）</div><div class="v">61 KB，平均 1452 B/条</div></div>
-<div class="card"><div class="k">3500 字估算（M4A）</div><div class="v">约 9.4 MB</div></div>
-<div class="card"><div class="k">3500 字估算（OGG）</div><div class="v">约 4.8 MB</div></div>
+<div class="card"><div class="k">M4A（AAC 32k）</div><div class="v">101 KB，平均 2408 B/条</div></div>
+<div class="card"><div class="k">OGG（Opus 32k）</div><div class="v">61 KB，平均 1459 B/条</div></div>
+<div class="card"><div class="k">3500 字估算（M4A）</div><div class="v">约 8.0 MB</div></div>
+<div class="card"><div class="k">ASR 读音校验</div><div class="v">通过 35 · 待人工听 8</div></div>
 </div>
 <div class="note">
-<b>估算口径：</b>M4A 平均 2804 字节/条 × 3500 ≈ 9.4 MB，加上多音字变体约 30 条，整体约 9.4 MB。音频本身已是压缩格式，且会以 <code>noCompress</code> 方式原样进 APK，压缩后增量预计约 10 MB。
-<br><b>模型：</b>MeloTTS Chinese+English (ONNX)，MIT (MyShell.ai)，运行时 sherpa-onnx 2.0.3；校验和与生成参数见 <code>app/src/main/assets/audio/manifest.json</code>。
-<br><b>文件：</b>音频全部在压缩包内 <code>audio/</code> 目录（M4A 与 OGG 同名、扩展名不同），本页用相对路径引用，解压后直接双击 <code>index.html</code> 即可离线试听，无需起服务。
+<b>这一版怎么切的：</b>旧版用“字。这是一个字。”做载体，所有样音都读成了“这是一”。原因是句首孤立单字被读得极短甚至吞掉，旧规则又把后面的“这是”当成目标字。现在载体改成“字、字、字、字、字。”，整段只有目标字，取中间一次发音；要求至少 4 段、段长离散度 CV ≤ 0.4。
+<br><b>内容校验：</b>“载体段数 / CV”是结构校验；ASR 列是用 paraformer 识别“请读X。这是一个字。”后核对声韵母，通过=读音对得上，待人工听=ASR 没听准（不代表读错，听一下更稳）。
+<br><b>格式：</b>M4A 单声道 24000 Hz AAC-LC，OGG 为 Opus 对比版；解压后直接双击 <code>index.html</code> 即可离线试听。
 </div>
-<table><thead><tr><th>字</th><th>拼音</th><th>变体</th><th>合成用字</th><th>时长</th><th>M4A 试听</th><th>OGG 试听</th><th>大小</th></tr></thead><tbody>
+<table><thead><tr><th>字</th><th>拼音</th><th>变体</th><th>合成用字</th><th>时长</th><th>结构校验</th><th>ASR</th><th>M4A 试听</th><th>OGG 试听</th><th>大小</th></tr></thead><tbody>
 <tr>
 <td class="ch">一</td>
 <td class="pin">yī</td>
 <td><span class="tag">默认</span></td>
 <td class="pin">一</td>
-<td>470 ms</td>
+<td>220 ms</td>
+<td>5 段 / CV 0.087</td>
+<td><span class="ok">通过</span></td>
 <td><audio controls preload="none" src="audio/4E00__yi1.m4a"></audio></td>
 <td><audio controls preload="none" src="audio/4E00__yi1.ogg"></audio></td>
-<td>3089 B</td>
-</tr>
-<tr>
+<td>2244 B</td>
+</tr><tr>
 <td class="ch">二</td>
 <td class="pin">èr</td>
 <td><span class="tag">默认</span></td>
 <td class="pin">二</td>
-<td>460 ms</td>
+<td>300 ms</td>
+<td>5 段 / CV 0.151</td>
+<td><span class="ok">通过</span></td>
 <td><audio controls preload="none" src="audio/4E8C__er4.m4a"></audio></td>
 <td><audio controls preload="none" src="audio/4E8C__er4.ogg"></audio></td>
-<td>3053 B</td>
-</tr>
-<tr>
+<td>2394 B</td>
+</tr><tr>
 <td class="ch">人</td>
 <td class="pin">rén</td>
 <td><span class="tag">默认</span></td>
 <td class="pin">人</td>
-<td>390 ms</td>
+<td>430 ms</td>
+<td>5 段 / CV 0.083</td>
+<td><span class="ok">通过</span></td>
 <td><audio controls preload="none" src="audio/4EBA__ren2.m4a"></audio></td>
 <td><audio controls preload="none" src="audio/4EBA__ren2.ogg"></audio></td>
-<td>2891 B</td>
-</tr>
-<tr>
+<td>2942 B</td>
+</tr><tr>
 <td class="ch">好</td>
 <td class="pin">hǎo</td>
 <td><span class="tag">默认</span></td>
 <td class="pin">好</td>
-<td>380 ms</td>
+<td>310 ms</td>
+<td>5 段 / CV 0.032</td>
+<td><span class="ok">通过</span></td>
 <td><audio controls preload="none" src="audio/597D__hao3.m4a"></audio></td>
 <td><audio controls preload="none" src="audio/597D__hao3.ogg"></audio></td>
-<td>2688 B</td>
-</tr>
-<tr>
+<td>2421 B</td>
+</tr><tr>
 <td class="ch">大</td>
 <td class="pin">dà</td>
 <td><span class="tag">默认</span></td>
 <td class="pin">大</td>
-<td>370 ms</td>
+<td>240 ms</td>
+<td>5 段 / CV 0.025</td>
+<td><span class="ok">通过</span></td>
 <td><audio controls preload="none" src="audio/5927__da4.m4a"></audio></td>
 <td><audio controls preload="none" src="audio/5927__da4.ogg"></audio></td>
-<td>2706 B</td>
-</tr>
-<tr>
+<td>2127 B</td>
+</tr><tr>
 <td class="ch">女</td>
 <td class="pin">nǚ</td>
 <td><span class="tag">默认</span></td>
 <td class="pin">女</td>
-<td>360 ms</td>
+<td>280 ms</td>
+<td>5 段 / CV 0.208</td>
+<td><span class="warn">待人工听</span></td>
 <td><audio controls preload="none" src="audio/5973__nv3.m4a"></audio></td>
 <td><audio controls preload="none" src="audio/5973__nv3.ogg"></audio></td>
-<td>2683 B</td>
-</tr>
-<tr>
+<td>2334 B</td>
+</tr><tr>
 <td class="ch">绿</td>
 <td class="pin">lǜ</td>
 <td><span class="tag">默认</span></td>
 <td class="pin">绿</td>
-<td>390 ms</td>
+<td>360 ms</td>
+<td>5 段 / CV 0.165</td>
+<td><span class="ok">通过</span></td>
 <td><audio controls preload="none" src="audio/7EFF__lv4.m4a"></audio></td>
 <td><audio controls preload="none" src="audio/7EFF__lv4.ogg"></audio></td>
-<td>2915 B</td>
-</tr>
-<tr>
+<td>2597 B</td>
+</tr><tr>
 <td class="ch">去</td>
 <td class="pin">qù</td>
 <td><span class="tag">默认</span></td>
 <td class="pin">去</td>
-<td>300 ms</td>
+<td>430 ms</td>
+<td>5 段 / CV 0.192</td>
+<td><span class="ok">通过</span></td>
 <td><audio controls preload="none" src="audio/53BB__qu4.m4a"></audio></td>
 <td><audio controls preload="none" src="audio/53BB__qu4.ogg"></audio></td>
-<td>2376 B</td>
-</tr>
-<tr>
+<td>3061 B</td>
+</tr><tr>
 <td class="ch">妈</td>
 <td class="pin">mā</td>
 <td><span class="tag">默认</span></td>
 <td class="pin">妈</td>
-<td>480 ms</td>
+<td>330 ms</td>
+<td>5 段 / CV 0.133</td>
+<td><span class="ok">通过</span></td>
 <td><audio controls preload="none" src="audio/5988__ma1.m4a"></audio></td>
 <td><audio controls preload="none" src="audio/5988__ma1.ogg"></audio></td>
-<td>3254 B</td>
-</tr>
-<tr>
+<td>2505 B</td>
+</tr><tr>
 <td class="ch">麻</td>
 <td class="pin">má</td>
 <td><span class="tag">默认</span></td>
 <td class="pin">麻</td>
-<td>470 ms</td>
+<td>280 ms</td>
+<td>5 段 / CV 0.08</td>
+<td><span class="ok">通过</span></td>
 <td><audio controls preload="none" src="audio/9EBB__ma2.m4a"></audio></td>
 <td><audio controls preload="none" src="audio/9EBB__ma2.ogg"></audio></td>
-<td>3085 B</td>
-</tr>
-<tr>
+<td>2325 B</td>
+</tr><tr>
 <td class="ch">马</td>
 <td class="pin">mǎ</td>
 <td><span class="tag">默认</span></td>
 <td class="pin">马</td>
-<td>300 ms</td>
+<td>270 ms</td>
+<td>5 段 / CV 0.149</td>
+<td><span class="warn">待人工听</span></td>
 <td><audio controls preload="none" src="audio/9A6C__ma3.m4a"></audio></td>
 <td><audio controls preload="none" src="audio/9A6C__ma3.ogg"></audio></td>
-<td>2322 B</td>
-</tr>
-<tr>
+<td>2344 B</td>
+</tr><tr>
 <td class="ch">骂</td>
 <td class="pin">mà</td>
 <td><span class="tag">默认</span></td>
 <td class="pin">骂</td>
-<td>460 ms</td>
+<td>370 ms</td>
+<td>5 段 / CV 0.078</td>
+<td><span class="ok">通过</span></td>
 <td><audio controls preload="none" src="audio/9A82__ma4.m4a"></audio></td>
 <td><audio controls preload="none" src="audio/9A82__ma4.ogg"></audio></td>
-<td>3020 B</td>
-</tr>
-<tr>
+<td>2676 B</td>
+</tr><tr>
 <td class="ch">知</td>
 <td class="pin">zhī</td>
 <td><span class="tag">默认</span></td>
 <td class="pin">知</td>
-<td>360 ms</td>
+<td>260 ms</td>
+<td>5 段 / CV 0.018</td>
+<td><span class="ok">通过</span></td>
 <td><audio controls preload="none" src="audio/77E5__zhi1.m4a"></audio></td>
 <td><audio controls preload="none" src="audio/77E5__zhi1.ogg"></audio></td>
-<td>2693 B</td>
-</tr>
-<tr>
+<td>2290 B</td>
+</tr><tr>
 <td class="ch">吃</td>
 <td class="pin">chī</td>
 <td><span class="tag">默认</span></td>
 <td class="pin">吃</td>
-<td>380 ms</td>
+<td>330 ms</td>
+<td>5 段 / CV 0.063</td>
+<td><span class="ok">通过</span></td>
 <td><audio controls preload="none" src="audio/5403__chi1.m4a"></audio></td>
 <td><audio controls preload="none" src="audio/5403__chi1.ogg"></audio></td>
-<td>2683 B</td>
-</tr>
-<tr>
+<td>2557 B</td>
+</tr><tr>
 <td class="ch">是</td>
 <td class="pin">shì</td>
 <td><span class="tag">默认</span></td>
 <td class="pin">是</td>
-<td>240 ms</td>
+<td>340 ms</td>
+<td>5 段 / CV 0.027</td>
+<td><span class="ok">通过</span></td>
 <td><audio controls preload="none" src="audio/662F__shi4.m4a"></audio></td>
 <td><audio controls preload="none" src="audio/662F__shi4.ogg"></audio></td>
-<td>2170 B</td>
-</tr>
-<tr>
+<td>2515 B</td>
+</tr><tr>
 <td class="ch">儿</td>
 <td class="pin">ér</td>
 <td><span class="tag">默认</span></td>
 <td class="pin">儿</td>
-<td>460 ms</td>
+<td>310 ms</td>
+<td>5 段 / CV 0.152</td>
+<td><span class="ok">通过</span></td>
 <td><audio controls preload="none" src="audio/513F__er2.m4a"></audio></td>
 <td><audio controls preload="none" src="audio/513F__er2.ogg"></audio></td>
-<td>3015 B</td>
-</tr>
-<tr>
+<td>2450 B</td>
+</tr><tr>
 <td class="ch">安</td>
 <td class="pin">ān</td>
 <td><span class="tag">默认</span></td>
 <td class="pin">安</td>
-<td>380 ms</td>
+<td>240 ms</td>
+<td>5 段 / CV 0.043</td>
+<td><span class="warn">待人工听</span></td>
 <td><audio controls preload="none" src="audio/5B89__an1.m4a"></audio></td>
 <td><audio controls preload="none" src="audio/5B89__an1.ogg"></audio></td>
-<td>2677 B</td>
-</tr>
-<tr>
+<td>2169 B</td>
+</tr><tr>
 <td class="ch">我</td>
 <td class="pin">wǒ</td>
 <td><span class="tag">默认</span></td>
 <td class="pin">我</td>
-<td>290 ms</td>
+<td>350 ms</td>
+<td>5 段 / CV 0.057</td>
+<td><span class="ok">通过</span></td>
 <td><audio controls preload="none" src="audio/6211__wo3.m4a"></audio></td>
 <td><audio controls preload="none" src="audio/6211__wo3.ogg"></audio></td>
-<td>2370 B</td>
-</tr>
-<tr>
+<td>2694 B</td>
+</tr><tr>
 <td class="ch">会</td>
 <td class="pin">huì</td>
 <td><span class="tag">默认</span></td>
 <td class="pin">会</td>
-<td>380 ms</td>
+<td>390 ms</td>
+<td>5 段 / CV 0.132</td>
+<td><span class="ok">通过</span></td>
 <td><audio controls preload="none" src="audio/4F1A__hui4.m4a"></audio></td>
 <td><audio controls preload="none" src="audio/4F1A__hui4.ogg"></audio></td>
-<td>2676 B</td>
-</tr>
-<tr>
+<td>2916 B</td>
+</tr><tr>
 <td class="ch">学</td>
 <td class="pin">xué</td>
 <td><span class="tag">默认</span></td>
 <td class="pin">学</td>
-<td>380 ms</td>
+<td>260 ms</td>
+<td>5 段 / CV 0.079</td>
+<td><span class="ok">通过</span></td>
 <td><audio controls preload="none" src="audio/5B66__xue2.m4a"></audio></td>
 <td><audio controls preload="none" src="audio/5B66__xue2.ogg"></audio></td>
-<td>2703 B</td>
-</tr>
-<tr>
+<td>2197 B</td>
+</tr><tr>
 <td class="ch">写</td>
 <td class="pin">xiě</td>
 <td><span class="tag">默认</span></td>
 <td class="pin">写</td>
-<td>480 ms</td>
+<td>310 ms</td>
+<td>5 段 / CV 0.059</td>
+<td><span class="ok">通过</span></td>
 <td><audio controls preload="none" src="audio/5199__xie3.m4a"></audio></td>
 <td><audio controls preload="none" src="audio/5199__xie3.ogg"></audio></td>
-<td>3246 B</td>
-</tr>
-<tr>
+<td>2309 B</td>
+</tr><tr>
 <td class="ch">家</td>
 <td class="pin">jiā</td>
 <td><span class="tag">默认</span></td>
 <td class="pin">家</td>
-<td>300 ms</td>
+<td>280 ms</td>
+<td>5 段 / CV 0.143</td>
+<td><span class="ok">通过</span></td>
 <td><audio controls preload="none" src="audio/5BB6__jia1.m4a"></audio></td>
 <td><audio controls preload="none" src="audio/5BB6__jia1.ogg"></audio></td>
-<td>2433 B</td>
-</tr>
-<tr>
+<td>2356 B</td>
+</tr><tr>
 <td class="ch">你</td>
 <td class="pin">nǐ</td>
 <td><span class="tag">默认</span></td>
 <td class="pin">你</td>
-<td>370 ms</td>
+<td>200 ms</td>
+<td>5 段 / CV 0.03</td>
+<td><span class="ok">通过</span></td>
 <td><audio controls preload="none" src="audio/4F60__ni3.m4a"></audio></td>
 <td><audio controls preload="none" src="audio/4F60__ni3.ogg"></audio></td>
-<td>2668 B</td>
-</tr>
-<tr>
+<td>1940 B</td>
+</tr><tr>
 <td class="ch">薄</td>
 <td class="pin">bó</td>
 <td><span class="tag">默认</span></td>
 <td class="pin">博</td>
-<td>480 ms</td>
+<td>250 ms</td>
+<td>5 段 / CV 0.074</td>
+<td><span class="ok">通过</span></td>
 <td><audio controls preload="none" src="audio/8584__bo2.m4a"></audio></td>
 <td><audio controls preload="none" src="audio/8584__bo2.ogg"></audio></td>
-<td>3272 B</td>
-</tr>
-<tr>
+<td>2143 B</td>
+</tr><tr>
 <td class="ch">呢</td>
 <td class="pin">ní</td>
 <td><span class="tag">默认</span></td>
 <td class="pin">尼</td>
-<td>380 ms</td>
+<td>250 ms</td>
+<td>5 段 / CV 0.133</td>
+<td><span class="ok">通过</span></td>
 <td><audio controls preload="none" src="audio/5462__ni2.m4a"></audio></td>
 <td><audio controls preload="none" src="audio/5462__ni2.ogg"></audio></td>
-<td>2675 B</td>
-</tr>
-<tr>
+<td>2118 B</td>
+</tr><tr>
 <td class="ch">罗</td>
 <td class="pin">luó</td>
 <td><span class="tag">默认</span></td>
 <td class="pin">罗</td>
-<td>360 ms</td>
+<td>280 ms</td>
+<td>5 段 / CV 0.069</td>
+<td><span class="warn">待人工听</span></td>
 <td><audio controls preload="none" src="audio/7F57__luo2.m4a"></audio></td>
 <td><audio controls preload="none" src="audio/7F57__luo2.ogg"></audio></td>
-<td>2683 B</td>
-</tr>
-<tr>
+<td>2304 B</td>
+</tr><tr>
 <td class="ch">只</td>
 <td class="pin">zhǐ</td>
 <td><span class="tag">默认</span></td>
 <td class="pin">只</td>
-<td>460 ms</td>
+<td>320 ms</td>
+<td>5 段 / CV 0.08</td>
+<td><span class="ok">通过</span></td>
 <td><audio controls preload="none" src="audio/53EA__zhi3.m4a"></audio></td>
 <td><audio controls preload="none" src="audio/53EA__zhi3.ogg"></audio></td>
-<td>3027 B</td>
-</tr>
-<tr>
+<td>2485 B</td>
+</tr><tr>
 <td class="ch">地</td>
 <td class="pin">dì</td>
 <td><span class="tag">默认</span></td>
 <td class="pin">地</td>
-<td>260 ms</td>
+<td>190 ms</td>
+<td>5 段 / CV 0.064</td>
+<td><span class="ok">通过</span></td>
 <td><audio controls preload="none" src="audio/5730__di4.m4a"></audio></td>
 <td><audio controls preload="none" src="audio/5730__di4.ogg"></audio></td>
-<td>2252 B</td>
-</tr>
-<tr>
+<td>1890 B</td>
+</tr><tr>
 <td class="ch">佛</td>
 <td class="pin">fó</td>
 <td><span class="tag">默认</span></td>
 <td class="pin">佛</td>
-<td>470 ms</td>
+<td>320 ms</td>
+<td>5 段 / CV 0.125</td>
+<td><span class="warn">待人工听</span></td>
 <td><audio controls preload="none" src="audio/4F5B__fo2.m4a"></audio></td>
 <td><audio controls preload="none" src="audio/4F5B__fo2.ogg"></audio></td>
-<td>3081 B</td>
-</tr>
-<tr>
+<td>2467 B</td>
+</tr><tr>
 <td class="ch">单</td>
 <td class="pin">dān</td>
 <td><span class="tag">默认</span></td>
 <td class="pin">单</td>
 <td>290 ms</td>
+<td>5 段 / CV 0.061</td>
+<td><span class="warn">待人工听</span></td>
 <td><audio controls preload="none" src="audio/5355__dan1.m4a"></audio></td>
 <td><audio controls preload="none" src="audio/5355__dan1.ogg"></audio></td>
-<td>2392 B</td>
-</tr>
-<tr>
+<td>2313 B</td>
+</tr><tr>
 <td class="ch">解</td>
 <td class="pin">jiě</td>
 <td><span class="tag">默认</span></td>
 <td class="pin">解</td>
-<td>300 ms</td>
+<td>290 ms</td>
+<td>5 段 / CV 0.154</td>
+<td><span class="ok">通过</span></td>
 <td><audio controls preload="none" src="audio/89E3__jie3.m4a"></audio></td>
 <td><audio controls preload="none" src="audio/89E3__jie3.ogg"></audio></td>
-<td>2393 B</td>
-</tr>
-<tr>
+<td>2327 B</td>
+</tr><tr>
 <td class="ch">查</td>
 <td class="pin">chá</td>
 <td><span class="tag">默认</span></td>
 <td class="pin">查</td>
-<td>480 ms</td>
+<td>350 ms</td>
+<td>5 段 / CV 0.041</td>
+<td><span class="ok">通过</span></td>
 <td><audio controls preload="none" src="audio/67E5__cha2.m4a"></audio></td>
 <td><audio controls preload="none" src="audio/67E5__cha2.ogg"></audio></td>
-<td>3228 B</td>
-</tr>
-<tr>
+<td>2575 B</td>
+</tr><tr>
 <td class="ch">曾</td>
 <td class="pin">céng</td>
 <td><span class="tag">默认</span></td>
 <td class="pin">曾</td>
-<td>370 ms</td>
+<td>480 ms</td>
+<td>5 段 / CV 0.043</td>
+<td><span class="warn">待人工听</span></td>
 <td><audio controls preload="none" src="audio/66FE__ceng2.m4a"></audio></td>
 <td><audio controls preload="none" src="audio/66FE__ceng2.ogg"></audio></td>
-<td>2664 B</td>
-</tr>
-<tr>
+<td>3108 B</td>
+</tr><tr>
 <td class="ch">乐</td>
 <td class="pin">lè</td>
 <td><span class="tag">默认</span></td>
 <td class="pin">乐</td>
-<td>490 ms</td>
+<td>320 ms</td>
+<td>5 段 / CV 0.067</td>
+<td><span class="ok">通过</span></td>
 <td><audio controls preload="none" src="audio/4E50__le4.m4a"></audio></td>
 <td><audio controls preload="none" src="audio/4E50__le4.ogg"></audio></td>
-<td>3206 B</td>
-</tr>
-<tr>
+<td>2405 B</td>
+</tr><tr>
 <td class="ch">长</td>
 <td class="pin">zhǎng</td>
 <td><span class="tag">默认</span></td>
 <td class="pin">长</td>
-<td>480 ms</td>
+<td>330 ms</td>
+<td>5 段 / CV 0.089</td>
+<td><span class="ok">通过</span></td>
 <td><audio controls preload="none" src="audio/957F__zhang3.m4a"></audio></td>
 <td><audio controls preload="none" src="audio/957F__zhang3.ogg"></audio></td>
-<td>3249 B</td>
-</tr>
-<tr>
+<td>2377 B</td>
+</tr><tr>
 <td class="ch">重</td>
 <td class="pin">zhòng</td>
 <td><span class="tag">默认</span></td>
 <td class="pin">重</td>
-<td>460 ms</td>
+<td>340 ms</td>
+<td>5 段 / CV 0.138</td>
+<td><span class="ok">通过</span></td>
 <td><audio controls preload="none" src="audio/91CD__zhong4.m4a"></audio></td>
 <td><audio controls preload="none" src="audio/91CD__zhong4.ogg"></audio></td>
-<td>3034 B</td>
-</tr>
-<tr>
+<td>2481 B</td>
+</tr><tr>
 <td class="ch">行</td>
 <td class="pin">xíng</td>
 <td><span class="tag">默认</span></td>
 <td class="pin">行</td>
-<td>370 ms</td>
+<td>310 ms</td>
+<td>5 段 / CV 0.024</td>
+<td><span class="ok">通过</span></td>
 <td><audio controls preload="none" src="audio/884C__xing2.m4a"></audio></td>
 <td><audio controls preload="none" src="audio/884C__xing2.ogg"></audio></td>
-<td>2680 B</td>
-</tr>
-<tr>
+<td>2439 B</td>
+</tr><tr>
 <td class="ch">率</td>
 <td class="pin">lǜ</td>
 <td><span class="tag">默认</span></td>
 <td class="pin">率</td>
 <td>380 ms</td>
+<td>5 段 / CV 0.195</td>
+<td><span class="ok">通过</span></td>
 <td><audio controls preload="none" src="audio/7387__lv4.m4a"></audio></td>
 <td><audio controls preload="none" src="audio/7387__lv4.ogg"></audio></td>
-<td>2678 B</td>
-</tr>
-<tr>
+<td>2735 B</td>
+</tr><tr>
 <td class="ch">单</td>
 <td class="pin">shàn</td>
-<td><span class="tag surname">姓氏/多音</span></td>
+<td><span class="tag surname">姓氏</span></td>
 <td class="pin">善</td>
-<td>460 ms</td>
+<td>270 ms</td>
+<td>5 段 / CV 0.027</td>
+<td><span class="ok">通过</span></td>
 <td><audio controls preload="none" src="audio/5355__shan4.m4a"></audio></td>
 <td><audio controls preload="none" src="audio/5355__shan4.ogg"></audio></td>
-<td>3040 B</td>
-</tr>
-<tr>
+<td>2325 B</td>
+</tr><tr>
 <td class="ch">解</td>
 <td class="pin">xiè</td>
-<td><span class="tag surname">姓氏/多音</span></td>
+<td><span class="tag surname">姓氏</span></td>
 <td class="pin">谢</td>
-<td>370 ms</td>
+<td>220 ms</td>
+<td>5 段 / CV 0.132</td>
+<td><span class="ok">通过</span></td>
 <td><audio controls preload="none" src="audio/89E3__xie4.m4a"></audio></td>
 <td><audio controls preload="none" src="audio/89E3__xie4.ogg"></audio></td>
-<td>2661 B</td>
-</tr>
-<tr>
+<td>2188 B</td>
+</tr><tr>
 <td class="ch">查</td>
 <td class="pin">zhā</td>
-<td><span class="tag surname">姓氏/多音</span></td>
+<td><span class="tag surname">姓氏</span></td>
 <td class="pin">渣</td>
-<td>290 ms</td>
+<td>270 ms</td>
+<td>5 段 / CV 0.075</td>
+<td><span class="ok">通过</span></td>
 <td><audio controls preload="none" src="audio/67E5__zha1.m4a"></audio></td>
 <td><audio controls preload="none" src="audio/67E5__zha1.ogg"></audio></td>
-<td>2249 B</td>
-</tr>
-<tr>
+<td>2254 B</td>
+</tr><tr>
 <td class="ch">乐</td>
 <td class="pin">yuè</td>
-<td><span class="tag surname">姓氏/多音</span></td>
+<td><span class="tag surname">姓氏</span></td>
 <td class="pin">月</td>
-<td>700 ms</td>
+<td>270 ms</td>
+<td>5 段 / CV 0.061</td>
+<td><span class="ok">通过</span></td>
 <td><audio controls preload="none" src="audio/4E50__yue4.m4a"></audio></td>
 <td><audio controls preload="none" src="audio/4E50__yue4.ogg"></audio></td>
-<td>3990 B</td>
-</tr>
-<tr>
+<td>2171 B</td>
+</tr><tr>
 <td class="ch">曾</td>
 <td class="pin">zēng</td>
-<td><span class="tag surname">姓氏/多音</span></td>
+<td><span class="tag surname">姓氏</span></td>
 <td class="pin">增</td>
-<td>360 ms</td>
+<td>230 ms</td>
+<td>5 段 / CV 0.087</td>
+<td><span class="warn">待人工听</span></td>
 <td><audio controls preload="none" src="audio/66FE__zeng1.m4a"></audio></td>
 <td><audio controls preload="none" src="audio/66FE__zeng1.ogg"></audio></td>
-<td>2682 B</td>
+<td>2065 B</td>
 </tr>
 </tbody></table>
-<p class="sub">听完后确认：1) 音质是否自然；2) 单音节是否完整；3) 选 M4A 还是 OGG；4) 是否按此命名批量生成 3500 字。</p>
 </div></body></html>

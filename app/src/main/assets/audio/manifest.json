@@ -1,7 +1,8 @@
 {
- "version": 1,
- "generated_at": "2026-12-17T15:50:30Z",
+ "version": 2,
+ "generated_at": "2026-12-18T02:11:27Z",
  "kind": "chars",
+ "method": "repeat-char-carrier",
  "model": {
   "name": "MeloTTS Chinese+English (ONNX)",
   "package": "vits-melo-tts-zh_en",
@@ -16,50 +17,36 @@
   "length_scale": 1.0,
   "carriers": [
    {
-    "template": "{}。这是一个字。",
+    "template": "{x}、{x}、{x}、{x}、{x}。",
     "speed": 0.9
    },
    {
-    "template": "{}。这是一个字。",
+    "template": "{x}、{x}、{x}、{x}、{x}。",
+    "speed": 0.8
+   },
+   {
+    "template": "{x}、{x}、{x}、{x}、{x}。",
+    "speed": 1.0
+   },
+   {
+    "template": "{x}、{x}、{x}、{x}、{x}。",
     "speed": 0.7
    },
    {
-    "template": "{}！这是一个字。",
-    "speed": 0.9
+    "template": "{x}，{x}，{x}，{x}，{x}。",
+    "speed": 0.8
    },
    {
-    "template": "{}。这是字。",
-    "speed": 0.9
-   },
-   {
-    "template": "{}。这是字。",
-    "speed": 0.7
-   },
-   {
-    "template": "{}。这个字。",
-    "speed": 0.9
-   },
-   {
-    "template": "{}，这是一个字。",
-    "speed": 0.9
-   },
-   {
-    "template": "{}。读这个字。",
-    "speed": 0.9
-   },
-   {
-    "template": "{}。字。",
-    "speed": 0.7
-   },
-   {
-    "template": "{}。这是一个字。",
-    "speed": 0.6
-   },
-   {
-    "template": "{}。这是一个字。",
-    "speed": 1.1
+    "template": "{x}。{x}。{x}。{x}。{x}。",
+    "speed": 0.8
    }
   ]
+ },
+ "asr": {
+  "name": "sherpa-onnx-paraformer-zh-small-2024-03-09",
+  "model_sha256": "3ef6c19369b912f7caf3cef8e545c5ccd1a33d9d7ec792a46668dc41c4b229ec",
+  "tokens_sha256": "4b2d964e18b9cf139b473003b6698fb2ed9a2a5ec55b93daa677b28f578897aa",
+  "pron_template": "请读{x}。这是一个字。"
  },
  "format": {
   "container": "m4a",
@@ -68,7 +55,7 @@
   "channels": 1,
   "bitrate": "32k"
  },
- "script_sha256": "a192112599e56f3d7a7f8165bab553fd419535d2169333e2e2bb5d8040559ba1",
+ "script_sha256": "c434e0bf20124ea26367348ca15a64accda538f394c5a25982fb9050ef799b41",
  "items": [
   {
    "text": "一",
@@ -76,10 +63,15 @@
    "variant": "default",
    "synth_text": "一",
    "asset": "chars/4E00__yi1.m4a",
-   "duration_ms": 470,
-   "bytes": 3089,
-   "sha256": "33aa4f44525c6a7d542a00208cff1e26dba3aa48e40ccf26068cf1d89ee0f6a2",
-   "quality": "ok"
+   "duration_ms": 220,
+   "bytes": 2244,
+   "sha256": "27444f19b93d1faab488059ad0717df506322f49d146bfc9534e4736dc95ce9d",
+   "quality": "ok",
+   "carrier": "一、一、一、一、一。",
+   "segments": 5,
+   "seg_cv": 0.087,
+   "asr_pron": "请读一这是一个字",
+   "asr_ok": true
   },
   {
    "text": "二",
@@ -87,10 +79,15 @@
    "variant": "default",
    "synth_text": "二",
    "asset": "chars/4E8C__er4.m4a",
-   "duration_ms": 460,
-   "bytes": 3053,
-   "sha256": "446ff84cdf04628fd94930a9f56a87bb523a6026d59ed7b909a9e3925b735ed7",
-   "quality": "ok"
+   "duration_ms": 300,
+   "bytes": 2394,
+   "sha256": "4234e232e1508445e6a195cb64fd9cd782644d076c404768e31573deb3016646",
+   "quality": "ok",
+   "carrier": "二、二、二、二、二。",
+   "segments": 5,
+   "seg_cv": 0.151,
+   "asr_pron": "醒毒二这是一个字",
+   "asr_ok": true
   },
   {
    "text": "人",
@@ -98,10 +95,15 @@
    "variant": "default",
    "synth_text": "人",
    "asset": "chars/4EBA__ren2.m4a",
-   "duration_ms": 390,
-   "bytes": 2891,
-   "sha256": "adc80fbe4d2f88d29aca928b2ecb665ee57f77d32afc8b44ce2810dacd18ea8a",
-   "quality": "ok"
+   "duration_ms": 430,
+   "bytes": 2942,
+   "sha256": "f373f522f80ac4d342bcd255a6718122e88dffa9466d713429e8e088bbc6bae6",
+   "quality": "ok",
+   "carrier": "人、人、人、人、人。",
+   "segments": 5,
+   "seg_cv": 0.083,
+   "asr_pron": "引读人这是一个字",
+   "asr_ok": true
   },
   {
    "text": "好",
@@ -109,10 +111,15 @@
    "variant": "default",
    "synth_text": "好",
    "asset": "chars/597D__hao3.m4a",
-   "duration_ms": 380,
-   "bytes": 2688,
-   "sha256": "edea7a22e572d380462d3b44243ab6d19b2cc08376b5770ec2802ebd16e14764",
-   "quality": "ok"
+   "duration_ms": 310,
+   "bytes": 2421,
+   "sha256": "964b755c2e7b35995c99cac495ff53a37a39f869b073536581afce9fd1ab50b0",
+   "quality": "ok",
+   "carrier": "好，好，好，好，好。",
+   "segments": 5,
+   "seg_cv": 0.032,
+   "asr_pron": "仅读好这是一个字",
+   "asr_ok": true
   },
   {
    "text": "大",
@@ -120,10 +127,15 @@
    "variant": "default",
    "synth_text": "大",
    "asset": "chars/5927__da4.m4a",
-   "duration_ms": 370,
-   "bytes": 2706,
-   "sha256": "f0ebe52b92c1b3658fdb4b442685524449e6e148415848b1917a27c1ded45ec5",
-   "quality": "ok"
+   "duration_ms": 240,
+   "bytes": 2127,
+   "sha256": "0d6637364525e1b616483502d01c68665675302e18cc064df4a8bbbe07e2de35",
+   "quality": "ok",
+   "carrier": "大、大、大、大、大。",
+   "segments": 5,
+   "seg_cv": 0.025,
+   "asr_pron": "你多大这是一个字",
+   "asr_ok": true
   },
   {
    "text": "女",
@@ -131,10 +143,15 @@
    "variant": "default",
    "synth_text": "女",
    "asset": "chars/5973__nv3.m4a",
-   "duration_ms": 360,
-   "bytes": 2683,
-   "sha256": "9acf641e5d3849b50c2527dd400b158d5a3efd58687ef430c0bbe8232fc8f3f6",
-   "quality": "ok"
+   "duration_ms": 280,
+   "bytes": 2334,
+   "sha256": "95486a5da37f19a71b4ececd258338d09f61ec71d5ad314bbaa3952467962c50",
+   "quality": "asr_warn",
+   "carrier": "女、女、女、女、女。",
+   "segments": 5,
+   "seg_cv": 0.208,
+   "asr_pron": "进多率这是一个字",
+   "asr_ok": false
   },
   {
    "text": "绿",
@@ -142,10 +159,15 @@
    "variant": "default",
    "synth_text": "绿",
    "asset": "chars/7EFF__lv4.m4a",
-   "duration_ms": 390,
-   "bytes": 2915,
-   "sha256": "ceb176788e6978d7cd076154839f0d970e4f600a9f75ec64e98aa038bc2158bb",
-   "quality": "ok"
+   "duration_ms": 360,
+   "bytes": 2597,
+   "sha256": "d2d5100a7b337f8e806a760181a2c57aba4868de5263dc1d24135189d83add7f",
+   "quality": "ok",
+   "carrier": "绿、绿、绿、绿、绿。",
+   "segments": 5,
+   "seg_cv": 0.165,
+   "asr_pron": "仅读率这是一个字",
+   "asr_ok": true
   },
   {
    "text": "去",
@@ -153,10 +175,15 @@
    "variant": "default",
    "synth_text": "去",
    "asset": "chars/53BB__qu4.m4a",
-   "duration_ms": 300,
-   "bytes": 2376,
-   "sha256": "97e49c69d53da6ef70462426d8095c64429b55c3cfb210af38ff5595c7674638",
-   "quality": "ok"
+   "duration_ms": 430,
+   "bytes": 3061,
+   "sha256": "7df1354a635c6e3e3f6ccce4088ecaec703ba13f6a3a882e46c9e76b953a008d",
+   "quality": "ok",
+   "carrier": "去、去、去、去、去。",
+   "segments": 5,
+   "seg_cv": 0.192,
+   "asr_pron": "禁不区这是一个字",
+   "asr_ok": true
   },
   {
    "text": "妈",
@@ -164,10 +191,15 @@
    "variant": "default",
    "synth_text": "妈",
    "asset": "chars/5988__ma1.m4a",
-   "duration_ms": 480,
-   "bytes": 3254,
-   "sha256": "2ed09216a320cbbfb64728e665141bde3bbb25eed65818421efcf71b3d1287c5",
-   "quality": "ok"
+   "duration_ms": 330,
+   "bytes": 2505,
+   "sha256": "9f178eb49963acd327c27a8c9bbc677553964cb34fbf99560b4ae7cd2e20f1a5",
+   "quality": "ok",
+   "carrier": "妈、妈、妈、妈、妈。",
+   "segments": 5,
+   "seg_cv": 0.133,
+   "asr_pron": "你懂吗这是一个字",
+   "asr_ok": true
   },
   {
    "text": "麻",
@@ -175,10 +207,15 @@
    "variant": "default",
    "synth_text": "麻",
    "asset": "chars/9EBB__ma2.m4a",
-   "duration_ms": 470,
-   "bytes": 3085,
-   "sha256": "8c7f4b24f69a4b22c99f585c92f322f75636007ec46ea79ebd7e7166de56f882",
-   "quality": "ok"
+   "duration_ms": 280,
+   "bytes": 2325,
+   "sha256": "a5fc43efb926ac4d932cbef50cd96d9337c510805a9f17e70f89026e8c973b2f",
+   "quality": "ok",
+   "carrier": "麻、麻、麻、麻、麻。",
+   "segments": 5,
+   "seg_cv": 0.08,
+   "asr_pron": "挺多嘛这是一个字",
+   "asr_ok": true
   },
   {
    "text": "马",
@@ -186,10 +223,15 @@
    "variant": "default",
    "synth_text": "马",
    "asset": "chars/9A6C__ma3.m4a",
-   "duration_ms": 300,
-   "bytes": 2322,
-   "sha256": "3e98d8e293c7cdcbc96bd7df8a2d5f7d31ad1fd30050c74c6dd826c0ad048640",
-   "quality": "ok"
+   "duration_ms": 270,
+   "bytes": 2344,
+   "sha256": "15a79aa1847709754d1e607b2ac47737c3a891372b43b03106ef660244a2f437",
+   "quality": "asr_warn",
+   "carrier": "马、马、马、马、马。",
+   "segments": 5,
+   "seg_cv": 0.149,
+   "asr_pron": "你懂吧这是一个字",
+   "asr_ok": false
   },
   {
    "text": "骂",
@@ -197,10 +239,15 @@
    "variant": "default",
    "synth_text": "骂",
    "asset": "chars/9A82__ma4.m4a",
-   "duration_ms": 460,
-   "bytes": 3020,
-   "sha256": "d7f06aff2c8100109649bc8aaafb06b3beb5179eef69709212eab4e2bedc795c",
-   "quality": "ok"
+   "duration_ms": 370,
+   "bytes": 2676,
+   "sha256": "a7ff2a905d72968e4b60330aa3e29e48bfcef0bbee085b56f7c51c4c048976ff",
+   "quality": "ok",
+   "carrier": "骂、骂、骂、骂、骂。",
+   "segments": 5,
+   "seg_cv": 0.078,
+   "asr_pron": "你毒骂这是一个字",
+   "asr_ok": true
   },
   {
    "text": "知",
@@ -208,10 +255,15 @@
    "variant": "default",
    "synth_text": "知",
    "asset": "chars/77E5__zhi1.m4a",
-   "duration_ms": 360,
-   "bytes": 2693,
-   "sha256": "88ebea2bb4ebcaabf4ec2303fba82d4f10efc5079cf96afc91038a282e5d8faa",
-   "quality": "ok"
+   "duration_ms": 260,
+   "bytes": 2290,
+   "sha256": "36e08516553481b327190a4e922b0067fd980e45cf00278918a4e724b0d55d1a",
+   "quality": "ok",
+   "carrier": "知、知、知、知、知。",
+   "segments": 5,
+   "seg_cv": 0.018,
+   "asr_pron": "仅不知这是一个字",
+   "asr_ok": true
   },
   {
    "text": "吃",
@@ -219,10 +271,15 @@
    "variant": "default",
    "synth_text": "吃",
    "asset": "chars/5403__chi1.m4a",
-   "duration_ms": 380,
-   "bytes": 2683,
-   "sha256": "2011ef7fe5f658b17fa37b4da6421bf471deb4eb32a7dde12e5dc546197981d3",
-   "quality": "ok"
+   "duration_ms": 330,
+   "bytes": 2557,
+   "sha256": "d247114ded70d40cd02c98e1a9aeea439d75b823de80b235d0d530baab9df745",
+   "quality": "ok",
+   "carrier": "吃、吃、吃、吃、吃。",
+   "segments": 5,
+   "seg_cv": 0.063,
+   "asr_pron": "醒都吃这是一个字",
+   "asr_ok": true
   },
   {
    "text": "是",
@@ -230,10 +287,15 @@
    "variant": "default",
    "synth_text": "是",
    "asset": "chars/662F__shi4.m4a",
-   "duration_ms": 240,
-   "bytes": 2170,
-   "sha256": "850e2e4d372a8bbaf8bf8ed8f2f9cab8c80833efdfad3def56ee908a9259aadc",
-   "quality": "ok"
+   "duration_ms": 340,
+   "bytes": 2515,
+   "sha256": "0903382f94e97e6a929197f38e45f034d941c1ea35967fdca47dd4e7800355e5",
+   "quality": "ok",
+   "carrier": "是，是，是，是，是。",
+   "segments": 5,
+   "seg_cv": 0.027,
+   "asr_pron": "影读士这是一个字",
+   "asr_ok": true
   },
   {
    "text": "儿",
@@ -241,10 +303,15 @@
    "variant": "default",
    "synth_text": "儿",
    "asset": "chars/513F__er2.m4a",
-   "duration_ms": 460,
-   "bytes": 3015,
-   "sha256": "efa3762d4ad4cdbb0b45c4770ca2f1538cc4081361f7c61b0caf506e7e6cb801",
-   "quality": "ok"
+   "duration_ms": 310,
+   "bytes": 2450,
+   "sha256": "59d3b8b03c75741ce018ec8aa09c76b7160e5708992bd3aad2c464af6a1fdb8d",
+   "quality": "ok",
+   "carrier": "儿、儿、儿、儿、儿。",
+   "segments": 5,
+   "seg_cv": 0.152,
+   "asr_pron": "醒独儿这是一个字",
+   "asr_ok": true
   },
   {
    "text": "安",
@@ -252,10 +319,15 @@
    "variant": "default",
    "synth_text": "安",
    "asset": "chars/5B89__an1.m4a",
-   "duration_ms": 380,
-   "bytes": 2677,
-   "sha256": "a4494604ef939e75bd406ca3f7491c8db776da30c8738137715255e4316e313c",
-   "quality": "ok"
+   "duration_ms": 240,
+   "bytes": 2169,
+   "sha256": "8912df6b2f39460a15f72aad308b6522ea47152adabb053cec441f8afa562664",
+   "quality": "asr_warn",
+   "carrier": "安、安、安、安、安。",
+   "segments": 5,
+   "seg_cv": 0.043,
+   "asr_pron": "醒读啊这是一个字",
+   "asr_ok": false
   },
   {
    "text": "我",
@@ -263,10 +335,15 @@
    "variant": "default",
    "synth_text": "我",
    "asset": "chars/6211__wo3.m4a",
-   "duration_ms": 290,
-   "bytes": 2370,
-   "sha256": "2226ee00aad6bdf9d6b9d5f230099a9334413a9ee06a3c873cad0cc37904a506",
-   "quality": "ok"
+   "duration_ms": 350,
+   "bytes": 2694,
+   "sha256": "92f8e051015bcd7de3ce359e080b1307fba8f07b0c63d5f39e227329eb8a8c06",
+   "quality": "ok",
+   "carrier": "我、我、我、我、我。",
+   "segments": 5,
+   "seg_cv": 0.057,
+   "asr_pron": "醒的我这是一个字",
+   "asr_ok": true
   },
   {
    "text": "会",
@@ -274,10 +351,15 @@
    "variant": "default",
    "synth_text": "会",
    "asset": "chars/4F1A__hui4.m4a",
-   "duration_ms": 380,
-   "bytes": 2676,
-   "sha256": "07023316c5f2c8eccdab3da94d7f7cb719bf45f8771519f999bfb2a0fb78a6e4",
-   "quality": "ok"
+   "duration_ms": 390,
+   "bytes": 2916,
+   "sha256": "68fac6344093ca76a1998c1b293ce4f109c3858dbc9b9a12416b06e2c9a40e9a",
+   "quality": "ok",
+   "carrier": "会、会、会、会、会。",
+   "segments": 5,
+   "seg_cv": 0.132,
+   "asr_pron": "你读会这是一个字",
+   "asr_ok": true
   },
   {
    "text": "学",
@@ -285,10 +367,15 @@
    "variant": "default",
    "synth_text": "学",
    "asset": "chars/5B66__xue2.m4a",
-   "duration_ms": 380,
-   "bytes": 2703,
-   "sha256": "f4182754ef497b895eba9e0b5190bc817cfdaaf791756c362f81e621a96635bc",
-   "quality": "ok"
+   "duration_ms": 260,
+   "bytes": 2197,
+   "sha256": "c99639f62608119a59efdcbcfa256e298930ab8239aa84abda381cd63e227179",
+   "quality": "ok",
+   "carrier": "学，学，学，学，学。",
+   "segments": 5,
+   "seg_cv": 0.079,
+   "asr_pron": "品读学这是一个字",
+   "asr_ok": true
   },
   {
    "text": "写",
@@ -296,10 +383,15 @@
    "variant": "default",
    "synth_text": "写",
    "asset": "chars/5199__xie3.m4a",
-   "duration_ms": 480,
-   "bytes": 3246,
-   "sha256": "7e6fbbb6709dee77db0e2a7b15e07a409e59bbbbaa07324556cb57320d7ea1b5",
-   "quality": "ok"
+   "duration_ms": 310,
+   "bytes": 2309,
+   "sha256": "2a3a4c6c991b30e9a51ce1c09bd28bb8d84dc04801365afc2c66ded375be59dc",
+   "quality": "ok",
+   "carrier": "写，写，写，写，写。",
+   "segments": 5,
+   "seg_cv": 0.059,
+   "asr_pron": "信读写这是一个字",
+   "asr_ok": true
   },
   {
    "text": "家",
@@ -307,10 +399,15 @@
    "variant": "default",
    "synth_text": "家",
    "asset": "chars/5BB6__jia1.m4a",
-   "duration_ms": 300,
-   "bytes": 2433,
-   "sha256": "c85e54eabaf93f82fcfb2c664ebe5c3b68736e4d566b379552939b4b45d54eee",
-   "quality": "ok"
+   "duration_ms": 280,
+   "bytes": 2356,
+   "sha256": "39dce20aae4a7fd8aba1defc4eda074d5948c4d0807370e28d3aed69ea77ab7f",
+   "quality": "ok",
+   "carrier": "家、家、家、家、家。",
+   "segments": 5,
+   "seg_cv": 0.143,
+   "asr_pron": "景读家这是一个字",
+   "asr_ok": true
   },
   {
    "text": "你",
@@ -318,10 +415,15 @@
    "variant": "default",
    "synth_text": "你",
    "asset": "chars/4F60__ni3.m4a",
-   "duration_ms": 370,
-   "bytes": 2668,
-   "sha256": "77e032421c9fe22b35ddaabf33125d5075fb84573fca7d31491b8535dcfb8d46",
-   "quality": "ok"
+   "duration_ms": 200,
+   "bytes": 1940,
+   "sha256": "f12dbd20b2779b2b4654537a03fbe4f43372f18ffa8c78852f9c27bf30288187",
+   "quality": "ok",
+   "carrier": "你、你、你、你、你。",
+   "segments": 5,
+   "seg_cv": 0.03,
+   "asr_pron": "请读你这是一个字",
+   "asr_ok": true
   },
   {
    "text": "薄",
@@ -329,10 +431,15 @@
    "variant": "default",
    "synth_text": "博",
    "asset": "chars/8584__bo2.m4a",
-   "duration_ms": 480,
-   "bytes": 3272,
-   "sha256": "f3b92d210c2fa71a4e3c4b28cb8057dc9498c98174498be7a8ec54cbdf41e849",
-   "quality": "ok"
+   "duration_ms": 250,
+   "bytes": 2143,
+   "sha256": "9b75cb46ba053ea65f37533435ae611507f2009392b59fdf4bb94918e5f250d6",
+   "quality": "ok",
+   "carrier": "博、博、博、博、博。",
+   "segments": 5,
+   "seg_cv": 0.074,
+   "asr_pron": "新多波这是一个字",
+   "asr_ok": true
   },
   {
    "text": "呢",
@@ -340,10 +447,15 @@
    "variant": "default",
    "synth_text": "尼",
    "asset": "chars/5462__ni2.m4a",
-   "duration_ms": 380,
-   "bytes": 2675,
-   "sha256": "0f7d95e19b68f16f83d4f65d062d6f028d7056d25eca246fc83d0f6fb81accbd",
-   "quality": "ok"
+   "duration_ms": 250,
+   "bytes": 2118,
+   "sha256": "7d5fea9807416db1983a3c6c2dc0d333f801e2ec36f55a4b3a5b2360ad79c401",
+   "quality": "ok",
+   "carrier": "尼、尼、尼、尼、尼。",
+   "segments": 5,
+   "seg_cv": 0.133,
+   "asr_pron": "请读你这是一个字",
+   "asr_ok": true
   },
   {
    "text": "罗",
@@ -351,10 +463,15 @@
    "variant": "default",
    "synth_text": "罗",
    "asset": "chars/7F57__luo2.m4a",
-   "duration_ms": 360,
-   "bytes": 2683,
-   "sha256": "3e68ae8cd416521e56e71a4d76fe5941247beb1f3f57206d4d6fb05aa783e07e",
-   "quality": "ok"
+   "duration_ms": 280,
+   "bytes": 2304,
+   "sha256": "18962da2935dfa21658a3816d46a628895952749bf50469cdff0dc7391538ebb",
+   "quality": "asr_warn",
+   "carrier": "罗，罗，罗，罗，罗。",
+   "segments": 5,
+   "seg_cv": 0.069,
+   "asr_pron": "金多多这是一个字",
+   "asr_ok": false
   },
   {
    "text": "只",
@@ -362,10 +479,15 @@
    "variant": "default",
    "synth_text": "只",
    "asset": "chars/53EA__zhi3.m4a",
-   "duration_ms": 460,
-   "bytes": 3027,
-   "sha256": "e6f73ea6c091d0da8a12a4bef6d43621a5d9945e8a1eb687d700cd4eb86bdc32",
-   "quality": "ok"
+   "duration_ms": 320,
+   "bytes": 2485,
+   "sha256": "ebe46f068a334d0c65d7d98f1cff0c3aea698d2ebed1c78a11df6f207c278687",
+   "quality": "ok",
+   "carrier": "只、只、只、只、只。",
+   "segments": 5,
+   "seg_cv": 0.08,
+   "asr_pron": "醒读纸这是一个字",
+   "asr_ok": true
   },
   {
    "text": "地",
@@ -373,10 +495,15 @@
    "variant": "default",
    "synth_text": "地",
    "asset": "chars/5730__di4.m4a",
-   "duration_ms": 260,
-   "bytes": 2252,
-   "sha256": "a34415a0974e1df7c9491222e3ec027f3b582ebfd44cfda788eebd0150c31063",
-   "quality": "ok"
+   "duration_ms": 190,
+   "bytes": 1890,
+   "sha256": "e64757b49906a2fd944c45aac0eaf83082f65f6bc95b449cfd831414ec961e90",
+   "quality": "ok",
+   "carrier": "地、地、地、地、地。",
+   "segments": 5,
+   "seg_cv": 0.064,
+   "asr_pron": "点读地这是一个字",
+   "asr_ok": true
   },
   {
    "text": "佛",
@@ -384,10 +511,15 @@
    "variant": "default",
    "synth_text": "佛",
    "asset": "chars/4F5B__fo2.m4a",
-   "duration_ms": 470,
-   "bytes": 3081,
-   "sha256": "bc07505620717394a1d7b52093383e2bc43d7667797b0e1a14c2511ee6b4e618",
-   "quality": "ok"
+   "duration_ms": 320,
+   "bytes": 2467,
+   "sha256": "7735ef2b5d722a94a035e677140abb80dc5127144cc5dda91910fae2b76063a7",
+   "quality": "asr_warn",
+   "carrier": "佛，佛，佛，佛，佛。",
+   "segments": 5,
+   "seg_cv": 0.125,
+   "asr_pron": "醒督福这是一个字",
+   "asr_ok": false
   },
   {
    "text": "单",
@@ -396,9 +528,14 @@
    "synth_text": "单",
    "asset": "chars/5355__dan1.m4a",
    "duration_ms": 290,
-   "bytes": 2392,
-   "sha256": "9fb92c1d336d81557793f6b7e7b70ef048319b6157075ac7ceadfa17d3945ff6",
-   "quality": "ok"
+   "bytes": 2313,
+   "sha256": "049822fa1b1a6aaa6c64b51ec499a7fb2c16e58ce38d6dd14d89473cca2944a7",
+   "quality": "asr_warn",
+   "carrier": "单、单、单、单、单。",
+   "segments": 5,
+   "seg_cv": 0.061,
+   "asr_pron": "你都带这是一个字",
+   "asr_ok": false
   },
   {
    "text": "解",
@@ -406,10 +543,15 @@
    "variant": "default",
    "synth_text": "解",
    "asset": "chars/89E3__jie3.m4a",
-   "duration_ms": 300,
-   "bytes": 2393,
-   "sha256": "436971c6e0cbf02d8b6ff2932ed347e0b11b7e5df87d18f1bd2dfb26865ebd4e",
-   "quality": "ok"
+   "duration_ms": 290,
+   "bytes": 2327,
+   "sha256": "621bbdbc5a96590bb553d9c8c7fc06b82a62b5da553cc135d68074554b6b7835",
+   "quality": "ok",
+   "carrier": "解、解、解、解、解。",
+   "segments": 5,
+   "seg_cv": 0.154,
+   "asr_pron": "信毒解这是一个字",
+   "asr_ok": true
   },
   {
    "text": "查",
@@ -417,10 +559,15 @@
    "variant": "default",
    "synth_text": "查",
    "asset": "chars/67E5__cha2.m4a",
-   "duration_ms": 480,
-   "bytes": 3228,
-   "sha256": "c2b544460affd1f6fd6e9db798f1011d2c932c91a073118648f0598ab6a564e9",
-   "quality": "ok"
+   "duration_ms": 350,
+   "bytes": 2575,
+   "sha256": "f4ea0179fbf995d97b429aca9b8ff6067c19ee5aef97cee567c149438b840254",
+   "quality": "ok",
+   "carrier": "查、查、查、查、查。",
+   "segments": 5,
+   "seg_cv": 0.041,
+   "asr_pron": "你度差这是一个字",
+   "asr_ok": true
   },
   {
    "text": "曾",
@@ -428,10 +575,15 @@
    "variant": "default",
    "synth_text": "曾",
    "asset": "chars/66FE__ceng2.m4a",
-   "duration_ms": 370,
-   "bytes": 2664,
-   "sha256": "2eec8248a0821e5248b3bb2e98eb160a16a9def96d209c2dd915c6fde56ec9fe",
-   "quality": "ok"
+   "duration_ms": 480,
+   "bytes": 3108,
+   "sha256": "9f5d7d39c0c43a717f80aac4fe57d3dd89044673ae671001cae0572f86c6699a",
+   "quality": "asr_warn",
+   "carrier": "曾、曾、曾、曾、曾。",
+   "segments": 5,
+   "seg_cv": 0.043,
+   "asr_pron": "听都这是一个字",
+   "asr_ok": false
   },
   {
    "text": "乐",
@@ -439,10 +591,15 @@
    "variant": "default",
    "synth_text": "乐",
    "asset": "chars/4E50__le4.m4a",
-   "duration_ms": 490,
-   "bytes": 3206,
-   "sha256": "90aa2c07dd4babf1786bc11b5af7abb3db4ef0c8d0d254a659659dc2e2a5a82e",
-   "quality": "ok"
+   "duration_ms": 320,
+   "bytes": 2405,
+   "sha256": "4766311dcb5eb83b0d924ad7bde74822228dac6c3e3f0f598cdbc39d997d3e64",
+   "quality": "ok",
+   "carrier": "乐、乐、乐、乐、乐。",
+   "segments": 5,
+   "seg_cv": 0.067,
+   "asr_pron": "醒独乐这是一个字",
+   "asr_ok": true
   },
   {
    "text": "长",
@@ -450,10 +607,15 @@
    "variant": "default",
    "synth_text": "长",
    "asset": "chars/957F__zhang3.m4a",
-   "duration_ms": 480,
-   "bytes": 3249,
-   "sha256": "6b5ed84bb08b6e407d34d1ab2e4a5ebc468d391491c85a7295ba82fc0f5d9daf",
-   "quality": "ok"
+   "duration_ms": 330,
+   "bytes": 2377,
+   "sha256": "d070902c7bde751c95356830a740f4156dd6b12cb6da7123ca3e0feccc57de37",
+   "quality": "ok",
+   "carrier": "长、长、长、长、长。",
+   "segments": 5,
+   "seg_cv": 0.089,
+   "asr_pron": "请多掌这是一个字",
+   "asr_ok": true
   },
   {
    "text": "重",
@@ -461,10 +623,15 @@
    "variant": "default",
    "synth_text": "重",
    "asset": "chars/91CD__zhong4.m4a",
-   "duration_ms": 460,
-   "bytes": 3034,
-   "sha256": "9fc5c4868b8f4900a9f111cf9b016f2bb11658125aa9919f71bcc9e8d6d81fa1",
-   "quality": "ok"
+   "duration_ms": 340,
+   "bytes": 2481,
+   "sha256": "f4ff74aeaf8f098f42a0f6a3315d721d1ceee14663324b12438a40f058de6707",
+   "quality": "ok",
+   "carrier": "重，重，重，重，重。",
+   "segments": 5,
+   "seg_cv": 0.138,
+   "asr_pron": "醒独重这是一个字",
+   "asr_ok": true
   },
   {
    "text": "行",
@@ -472,10 +639,15 @@
    "variant": "default",
    "synth_text": "行",
    "asset": "chars/884C__xing2.m4a",
-   "duration_ms": 370,
-   "bytes": 2680,
-   "sha256": "f92155ce04870a20066be8554e9b5981d269700f3f1c265dddbd6d50783005bc",
-   "quality": "ok"
+   "duration_ms": 310,
+   "bytes": 2439,
+   "sha256": "73b21580b626c0ee999ea66330626f7f1c2342af00c98535af531a83ab52b24c",
+   "quality": "ok",
+   "carrier": "行，行，行，行，行。",
+   "segments": 5,
+   "seg_cv": 0.024,
+   "asr_pron": "仅独行这是一个字",
+   "asr_ok": true
   },
   {
    "text": "率",
@@ -484,9 +656,14 @@
    "synth_text": "率",
    "asset": "chars/7387__lv4.m4a",
    "duration_ms": 380,
-   "bytes": 2678,
-   "sha256": "186ff2c2953e3c581f07f80b6714b7dadf78fc1462ac886a42c9ceaaae67c925",
-   "quality": "ok"
+   "bytes": 2735,
+   "sha256": "671b6bb60ab2e8eaca8d0143d3af214b78652db0ba4c00504d47f904de863717",
+   "quality": "ok",
+   "carrier": "率、率、率、率、率。",
+   "segments": 5,
+   "seg_cv": 0.195,
+   "asr_pron": "仅读率这是一个字",
+   "asr_ok": true
   },
   {
    "text": "单",
@@ -494,10 +671,15 @@
    "variant": "surname",
    "synth_text": "善",
    "asset": "chars/5355__shan4.m4a",
-   "duration_ms": 460,
-   "bytes": 3040,
-   "sha256": "4ce9a6c789bf6c6f1a83e96015b2611baa40d4cc22774b49b8888044af215500",
-   "quality": "ok"
+   "duration_ms": 270,
+   "bytes": 2325,
+   "sha256": "24be0ea38350a215c75a14eace03233593bc3f5b9c21897becbdc70115eaae2f",
+   "quality": "ok",
+   "carrier": "善，善，善，善，善。",
+   "segments": 5,
+   "seg_cv": 0.027,
+   "asr_pron": "隐独善这是一个字",
+   "asr_ok": true
   },
   {
    "text": "解",
@@ -505,10 +687,15 @@
    "variant": "surname",
    "synth_text": "谢",
    "asset": "chars/89E3__xie4.m4a",
-   "duration_ms": 370,
-   "bytes": 2661,
-   "sha256": "e5458a27560ccbf487f1ad21eb031163e5a7d392d6fc98d47844d3158b7abdce",
-   "quality": "ok"
+   "duration_ms": 220,
+   "bytes": 2188,
+   "sha256": "eeabbd7d64444b92fa9a89107e44292ee899cb58813285aff99fa71d0f31b313",
+   "quality": "ok",
+   "carrier": "谢、谢、谢、谢、谢。",
+   "segments": 5,
+   "seg_cv": 0.132,
+   "asr_pron": "醒毒屑这是一个字",
+   "asr_ok": true
   },
   {
    "text": "查",
@@ -516,10 +703,15 @@
    "variant": "surname",
    "synth_text": "渣",
    "asset": "chars/67E5__zha1.m4a",
-   "duration_ms": 290,
-   "bytes": 2249,
-   "sha256": "b3b2a58b4debe2631cb4af9e9366275a91ea5c21220e7aee375028c77e53a436",
-   "quality": "ok"
+   "duration_ms": 270,
+   "bytes": 2254,
+   "sha256": "b780443936abbfef23f9d8e82020559660478080aeef3e962ec194c30942bc5e",
+   "quality": "ok",
+   "carrier": "渣、渣、渣、渣、渣。",
+   "segments": 5,
+   "seg_cv": 0.075,
+   "asr_pron": "印度渣这是一个字",
+   "asr_ok": true
   },
   {
    "text": "乐",
@@ -527,10 +719,15 @@
    "variant": "surname",
    "synth_text": "月",
    "asset": "chars/4E50__yue4.m4a",
-   "duration_ms": 700,
-   "bytes": 3990,
-   "sha256": "f9abde371eea6dd69904d00bcc7519fe4e54fdc3a2a76c2ecb9d20aba4ffcedc",
-   "quality": "ok"
+   "duration_ms": 270,
+   "bytes": 2171,
+   "sha256": "7d34b9b81250a91fc54f4a87a408e7dc9c73d1c5b2054ce1763206074586c66f",
+   "quality": "ok",
+   "carrier": "月、月、月、月、月。",
+   "segments": 5,
+   "seg_cv": 0.061,
+   "asr_pron": "仅读月这是一个字",
+   "asr_ok": true
   },
   {
    "text": "曾",
@@ -538,10 +735,15 @@
    "variant": "surname",
    "synth_text": "增",
    "asset": "chars/66FE__zeng1.m4a",
-   "duration_ms": 360,
-   "bytes": 2682,
-   "sha256": "b83b5c5b2d304139be2513395a14c3b420be5e4ec48faa56b5c822f86316c338",
-   "quality": "ok"
+   "duration_ms": 230,
+   "bytes": 2065,
+   "sha256": "f1ab4fdb8909db950c1dc741063c31928e1bc91ccbc1ddfc0971c06d58789eec",
+   "quality": "asr_warn",
+   "carrier": "增、增、增、增、增。",
+   "segments": 5,
+   "seg_cv": 0.087,
+   "asr_pron": "喜嘟多这是一个字",
+   "asr_ok": false
   }
  ]
 }

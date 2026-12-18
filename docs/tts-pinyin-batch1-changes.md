@@ -1,9 +1,9 @@
 # 第一批落地说明：读音、拼音、TTS 设置与预置音频
 
 > 版本基线：easy-word v1.11（Java + View，纯离线）
-> 日期：2026-12-17
+> 日期：2026-12-18
 > 范围：不依赖外部账号的改动；预置音频由沙箱内 MeloTTS 生成
-> 状态：拼音 / TTS 设置 / 多音字表已在 `e42e1a6`；SpeechRouter 与 43 条样音在工作区，未提交；沙箱无 JDK / Android SDK，未编译
+> 状态：拼音 / TTS 设置 / 多音字表 / SpeechRouter 已提交（仓库根提交 `d79955c`）；43 条样音已按“重复单字载体 + ASR 校验”重做，试听包在工作区；沙箱无 JDK / Android SDK，未编译
 > 音频专题：[docs/tts-audio-melotts.md](tts-audio-melotts.md)
 
 ---
@@ -348,7 +348,7 @@ grep -n '"py": "[^"]*[v0-9 ]' app/src/main/assets/library/words.json
 
 ### 6.4 预置音频样音（新增）
 
-1. 在电脑上打开 [docs/audio-samples/index.html](audio-samples/index.html)，逐条试听 43 条样音，确认音质、单音节完整性、多音字借音是否可接受。
+1. 解压 `docs/audio-samples.zip`，双击 `index.html`，逐条试听 43 条样音（M4A 优先），重点确认：目标字是否就是读出来的字、声调是否对、多音字借音是否可接受；表中 ASR 列标“待人工听”的 8 条务必听。
 2. 装到真机后，点“会 / 女 / 绿 / 单（dān）”等已生成样音的字：应直接出声，不弹“安装中文语音包”。
 3. 点“的 / 是”等没有样音的字：应自动回退系统 TTS。
 4. 点“单”的自定义姓氏卡片（拼音 shàn）：应播 `5355__shan4.m4a`；如果只生成了 dān，则回退 TTS，不能播错读音。

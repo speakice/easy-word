@@ -1,0 +1,9 @@
+text	pinyin	asset	duration_ms	quality	segments	seg_cv	asr_pron
+女	nǚ	chars/5973__nv3.m4a	280	asr_warn	5	0.208	进多率这是一个字
+马	mǎ	chars/9A6C__ma3.m4a	270	asr_warn	5	0.149	你懂吧这是一个字
+安	ān	chars/5B89__an1.m4a	240	asr_warn	5	0.043	醒读啊这是一个字
+罗	luó	chars/7F57__luo2.m4a	280	asr_warn	5	0.069	金多多这是一个字
+佛	fó	chars/4F5B__fo2.m4a	320	asr_warn	5	0.125	醒督福这是一个字
+单	dān	chars/5355__dan1.m4a	290	asr_warn	5	0.061	你都带这是一个字
+曾	céng	chars/66FE__ceng2.m4a	480	asr_warn	5	0.043	听都这是一个字
+曾	zēng	chars/66FE__zeng1.m4a	230	asr_warn	5	0.087	喜嘟多这是一个字

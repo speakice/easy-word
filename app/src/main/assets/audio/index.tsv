@@ -1,44 +1,44 @@
-text	pinyin	variant	synth_text	asset	duration_ms	bytes	sha256	quality
-一	yī	default	一	chars/4E00__yi1.m4a	470	3089	33aa4f44525c6a7d542a00208cff1e26dba3aa48e40ccf26068cf1d89ee0f6a2	ok
-二	èr	default	二	chars/4E8C__er4.m4a	460	3053	446ff84cdf04628fd94930a9f56a87bb523a6026d59ed7b909a9e3925b735ed7	ok
-人	rén	default	人	chars/4EBA__ren2.m4a	390	2891	adc80fbe4d2f88d29aca928b2ecb665ee57f77d32afc8b44ce2810dacd18ea8a	ok
-好	hǎo	default	好	chars/597D__hao3.m4a	380	2688	edea7a22e572d380462d3b44243ab6d19b2cc08376b5770ec2802ebd16e14764	ok
-大	dà	default	大	chars/5927__da4.m4a	370	2706	f0ebe52b92c1b3658fdb4b442685524449e6e148415848b1917a27c1ded45ec5	ok
-女	nǚ	default	女	chars/5973__nv3.m4a	360	2683	9acf641e5d3849b50c2527dd400b158d5a3efd58687ef430c0bbe8232fc8f3f6	ok
-绿	lǜ	default	绿	chars/7EFF__lv4.m4a	390	2915	ceb176788e6978d7cd076154839f0d970e4f600a9f75ec64e98aa038bc2158bb	ok
-去	qù	default	去	chars/53BB__qu4.m4a	300	2376	97e49c69d53da6ef70462426d8095c64429b55c3cfb210af38ff5595c7674638	ok
-妈	mā	default	妈	chars/5988__ma1.m4a	480	3254	2ed09216a320cbbfb64728e665141bde3bbb25eed65818421efcf71b3d1287c5	ok
-麻	má	default	麻	chars/9EBB__ma2.m4a	470	3085	8c7f4b24f69a4b22c99f585c92f322f75636007ec46ea79ebd7e7166de56f882	ok
-马	mǎ	default	马	chars/9A6C__ma3.m4a	300	2322	3e98d8e293c7cdcbc96bd7df8a2d5f7d31ad1fd30050c74c6dd826c0ad048640	ok
-骂	mà	default	骂	chars/9A82__ma4.m4a	460	3020	d7f06aff2c8100109649bc8aaafb06b3beb5179eef69709212eab4e2bedc795c	ok
-知	zhī	default	知	chars/77E5__zhi1.m4a	360	2693	88ebea2bb4ebcaabf4ec2303fba82d4f10efc5079cf96afc91038a282e5d8faa	ok
-吃	chī	default	吃	chars/5403__chi1.m4a	380	2683	2011ef7fe5f658b17fa37b4da6421bf471deb4eb32a7dde12e5dc546197981d3	ok
-是	shì	default	是	chars/662F__shi4.m4a	240	2170	850e2e4d372a8bbaf8bf8ed8f2f9cab8c80833efdfad3def56ee908a9259aadc	ok
-儿	ér	default	儿	chars/513F__er2.m4a	460	3015	efa3762d4ad4cdbb0b45c4770ca2f1538cc4081361f7c61b0caf506e7e6cb801	ok
-安	ān	default	安	chars/5B89__an1.m4a	380	2677	a4494604ef939e75bd406ca3f7491c8db776da30c8738137715255e4316e313c	ok
-我	wǒ	default	我	chars/6211__wo3.m4a	290	2370	2226ee00aad6bdf9d6b9d5f230099a9334413a9ee06a3c873cad0cc37904a506	ok
-会	huì	default	会	chars/4F1A__hui4.m4a	380	2676	07023316c5f2c8eccdab3da94d7f7cb719bf45f8771519f999bfb2a0fb78a6e4	ok
-学	xué	default	学	chars/5B66__xue2.m4a	380	2703	f4182754ef497b895eba9e0b5190bc817cfdaaf791756c362f81e621a96635bc	ok
-写	xiě	default	写	chars/5199__xie3.m4a	480	3246	7e6fbbb6709dee77db0e2a7b15e07a409e59bbbbaa07324556cb57320d7ea1b5	ok
-家	jiā	default	家	chars/5BB6__jia1.m4a	300	2433	c85e54eabaf93f82fcfb2c664ebe5c3b68736e4d566b379552939b4b45d54eee	ok
-你	nǐ	default	你	chars/4F60__ni3.m4a	370	2668	77e032421c9fe22b35ddaabf33125d5075fb84573fca7d31491b8535dcfb8d46	ok
-薄	bó	default	博	chars/8584__bo2.m4a	480	3272	f3b92d210c2fa71a4e3c4b28cb8057dc9498c98174498be7a8ec54cbdf41e849	ok
-呢	ní	default	尼	chars/5462__ni2.m4a	380	2675	0f7d95e19b68f16f83d4f65d062d6f028d7056d25eca246fc83d0f6fb81accbd	ok
-罗	luó	default	罗	chars/7F57__luo2.m4a	360	2683	3e68ae8cd416521e56e71a4d76fe5941247beb1f3f57206d4d6fb05aa783e07e	ok
-只	zhǐ	default	只	chars/53EA__zhi3.m4a	460	3027	e6f73ea6c091d0da8a12a4bef6d43621a5d9945e8a1eb687d700cd4eb86bdc32	ok
-地	dì	default	地	chars/5730__di4.m4a	260	2252	a34415a0974e1df7c9491222e3ec027f3b582ebfd44cfda788eebd0150c31063	ok
-佛	fó	default	佛	chars/4F5B__fo2.m4a	470	3081	bc07505620717394a1d7b52093383e2bc43d7667797b0e1a14c2511ee6b4e618	ok
-单	dān	default	单	chars/5355__dan1.m4a	290	2392	9fb92c1d336d81557793f6b7e7b70ef048319b6157075ac7ceadfa17d3945ff6	ok
-解	jiě	default	解	chars/89E3__jie3.m4a	300	2393	436971c6e0cbf02d8b6ff2932ed347e0b11b7e5df87d18f1bd2dfb26865ebd4e	ok
-查	chá	default	查	chars/67E5__cha2.m4a	480	3228	c2b544460affd1f6fd6e9db798f1011d2c932c91a073118648f0598ab6a564e9	ok
-曾	céng	default	曾	chars/66FE__ceng2.m4a	370	2664	2eec8248a0821e5248b3bb2e98eb160a16a9def96d209c2dd915c6fde56ec9fe	ok
-乐	lè	default	乐	chars/4E50__le4.m4a	490	3206	90aa2c07dd4babf1786bc11b5af7abb3db4ef0c8d0d254a659659dc2e2a5a82e	ok
-长	zhǎng	default	长	chars/957F__zhang3.m4a	480	3249	6b5ed84bb08b6e407d34d1ab2e4a5ebc468d391491c85a7295ba82fc0f5d9daf	ok
-重	zhòng	default	重	chars/91CD__zhong4.m4a	460	3034	9fc5c4868b8f4900a9f111cf9b016f2bb11658125aa9919f71bcc9e8d6d81fa1	ok
-行	xíng	default	行	chars/884C__xing2.m4a	370	2680	f92155ce04870a20066be8554e9b5981d269700f3f1c265dddbd6d50783005bc	ok
-率	lǜ	default	率	chars/7387__lv4.m4a	380	2678	186ff2c2953e3c581f07f80b6714b7dadf78fc1462ac886a42c9ceaaae67c925	ok
-单	shàn	surname	善	chars/5355__shan4.m4a	460	3040	4ce9a6c789bf6c6f1a83e96015b2611baa40d4cc22774b49b8888044af215500	ok
-解	xiè	surname	谢	chars/89E3__xie4.m4a	370	2661	e5458a27560ccbf487f1ad21eb031163e5a7d392d6fc98d47844d3158b7abdce	ok
-查	zhā	surname	渣	chars/67E5__zha1.m4a	290	2249	b3b2a58b4debe2631cb4af9e9366275a91ea5c21220e7aee375028c77e53a436	ok
-乐	yuè	surname	月	chars/4E50__yue4.m4a	700	3990	f9abde371eea6dd69904d00bcc7519fe4e54fdc3a2a76c2ecb9d20aba4ffcedc	ok
-曾	zēng	surname	增	chars/66FE__zeng1.m4a	360	2682	b83b5c5b2d304139be2513395a14c3b420be5e4ec48faa56b5c822f86316c338	ok
+text	pinyin	variant	synth_text	asset	duration_ms	bytes	sha256	quality	carrier	segments	seg_cv	asr_pron	asr_ok
+一	yī	default	一	chars/4E00__yi1.m4a	220	2244	27444f19b93d1faab488059ad0717df506322f49d146bfc9534e4736dc95ce9d	ok	一、一、一、一、一。	5	0.087	请读一这是一个字	True
+二	èr	default	二	chars/4E8C__er4.m4a	300	2394	4234e232e1508445e6a195cb64fd9cd782644d076c404768e31573deb3016646	ok	二、二、二、二、二。	5	0.151	醒毒二这是一个字	True
+人	rén	default	人	chars/4EBA__ren2.m4a	430	2942	f373f522f80ac4d342bcd255a6718122e88dffa9466d713429e8e088bbc6bae6	ok	人、人、人、人、人。	5	0.083	引读人这是一个字	True
+好	hǎo	default	好	chars/597D__hao3.m4a	310	2421	964b755c2e7b35995c99cac495ff53a37a39f869b073536581afce9fd1ab50b0	ok	好，好，好，好，好。	5	0.032	仅读好这是一个字	True
+大	dà	default	大	chars/5927__da4.m4a	240	2127	0d6637364525e1b616483502d01c68665675302e18cc064df4a8bbbe07e2de35	ok	大、大、大、大、大。	5	0.025	你多大这是一个字	True
+女	nǚ	default	女	chars/5973__nv3.m4a	280	2334	95486a5da37f19a71b4ececd258338d09f61ec71d5ad314bbaa3952467962c50	asr_warn	女、女、女、女、女。	5	0.208	进多率这是一个字	False
+绿	lǜ	default	绿	chars/7EFF__lv4.m4a	360	2597	d2d5100a7b337f8e806a760181a2c57aba4868de5263dc1d24135189d83add7f	ok	绿、绿、绿、绿、绿。	5	0.165	仅读率这是一个字	True
+去	qù	default	去	chars/53BB__qu4.m4a	430	3061	7df1354a635c6e3e3f6ccce4088ecaec703ba13f6a3a882e46c9e76b953a008d	ok	去、去、去、去、去。	5	0.192	禁不区这是一个字	True
+妈	mā	default	妈	chars/5988__ma1.m4a	330	2505	9f178eb49963acd327c27a8c9bbc677553964cb34fbf99560b4ae7cd2e20f1a5	ok	妈、妈、妈、妈、妈。	5	0.133	你懂吗这是一个字	True
+麻	má	default	麻	chars/9EBB__ma2.m4a	280	2325	a5fc43efb926ac4d932cbef50cd96d9337c510805a9f17e70f89026e8c973b2f	ok	麻、麻、麻、麻、麻。	5	0.08	挺多嘛这是一个字	True
+马	mǎ	default	马	chars/9A6C__ma3.m4a	270	2344	15a79aa1847709754d1e607b2ac47737c3a891372b43b03106ef660244a2f437	asr_warn	马、马、马、马、马。	5	0.149	你懂吧这是一个字	False
+骂	mà	default	骂	chars/9A82__ma4.m4a	370	2676	a7ff2a905d72968e4b60330aa3e29e48bfcef0bbee085b56f7c51c4c048976ff	ok	骂、骂、骂、骂、骂。	5	0.078	你毒骂这是一个字	True
+知	zhī	default	知	chars/77E5__zhi1.m4a	260	2290	36e08516553481b327190a4e922b0067fd980e45cf00278918a4e724b0d55d1a	ok	知、知、知、知、知。	5	0.018	仅不知这是一个字	True
+吃	chī	default	吃	chars/5403__chi1.m4a	330	2557	d247114ded70d40cd02c98e1a9aeea439d75b823de80b235d0d530baab9df745	ok	吃、吃、吃、吃、吃。	5	0.063	醒都吃这是一个字	True
+是	shì	default	是	chars/662F__shi4.m4a	340	2515	0903382f94e97e6a929197f38e45f034d941c1ea35967fdca47dd4e7800355e5	ok	是，是，是，是，是。	5	0.027	影读士这是一个字	True
+儿	ér	default	儿	chars/513F__er2.m4a	310	2450	59d3b8b03c75741ce018ec8aa09c76b7160e5708992bd3aad2c464af6a1fdb8d	ok	儿、儿、儿、儿、儿。	5	0.152	醒独儿这是一个字	True
+安	ān	default	安	chars/5B89__an1.m4a	240	2169	8912df6b2f39460a15f72aad308b6522ea47152adabb053cec441f8afa562664	asr_warn	安、安、安、安、安。	5	0.043	醒读啊这是一个字	False
+我	wǒ	default	我	chars/6211__wo3.m4a	350	2694	92f8e051015bcd7de3ce359e080b1307fba8f07b0c63d5f39e227329eb8a8c06	ok	我、我、我、我、我。	5	0.057	醒的我这是一个字	True
+会	huì	default	会	chars/4F1A__hui4.m4a	390	2916	68fac6344093ca76a1998c1b293ce4f109c3858dbc9b9a12416b06e2c9a40e9a	ok	会、会、会、会、会。	5	0.132	你读会这是一个字	True
+学	xué	default	学	chars/5B66__xue2.m4a	260	2197	c99639f62608119a59efdcbcfa256e298930ab8239aa84abda381cd63e227179	ok	学，学，学，学，学。	5	0.079	品读学这是一个字	True
+写	xiě	default	写	chars/5199__xie3.m4a	310	2309	2a3a4c6c991b30e9a51ce1c09bd28bb8d84dc04801365afc2c66ded375be59dc	ok	写，写，写，写，写。	5	0.059	信读写这是一个字	True
+家	jiā	default	家	chars/5BB6__jia1.m4a	280	2356	39dce20aae4a7fd8aba1defc4eda074d5948c4d0807370e28d3aed69ea77ab7f	ok	家、家、家、家、家。	5	0.143	景读家这是一个字	True
+你	nǐ	default	你	chars/4F60__ni3.m4a	200	1940	f12dbd20b2779b2b4654537a03fbe4f43372f18ffa8c78852f9c27bf30288187	ok	你、你、你、你、你。	5	0.03	请读你这是一个字	True
+薄	bó	default	博	chars/8584__bo2.m4a	250	2143	9b75cb46ba053ea65f37533435ae611507f2009392b59fdf4bb94918e5f250d6	ok	博、博、博、博、博。	5	0.074	新多波这是一个字	True
+呢	ní	default	尼	chars/5462__ni2.m4a	250	2118	7d5fea9807416db1983a3c6c2dc0d333f801e2ec36f55a4b3a5b2360ad79c401	ok	尼、尼、尼、尼、尼。	5	0.133	请读你这是一个字	True
+罗	luó	default	罗	chars/7F57__luo2.m4a	280	2304	18962da2935dfa21658a3816d46a628895952749bf50469cdff0dc7391538ebb	asr_warn	罗，罗，罗，罗，罗。	5	0.069	金多多这是一个字	False
+只	zhǐ	default	只	chars/53EA__zhi3.m4a	320	2485	ebe46f068a334d0c65d7d98f1cff0c3aea698d2ebed1c78a11df6f207c278687	ok	只、只、只、只、只。	5	0.08	醒读纸这是一个字	True
+地	dì	default	地	chars/5730__di4.m4a	190	1890	e64757b49906a2fd944c45aac0eaf83082f65f6bc95b449cfd831414ec961e90	ok	地、地、地、地、地。	5	0.064	点读地这是一个字	True
+佛	fó	default	佛	chars/4F5B__fo2.m4a	320	2467	7735ef2b5d722a94a035e677140abb80dc5127144cc5dda91910fae2b76063a7	asr_warn	佛，佛，佛，佛，佛。	5	0.125	醒督福这是一个字	False
+单	dān	default	单	chars/5355__dan1.m4a	290	2313	049822fa1b1a6aaa6c64b51ec499a7fb2c16e58ce38d6dd14d89473cca2944a7	asr_warn	单、单、单、单、单。	5	0.061	你都带这是一个字	False
+解	jiě	default	解	chars/89E3__jie3.m4a	290	2327	621bbdbc5a96590bb553d9c8c7fc06b82a62b5da553cc135d68074554b6b7835	ok	解、解、解、解、解。	5	0.154	信毒解这是一个字	True
+查	chá	default	查	chars/67E5__cha2.m4a	350	2575	f4ea0179fbf995d97b429aca9b8ff6067c19ee5aef97cee567c149438b840254	ok	查、查、查、查、查。	5	0.041	你度差这是一个字	True
+曾	céng	default	曾	chars/66FE__ceng2.m4a	480	3108	9f5d7d39c0c43a717f80aac4fe57d3dd89044673ae671001cae0572f86c6699a	asr_warn	曾、曾、曾、曾、曾。	5	0.043	听都这是一个字	False
+乐	lè	default	乐	chars/4E50__le4.m4a	320	2405	4766311dcb5eb83b0d924ad7bde74822228dac6c3e3f0f598cdbc39d997d3e64	ok	乐、乐、乐、乐、乐。	5	0.067	醒独乐这是一个字	True
+长	zhǎng	default	长	chars/957F__zhang3.m4a	330	2377	d070902c7bde751c95356830a740f4156dd6b12cb6da7123ca3e0feccc57de37	ok	长、长、长、长、长。	5	0.089	请多掌这是一个字	True
+重	zhòng	default	重	chars/91CD__zhong4.m4a	340	2481	f4ff74aeaf8f098f42a0f6a3315d721d1ceee14663324b12438a40f058de6707	ok	重，重，重，重，重。	5	0.138	醒独重这是一个字	True
+行	xíng	default	行	chars/884C__xing2.m4a	310	2439	73b21580b626c0ee999ea66330626f7f1c2342af00c98535af531a83ab52b24c	ok	行，行，行，行，行。	5	0.024	仅独行这是一个字	True
+率	lǜ	default	率	chars/7387__lv4.m4a	380	2735	671b6bb60ab2e8eaca8d0143d3af214b78652db0ba4c00504d47f904de863717	ok	率、率、率、率、率。	5	0.195	仅读率这是一个字	True
+单	shàn	surname	善	chars/5355__shan4.m4a	270	2325	24be0ea38350a215c75a14eace03233593bc3f5b9c21897becbdc70115eaae2f	ok	善，善，善，善，善。	5	0.027	隐独善这是一个字	True
+解	xiè	surname	谢	chars/89E3__xie4.m4a	220	2188	eeabbd7d64444b92fa9a89107e44292ee899cb58813285aff99fa71d0f31b313	ok	谢、谢、谢、谢、谢。	5	0.132	醒毒屑这是一个字	True
+查	zhā	surname	渣	chars/67E5__zha1.m4a	270	2254	b780443936abbfef23f9d8e82020559660478080aeef3e962ec194c30942bc5e	ok	渣、渣、渣、渣、渣。	5	0.075	印度渣这是一个字	True
+乐	yuè	surname	月	chars/4E50__yue4.m4a	270	2171	7d34b9b81250a91fc54f4a87a408e7dc9c73d1c5b2054ce1763206074586c66f	ok	月、月、月、月、月。	5	0.061	仅读月这是一个字	True
+曾	zēng	surname	增	chars/66FE__zeng1.m4a	230	2065	f1ab4fdb8909db950c1dc741063c31928e1bc91ccbc1ddfc0971c06d58789eec	asr_warn	增、增、增、增、增。	5	0.087	喜嘟多这是一个字	False
