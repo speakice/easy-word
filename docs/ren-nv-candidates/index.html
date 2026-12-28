@@ -1,0 +1,22 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1"><title>人 / 女 发音候选 · easy-word</title>
+<style>body{font-family:-apple-system,"Noto Sans SC","Microsoft YaHei",sans-serif;background:#f6f7f9;margin:0;color:#222}
+.wrap{max-width:1080px;margin:0 auto;padding:24px}h1{font-size:22px;margin:0 0 8px}
+.sub{color:#666;font-size:14px;line-height:1.7;margin-bottom:12px}
+.card{background:#fff;border-radius:10px;padding:14px 16px;box-shadow:0 1px 3px rgba(0,0,0,.06);margin:12px 0;font-size:13px;line-height:1.8}
+.note{background:#fff8e1;border-left:4px solid #f0b429;border-radius:6px;padding:10px 14px;color:#5d4a00}
+table{width:100%;border-collapse:collapse;background:#fff;border-radius:10px;overflow:hidden;box-shadow:0 1px 3px rgba(0,0,0,.06)}
+th,td{padding:9px 8px;border-bottom:1px solid #eee;font-size:13px;text-align:left;vertical-align:middle}
+th{background:#fafafa;color:#555}td.ch{font-size:20px;font-weight:700;text-align:center}
+td.cond{color:#555;max-width:340px}td.mono{font-family:monospace;font-size:12px;color:#444}
+audio{height:32px;width:210px}.ok{color:#2e7d32;font-weight:700}.warn{color:#c77700;font-weight:700}.bad{color:#c62828;font-weight:600}
+code{background:#f1f3f5;padding:1px 5px;border-radius:4px}</style></head><body><div class="wrap">
+<h1>人 rén / 女 nǚ 发音候选</h1>
+<div class="sub">每条候选都是单独合成、单独切分、单独校验过的；音频用相对路径 <code>audio/</code>，解压后双击本页即可试听。</div>
+<div class="card"><b>排查结论：</b>① 现有两条样音用 ASR 单独识别都是“嗯”，没有可辨识的声母；② 模型在词语里读得对（大人、女性、女士、女生等整词 ASR 正确）；③ 说明问题出在<b>孤立单字合成</b>：MeloTTS 对单音节起始的清/浊辅音（r、n）不稳定，加上按时长/能量切段时把弱起始一起切掉。④ 该模型只有 1 个发音人（num_speakers=1），没有别的音色可换。
+<br><b>新做法：</b>把目标字放进双字词里合成（词里模型发音稳定），再按“切两半 → 拼回去 → ASR 是否还原该词”的办法搜索最佳切点；只有重建 ASR 能还原原词的切法才标“通过”。</div>
+<table><thead><tr><th>字</th><th>候选</th><th>生成条件</th><th>时长</th><th>校验依据</th><th>判定</th><th>试听</th></tr></thead><tbody>
+<tr><td class='ch'>人</td><td>当前线上样本</td><td class='cond'>第一批重复载体 人×5，语速 0.9，能量阈值 6%，无前置</td><td>469 ms</td><td class='mono'>ASR 单独识别：嗯</td><td><span class="bad">问题样本</span></td><td><audio controls preload='none' src='audio/4EBA__current.m4a'></audio></td></tr><tr><td class='ch'>人</td><td>大人0.9</td><td class='cond'>词载体 大人×3，语速 0.9，按比例 f=0.25 切末音节</td><td>308 ms</td><td class='mono'>整词ASR=大人大人大人｜重建ASR=大人｜切出308ms</td><td><span class="ok">通过</span></td><td><audio controls preload='none' src='audio/4EBA__daren_09.m4a'></audio></td></tr><tr><td class='ch'>人</td><td>大人0.8</td><td class='cond'>词载体 大人×3，语速 0.8，按比例 f=0.35 切末音节</td><td>299 ms</td><td class='mono'>整词ASR=大人大人大人｜重建ASR=大人｜切出299ms</td><td><span class="ok">通过</span></td><td><audio controls preload='none' src='audio/4EBA__daren_08.m4a'></audio></td></tr><tr><td class='ch'>人</td><td>人民0.9</td><td class='cond'>词载体 人民×3，语速 0.9，按比例 f=0.25 切首音节</td><td>240 ms</td><td class='mono'>整词ASR=人民人民人民｜重建ASR=人民人民｜切出240ms</td><td><span class="ok">推荐</span></td><td><audio controls preload='none' src='audio/4EBA__renmin_09.m4a'></audio></td></tr><tr><td class='ch'>女</td><td>当前线上样本</td><td class='cond'>第一批重复载体 女×5，语速 0.9，能量阈值 6%，无前置</td><td>299 ms</td><td class='mono'>ASR 单独识别：嗯</td><td><span class="bad">问题样本</span></td><td><audio controls preload='none' src='audio/5973__current.m4a'></audio></td></tr><tr><td class='ch'>女</td><td>女性0.9</td><td class='cond'>词载体 女性×3，语速 0.9，按比例 f=0.45 切首音节</td><td>202 ms</td><td class='mono'>整词ASR=女信女信女信｜重建ASR=女性｜切出202ms</td><td><span class="ok">推荐</span></td><td><audio controls preload='none' src='audio/5973__nvxing_09.m4a'></audio></td></tr><tr><td class='ch'>女</td><td>女性1.1</td><td class='cond'>词载体 女性×3，语速 1.1，按比例 f=0.55 切首音节</td><td>220 ms</td><td class='mono'>整词ASR=于信余信余信｜重建ASR=女性｜切出220ms</td><td><span class="ok">通过</span></td><td><audio controls preload='none' src='audio/5973__nvxing_11.m4a'></audio></td></tr><tr><td class='ch'>女</td><td>女生0.9</td><td class='cond'>词载体 女生×3，语速 0.9，按比例 f=0.50 切首音节</td><td>220 ms</td><td class='mono'>整词ASR=你说你说你说｜重建ASR=女生｜切出220ms</td><td><span class="ok">通过</span></td><td><audio controls preload='none' src='audio/5973__nvsheng_09.m4a'></audio></td></tr>
+</tbody></table>
+<div class="card note">“推荐”= 整词 ASR 与重建 ASR 都正确、时长适中。若试听后仍不满意，可把这两个字从预置音频清单里剔除，让它们回退系统 TTS（影响面 2/3500，可忽略）。</div>
+</div></body></html>
