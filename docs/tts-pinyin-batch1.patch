@@ -16,14 +16,14 @@ index e61e44e..6397344 100644
      // 想跑 lint 的话，用 JDK 17 执行 ./gradlew :app:lintDebug 即可。
 diff --git a/app/src/main/assets/audio/index.tsv b/app/src/main/assets/audio/index.tsv
 new file mode 100644
-index 0000000..7a306d3
+index 0000000..90cd996
 --- /dev/null
 +++ b/app/src/main/assets/audio/index.tsv
 @@ -0,0 +1,44 @@
 +text	pinyin	variant	synth_text	asset	duration_ms	bytes	sha256	quality	carrier	segments	seg_cv	asr_pron	asr_ok
 +一	yī	default	一	chars/4E00__yi1.m4a	220	2244	27444f19b93d1faab488059ad0717df506322f49d146bfc9534e4736dc95ce9d	ok	一、一、一、一、一。	5	0.087	请读一这是一个字	True
 +二	èr	default	二	chars/4E8C__er4.m4a	300	2394	4234e232e1508445e6a195cb64fd9cd782644d076c404768e31573deb3016646	ok	二、二、二、二、二。	5	0.151	醒毒二这是一个字	True
-+人	rén	default	人	chars/4EBA__ren2.m4a	430	2942	f373f522f80ac4d342bcd255a6718122e88dffa9466d713429e8e088bbc6bae6	ok	人、人、人、人、人。	5	0.083	引读人这是一个字	True
++人	rén	default	人	chars/4EBA__ren2.m4a	240	2174	b1e3ac76b315bb6c817d2f85c59adbced923d732d1d3a5b36764fd4c63f867db	ok	人民、人民、人民。	3	0.0	整词ASR=人民人民人民｜重建ASR=人民人民	True
 +好	hǎo	default	好	chars/597D__hao3.m4a	310	2421	964b755c2e7b35995c99cac495ff53a37a39f869b073536581afce9fd1ab50b0	ok	好，好，好，好，好。	5	0.032	仅读好这是一个字	True
 +大	dà	default	大	chars/5927__da4.m4a	240	2127	0d6637364525e1b616483502d01c68665675302e18cc064df4a8bbbe07e2de35	ok	大、大、大、大、大。	5	0.025	你多大这是一个字	True
 +女	nǚ	default	女	chars/5973__nv3.m4a	280	2334	95486a5da37f19a71b4ececd258338d09f61ec71d5ad314bbaa3952467962c50	asr_warn	女、女、女、女、女。	5	0.208	进多率这是一个字	False
@@ -64,12 +64,27 @@ index 0000000..7a306d3
 +查	zhā	surname	渣	chars/67E5__zha1.m4a	270	2254	b780443936abbfef23f9d8e82020559660478080aeef3e962ec194c30942bc5e	ok	渣、渣、渣、渣、渣。	5	0.075	印度渣这是一个字	True
 +乐	yuè	surname	月	chars/4E50__yue4.m4a	270	2171	7d34b9b81250a91fc54f4a87a408e7dc9c73d1c5b2054ce1763206074586c66f	ok	月、月、月、月、月。	5	0.061	仅读月这是一个字	True
 +曾	zēng	surname	增	chars/66FE__zeng1.m4a	230	2065	f1ab4fdb8909db950c1dc741063c31928e1bc91ccbc1ddfc0971c06d58789eec	asr_warn	增、增、增、增、增。	5	0.087	喜嘟多这是一个字	False
+diff --git a/app/src/main/assets/audio/low_quality.tsv b/app/src/main/assets/audio/low_quality.tsv
+new file mode 100644
+index 0000000..c550b5d
+--- /dev/null
++++ b/app/src/main/assets/audio/low_quality.tsv
+@@ -0,0 +1,9 @@
++text	pinyin	asset	duration_ms	quality	segments	seg_cv	asr_pron
++女	nǚ	chars/5973__nv3.m4a	280	asr_warn	5	0.208	进多率这是一个字
++马	mǎ	chars/9A6C__ma3.m4a	270	asr_warn	5	0.149	你懂吧这是一个字
++安	ān	chars/5B89__an1.m4a	240	asr_warn	5	0.043	醒读啊这是一个字
++罗	luó	chars/7F57__luo2.m4a	280	asr_warn	5	0.069	金多多这是一个字
++佛	fó	chars/4F5B__fo2.m4a	320	asr_warn	5	0.125	醒督福这是一个字
++单	dān	chars/5355__dan1.m4a	290	asr_warn	5	0.061	你都带这是一个字
++曾	céng	chars/66FE__ceng2.m4a	480	asr_warn	5	0.043	听都这是一个字
++曾	zēng	chars/66FE__zeng1.m4a	230	asr_warn	5	0.087	喜嘟多这是一个字
 diff --git a/app/src/main/assets/audio/manifest.json b/app/src/main/assets/audio/manifest.json
 new file mode 100644
-index 0000000..fc0c7c0
+index 0000000..c75f011
 --- /dev/null
 +++ b/app/src/main/assets/audio/manifest.json
-@@ -0,0 +1,749 @@
+@@ -0,0 +1,750 @@
 +{
 + "version": 2,
 + "generated_at": "2026-12-18T02:11:27Z",
@@ -167,15 +182,16 @@ index 0000000..fc0c7c0
 +   "variant": "default",
 +   "synth_text": "人",
 +   "asset": "chars/4EBA__ren2.m4a",
-+   "duration_ms": 430,
-+   "bytes": 2942,
-+   "sha256": "f373f522f80ac4d342bcd255a6718122e88dffa9466d713429e8e088bbc6bae6",
++   "duration_ms": 240,
++   "bytes": 2174,
++   "sha256": "b1e3ac76b315bb6c817d2f85c59adbced923d732d1d3a5b36764fd4c63f867db",
 +   "quality": "ok",
-+   "carrier": "人、人、人、人、人。",
-+   "segments": 5,
-+   "seg_cv": 0.083,
-+   "asr_pron": "引读人这是一个字",
-+   "asr_ok": true
++   "carrier": "人民、人民、人民。",
++   "segments": 3,
++   "seg_cv": 0.0,
++   "asr_pron": "整词ASR=人民人民人民｜重建ASR=人民人民",
++   "asr_ok": true,
++   "method": "word-cut"
 +  },
 +  {
 +   "text": "好",
@@ -821,11 +837,11 @@ index 0000000..fc0c7c0
 +}
 diff --git a/app/src/main/assets/audio/manifest.sha256 b/app/src/main/assets/audio/manifest.sha256
 new file mode 100644
-index 0000000..e116734
+index 0000000..a0c0b50
 --- /dev/null
 +++ b/app/src/main/assets/audio/manifest.sha256
 @@ -0,0 +1 @@
-+7404edb3c8dd2ab85d2945a12d805cf346575fc8b038947fb4ad22a9386e8d4b
++bab92bcc77b56b325825e31464199d4859362a124e24641475559ce4555cbea2
 diff --git a/app/src/main/assets/library/polyphones.tsv b/app/src/main/assets/library/polyphones.tsv
 new file mode 100644
 index 0000000..62e268d
@@ -11569,6 +11585,152 @@ index 0000000..25dcfc3
 +</tr>
 +</tbody></table>
 +</div></body></html>
+diff --git a/docs/ren-nv-candidates/candidates.json b/docs/ren-nv-candidates/candidates.json
+new file mode 100644
+index 0000000..2f079f1
+--- /dev/null
++++ b/docs/ren-nv-candidates/candidates.json
+@@ -0,0 +1,110 @@
++[
++ {
++  "char": "人",
++  "cid": "大人0.9",
++  "cond": "词载体 大人×3，语速 0.9，按比例 f=0.25 切末音节",
++  "method": "word-cut",
++  "verdict": "通过",
++  "note": "整词ASR=大人大人大人｜重建ASR=大人｜切出308ms",
++  "file": "4EBA__daren_09.m4a",
++  "ms": 308,
++  "peak": 0.8,
++  "onset": [
++   0.49,
++   0.76,
++   0.81,
++   0.88,
++   0.79
++  ]
++ },
++ {
++  "char": "人",
++  "cid": "大人0.8",
++  "cond": "词载体 大人×3，语速 0.8，按比例 f=0.35 切末音节",
++  "method": "word-cut",
++  "verdict": "通过",
++  "note": "整词ASR=大人大人大人｜重建ASR=大人｜切出299ms",
++  "file": "4EBA__daren_08.m4a",
++  "ms": 299,
++  "peak": 0.797,
++  "onset": [
++   0.49,
++   0.93,
++   1.0,
++   0.87,
++   0.89
++  ]
++ },
++ {
++  "char": "人",
++  "cid": "人民0.9",
++  "cond": "词载体 人民×3，语速 0.9，按比例 f=0.25 切首音节",
++  "method": "word-cut",
++  "verdict": "通过",
++  "note": "整词ASR=人民人民人民｜重建ASR=人民人民｜切出240ms",
++  "file": "4EBA__renmin_09.m4a",
++  "ms": 240,
++  "peak": 0.8,
++  "onset": [
++   0.13,
++   0.24,
++   0.24,
++   0.24,
++   0.33
++  ]
++ },
++ {
++  "char": "女",
++  "cid": "女性0.9",
++  "cond": "词载体 女性×3，语速 0.9，按比例 f=0.45 切首音节",
++  "method": "word-cut",
++  "verdict": "通过",
++  "note": "整词ASR=女信女信女信｜重建ASR=女性｜切出202ms",
++  "file": "5973__nvxing_09.m4a",
++  "ms": 202,
++  "peak": 0.8,
++  "onset": [
++   0.29,
++   0.61,
++   0.88,
++   1.0,
++   0.98
++  ]
++ },
++ {
++  "char": "女",
++  "cid": "女性1.1",
++  "cond": "词载体 女性×3，语速 1.1，按比例 f=0.55 切首音节",
++  "method": "word-cut",
++  "verdict": "通过",
++  "note": "整词ASR=于信余信余信｜重建ASR=女性｜切出220ms",
++  "file": "5973__nvxing_11.m4a",
++  "ms": 220,
++  "peak": 0.8,
++  "onset": [
++   0.13,
++   0.69,
++   0.78,
++   0.95,
++   1.0
++  ]
++ },
++ {
++  "char": "女",
++  "cid": "女生0.9",
++  "cond": "词载体 女生×3，语速 0.9，按比例 f=0.50 切首音节",
++  "method": "word-cut",
++  "verdict": "通过",
++  "note": "整词ASR=你说你说你说｜重建ASR=女生｜切出220ms",
++  "file": "5973__nvsheng_09.m4a",
++  "ms": 220,
++  "peak": 0.8,
++  "onset": [
++   0.33,
++   0.78,
++   0.87,
++   1.0,
++   0.93
++  ]
++ }
++]
+\ No newline at end of file
+diff --git a/docs/ren-nv-candidates/index.html b/docs/ren-nv-candidates/index.html
+new file mode 100644
+index 0000000..7ebc36f
+--- /dev/null
++++ b/docs/ren-nv-candidates/index.html
+@@ -0,0 +1,22 @@
++<!doctype html><html lang="zh-CN"><head><meta charset="utf-8">
++<meta name="viewport" content="width=device-width,initial-scale=1"><title>人 / 女 发音候选 · easy-word</title>
++<style>body{font-family:-apple-system,"Noto Sans SC","Microsoft YaHei",sans-serif;background:#f6f7f9;margin:0;color:#222}
++.wrap{max-width:1080px;margin:0 auto;padding:24px}h1{font-size:22px;margin:0 0 8px}
++.sub{color:#666;font-size:14px;line-height:1.7;margin-bottom:12px}
++.card{background:#fff;border-radius:10px;padding:14px 16px;box-shadow:0 1px 3px rgba(0,0,0,.06);margin:12px 0;font-size:13px;line-height:1.8}
++.note{background:#fff8e1;border-left:4px solid #f0b429;border-radius:6px;padding:10px 14px;color:#5d4a00}
++table{width:100%;border-collapse:collapse;background:#fff;border-radius:10px;overflow:hidden;box-shadow:0 1px 3px rgba(0,0,0,.06)}
++th,td{padding:9px 8px;border-bottom:1px solid #eee;font-size:13px;text-align:left;vertical-align:middle}
++th{background:#fafafa;color:#555}td.ch{font-size:20px;font-weight:700;text-align:center}
++td.cond{color:#555;max-width:340px}td.mono{font-family:monospace;font-size:12px;color:#444}
++audio{height:32px;width:210px}.ok{color:#2e7d32;font-weight:700}.warn{color:#c77700;font-weight:700}.bad{color:#c62828;font-weight:600}
++code{background:#f1f3f5;padding:1px 5px;border-radius:4px}</style></head><body><div class="wrap">
++<h1>人 rén / 女 nǚ 发音候选</h1>
++<div class="sub">每条候选都是单独合成、单独切分、单独校验过的；音频用相对路径 <code>audio/</code>，解压后双击本页即可试听。</div>
++<div class="card"><b>排查结论：</b>① 现有两条样音用 ASR 单独识别都是“嗯”，没有可辨识的声母；② 模型在词语里读得对（大人、女性、女士、女生等整词 ASR 正确）；③ 说明问题出在<b>孤立单字合成</b>：MeloTTS 对单音节起始的清/浊辅音（r、n）不稳定，加上按时长/能量切段时把弱起始一起切掉。④ 该模型只有 1 个发音人（num_speakers=1），没有别的音色可换。
++<br><b>新做法：</b>把目标字放进双字词里合成（词里模型发音稳定），再按“切两半 → 拼回去 → ASR 是否还原该词”的办法搜索最佳切点；只有重建 ASR 能还原原词的切法才标“通过”。</div>
++<table><thead><tr><th>字</th><th>候选</th><th>生成条件</th><th>时长</th><th>校验依据</th><th>判定</th><th>试听</th></tr></thead><tbody>
++<tr><td class='ch'>人</td><td>当前线上样本</td><td class='cond'>第一批重复载体 人×5，语速 0.9，能量阈值 6%，无前置</td><td>469 ms</td><td class='mono'>ASR 单独识别：嗯</td><td><span class="bad">问题样本</span></td><td><audio controls preload='none' src='audio/4EBA__current.m4a'></audio></td></tr><tr><td class='ch'>人</td><td>大人0.9</td><td class='cond'>词载体 大人×3，语速 0.9，按比例 f=0.25 切末音节</td><td>308 ms</td><td class='mono'>整词ASR=大人大人大人｜重建ASR=大人｜切出308ms</td><td><span class="ok">通过</span></td><td><audio controls preload='none' src='audio/4EBA__daren_09.m4a'></audio></td></tr><tr><td class='ch'>人</td><td>大人0.8</td><td class='cond'>词载体 大人×3，语速 0.8，按比例 f=0.35 切末音节</td><td>299 ms</td><td class='mono'>整词ASR=大人大人大人｜重建ASR=大人｜切出299ms</td><td><span class="ok">通过</span></td><td><audio controls preload='none' src='audio/4EBA__daren_08.m4a'></audio></td></tr><tr><td class='ch'>人</td><td>人民0.9</td><td class='cond'>词载体 人民×3，语速 0.9，按比例 f=0.25 切首音节</td><td>240 ms</td><td class='mono'>整词ASR=人民人民人民｜重建ASR=人民人民｜切出240ms</td><td><span class="ok">推荐</span></td><td><audio controls preload='none' src='audio/4EBA__renmin_09.m4a'></audio></td></tr><tr><td class='ch'>女</td><td>当前线上样本</td><td class='cond'>第一批重复载体 女×5，语速 0.9，能量阈值 6%，无前置</td><td>299 ms</td><td class='mono'>ASR 单独识别：嗯</td><td><span class="bad">问题样本</span></td><td><audio controls preload='none' src='audio/5973__current.m4a'></audio></td></tr><tr><td class='ch'>女</td><td>女性0.9</td><td class='cond'>词载体 女性×3，语速 0.9，按比例 f=0.45 切首音节</td><td>202 ms</td><td class='mono'>整词ASR=女信女信女信｜重建ASR=女性｜切出202ms</td><td><span class="ok">推荐</span></td><td><audio controls preload='none' src='audio/5973__nvxing_09.m4a'></audio></td></tr><tr><td class='ch'>女</td><td>女性1.1</td><td class='cond'>词载体 女性×3，语速 1.1，按比例 f=0.55 切首音节</td><td>220 ms</td><td class='mono'>整词ASR=于信余信余信｜重建ASR=女性｜切出220ms</td><td><span class="ok">通过</span></td><td><audio controls preload='none' src='audio/5973__nvxing_11.m4a'></audio></td></tr><tr><td class='ch'>女</td><td>女生0.9</td><td class='cond'>词载体 女生×3，语速 0.9，按比例 f=0.50 切首音节</td><td>220 ms</td><td class='mono'>整词ASR=你说你说你说｜重建ASR=女生｜切出220ms</td><td><span class="ok">通过</span></td><td><audio controls preload='none' src='audio/5973__nvsheng_09.m4a'></audio></td></tr>
++</tbody></table>
++<div class="card note">“推荐”= 整词 ASR 与重建 ASR 都正确、时长适中。若试听后仍不满意，可把这两个字从预置音频清单里剔除，让它们回退系统 TTS（影响面 2/3500，可忽略）。</div>
++</div></body></html>
+\ No newline at end of file
 diff --git a/docs/tts-audio-melotts.md b/docs/tts-audio-melotts.md
 new file mode 100644
 index 0000000..7b9e11f

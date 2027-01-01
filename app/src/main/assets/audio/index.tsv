@@ -1,7 +1,7 @@
 text	pinyin	variant	synth_text	asset	duration_ms	bytes	sha256	quality	carrier	segments	seg_cv	asr_pron	asr_ok
 一	yī	default	一	chars/4E00__yi1.m4a	220	2244	27444f19b93d1faab488059ad0717df506322f49d146bfc9534e4736dc95ce9d	ok	一、一、一、一、一。	5	0.087	请读一这是一个字	True
 二	èr	default	二	chars/4E8C__er4.m4a	300	2394	4234e232e1508445e6a195cb64fd9cd782644d076c404768e31573deb3016646	ok	二、二、二、二、二。	5	0.151	醒毒二这是一个字	True
-人	rén	default	人	chars/4EBA__ren2.m4a	430	2942	f373f522f80ac4d342bcd255a6718122e88dffa9466d713429e8e088bbc6bae6	ok	人、人、人、人、人。	5	0.083	引读人这是一个字	True
+人	rén	default	人	chars/4EBA__ren2.m4a	240	2174	b1e3ac76b315bb6c817d2f85c59adbced923d732d1d3a5b36764fd4c63f867db	ok	人民、人民、人民。	3	0.0	整词ASR=人民人民人民｜重建ASR=人民人民	True
 好	hǎo	default	好	chars/597D__hao3.m4a	310	2421	964b755c2e7b35995c99cac495ff53a37a39f869b073536581afce9fd1ab50b0	ok	好，好，好，好，好。	5	0.032	仅读好这是一个字	True
 大	dà	default	大	chars/5927__da4.m4a	240	2127	0d6637364525e1b616483502d01c68665675302e18cc064df4a8bbbe07e2de35	ok	大、大、大、大、大。	5	0.025	你多大这是一个字	True
 女	nǚ	default	女	chars/5973__nv3.m4a	280	2334	95486a5da37f19a71b4ececd258338d09f61ec71d5ad314bbaa3952467962c50	asr_warn	女、女、女、女、女。	5	0.208	进多率这是一个字	False

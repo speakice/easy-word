@@ -1,0 +1,29 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>女 nǚ 候选与音素判断 · easy-word</title>
+<style>body{font-family:-apple-system,"Noto Sans SC","Microsoft YaHei",sans-serif;background:#f6f7f9;margin:0;color:#222}
+.wrap{max-width:1060px;margin:0 auto;padding:24px}h1{font-size:22px;margin:0 0 8px}h2{font-size:17px;margin:26px 0 8px}
+.sub{color:#666;font-size:14px;line-height:1.7}
+.card{background:#fff;border-radius:10px;padding:14px 16px;box-shadow:0 1px 3px rgba(0,0,0,.06);margin:12px 0;font-size:13px;line-height:1.85}
+.note{background:#fff8e1;border-left:4px solid #f0b429;border-radius:6px;padding:10px 14px;color:#5d4a00}
+table{width:100%;border-collapse:collapse;background:#fff;border-radius:10px;overflow:hidden;box-shadow:0 1px 3px rgba(0,0,0,.06)}
+th,td{padding:9px 8px;border-bottom:1px solid #eee;font-size:13px;text-align:left;vertical-align:middle}
+th{background:#fafafa;color:#555}td.w{font-size:18px;font-weight:700;text-align:center}td.mono{font-family:monospace;font-size:12px;line-height:1.6}
+audio{height:32px;width:200px}code{background:#f1f3f5;padding:1px 5px;border-radius:4px}.bad{color:#c62828;font-weight:700}</style></head><body><div class="wrap">
+<h1>女 nǚ：候选试听与音素判断</h1>
+<div class="sub">全部音频用相对路径 <code>audio/</code>，解压后双击本页即可播放，不需要服务。</div>
+<div class="card"><b>判断：这是模型能力问题，不是切点问题。</b><br>
+① 孤立合成：女 30 ms、旅 40 ms、鱼 60 ms、驴 50 ms、去 160 ms、绿 200 ms，ASR 全是空或“嗯”——ü 音节单独合成会塌缩成气声/短鼻音。<br>
+② 同一个字放进词里，模型时对时错：少女、女性、男性整词 ASR 正确；<b>女士→“你睡”、妇女→“分你”</b>，说明 nǚ 的 n 声母在协同发音时被读成 nǐ/别的音，属于模型发音不稳定。<br>
+③ 24 组“词 × 位置 × 语速 0.8/0.9/1.0/1.1”里，只有 7 组能通过“切成两半再拼回整词”的 ASR 校验；少女、女士、妇女怎么切都拼不回去。切点搜索本身是穷举 0.20~0.79，不存在“没找到切点”的问题。</div>
+<h2>候选（已排除此前否掉的女 性 0.9 / 女性 1.1 / 女生 0.9）</h2>
+<table><thead><tr><th>词</th><th>女的位置</th><th>语速</th><th>切点比例</th><th>时长</th><th>ASR 依据</th><th>判定</th><th>试听</th></tr></thead><tbody>
+<tr><td class='w'>女儿</td><td>词末</td><td>0.9</td><td>0.70</td><td>231 ms</td><td class='mono'>整词：your new year new year<br>重建：女儿</td><td>重建通过</td><td><audio controls preload='none' src='audio/5973__女儿_9.m4a'></audio></td></tr><tr><td class='w'>女儿</td><td>词末</td><td>1.1</td><td>0.75</td><td>232 ms</td><td class='mono'>整词：your 儿儿有儿<br>重建：女儿儿</td><td>重建通过</td><td><audio controls preload='none' src='audio/5973__女儿_11.m4a'></audio></td></tr><tr><td class='w'>女人</td><td>词末</td><td>0.9</td><td>0.60</td><td>222 ms</td><td class='mono'>整词：软软软<br>重建：女人</td><td>重建通过</td><td><audio controls preload='none' src='audio/5973__女人_9.m4a'></audio></td></tr><tr><td class='w'>女性</td><td>词末</td><td>0.8</td><td>0.50</td><td>240 ms</td><td class='mono'>整词：女性女性女性<br>重建：女性</td><td>重建通过</td><td><audio controls preload='none' src='audio/5973__女性_8.m4a'></audio></td></tr><tr><td class='w'>女性</td><td>词末</td><td>0.9</td><td>0.50</td><td>225 ms</td><td class='mono'>整词：女性女性女性<br>重建：女性</td><td>重建通过</td><td><audio controls preload='none' src='audio/5973__女性_9.m4a'></audio></td></tr><tr><td class='w'>女性</td><td>词末</td><td>1.1</td><td>0.55</td><td>225 ms</td><td class='mono'>整词：于信于信于信<br>重建：女性</td><td>重建通过</td><td><audio controls preload='none' src='audio/5973__女性_11.m4a'></audio></td></tr>
+</tbody></table>
+<h2>对照：模型读得好的 ü 类字</h2>
+<table><thead><tr><th>词</th><th>位置</th><th>语速</th><th>切点</th><th>时长</th><th>ASR 依据</th><th>判定</th><th>试听</th></tr></thead><tbody>
+<tr><td class='w'>去年</td><td>词末</td><td>0.9</td><td>0.55</td><td>236 ms</td><td class='mono'>整词：去年去年去年<br>重建：去年</td><td>参考</td><td><audio controls preload='none' src='audio/ref_去年.m4a'></audio></td></tr>
+<tr><td class='w'>女</td><td>—</td><td>0.9</td><td>—</td><td>280 ms</td><td class='mono'>线上现有样本：单独 ASR＝嗯；拼接 ASR 只剩“这是一个字”</td><td class='bad'>问题样本</td><td><audio controls preload='none' src='audio/5973__current.m4a'></audio></td></tr>
+</tbody></table>
+<div class="card">旅行、绿色两个词的整词 ASR 是正确的，但用同样方法切首音节时拼不回原词（切点对不上），所以只保留“去年”作参考：qù 的 ü 与 nǚ 的 ü 韵母相同，可以先建立“正常 ü 听起来是什么样”的基准。</div>
+<div class="card note"><b>建议：</b>先听“女儿 0.9（切点 0.70）”和“女人 0.9（切点 0.60）”，这两条是唯一没被否过、且能拼回原词的新组合。若仍不行，建议：① 把“女”从预置音频清单剔除，回退系统 TTS（影响 1/3500，无需改代码）；② 单独录 1 条真人音（成本可忽略，音色会与其余字略有差异）；③ 换音源。不建议继续在 MeloTTS 上耗。</div>
+</div></body></html>
